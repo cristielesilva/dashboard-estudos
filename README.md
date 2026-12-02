@@ -13,8 +13,8 @@ streamlit run app.py
 O primeiro comando só precisa rodar uma vez, ou de novo quando o `requirements.txt` mudar.
 
 ## O que tem aqui
-- `app.py`: o dashboard, com visual escuro e roxo. Páginas: Início (indicadores, gráficos, plano de hoje e pomodoro), Estudar, Resumo do dia, **Questões** (meta por dia e por matéria, com atalhos para QConcursos e TecConcursos), Revisões e uma página para cada cargo.
-- `CRONOGRAMA PMPE.xlsx`: o **recorte** de 96 tópicos dos editais (Soldado e Oficial), com data planejada, progresso, revisões e questões. Os tópicos que ficaram de fora estão na aba `Fora_do_Recorte`. O app grava nesta planilha.
+- `app.py`: o dashboard "Guia de Estudos" (visual claro, azul e branco). Menu: Início (plano de hoje, semana e próximos marcos), Raio-X, Planejamento (Semana, Calendário, O ano, Minha rotina), Estudos (Editais e trilhas, Revisões, Questões, Provas e simulados, Caderno de erros, Anki, Materiais, Comparativo), Resumo do dia, Carreira (Plano de carreira, Metas), Concursos e Relatórios. Também: Estudar, Resumo do dia, **Questões** (meta por dia e por matéria, com atalhos para QConcursos e TecConcursos), Revisões e uma página para cada cargo.
+- `CRONOGRAMA PMPE.xlsx`: o **recorte** de 96 tópicos dos editais (Soldado e Oficial), com data planejada, progresso, revisões e questões. Os tópicos que ficaram de fora estão na aba `Fora_do_Recorte`. O app grava nesta planilha, inclusive as abas Simulados, Caderno_Erros e Anki.
 - `cronograma - MATÉRIAS.xlsx`: o ciclo semanal a partir de 03/12/2026 (aba `Ciclo`) e as regras (aba `Regras_do_Ciclo`): 3 matérias por dia em seg, ter, qui, sáb e dom; 2 em qua e sex; o dia sempre começa por Raciocínio Lógico, Português ou Informática; antes de cada matéria, revisar os tópicos já vistos dela; 10 questões por matéria. Folgas em 25/12 e 01/01.
 - `base_estudos/`: resumos e flashcards (`<matéria>.md`), palavras-chave e como a AOCP cobra (`analise_banca.md`), videoaulas (`videos.json`) e suas anotações (`anotacoes.json`).
 - `materiais/`: PDFs baixados do curso. Ficam só no computador e não vão para o GitHub (veja `.gitignore`).
