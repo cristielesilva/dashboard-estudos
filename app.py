@@ -15,6 +15,7 @@ import re
 from urllib.parse import quote_plus
 import shutil
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 import requests
@@ -45,9 +46,9 @@ ABA_DASH = "Dashboard_Estratégico"
 ABA_QUESTOES = "Registro_Questoes"
 LINHA_INICIAL = 5  # 1ª linha de tópicos (cabeçalho na linha 4)
 
-# Visual escuro com roxo (modelo enviado pela Chris em 02/12/2026)
-VINHO, VINHO_CLARO, ROSE, PRETO, TEXTO, APAGADO = "#7C3AED", "#A78BFA", "#F5F3FF", "#0B0B14", "#E5E7EB", "#8B8FA8"
-CARD, BORDA = "#14142A", "#25254A"
+# Visual claro "Guia de Estudos" (modelo enviado pela Chris em 02/12/2026): azul-claro, branco e azul-marinho
+VINHO, VINHO_CLARO, ROSE, PRETO, TEXTO, APAGADO = "#2F5C8A", "#7FA9D6", "#1F3550", "#EAF2FA", "#26394F", "#6B7C93"
+CARD, BORDA = "#FFFFFF", "#D9E3EE"
 CICLO_INICIO = dt.date(2026, 12, 3)
 
 # Colunas da planilha (posição 1 = coluna A)
@@ -118,58 +119,115 @@ ETAPAS = [
     (dt.date(2027, 8, 29), "Avaliação psicológica"),
 ]
 
-st.set_page_config(page_title="Dashboard de Estudos", page_icon="📚", layout="wide")
+st.set_page_config(page_title="Guia de Estudos · PMPE", page_icon="📘", layout="wide")
 
-# ───────────────────────── Estilo preto & vinho ─────────────────────────
+# ───────────────────────── Estilo claro (Guia de Estudos) ─────────────────────────
 st.markdown(f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-html, body, [class*="css"], .stMarkdown, p, label, button, input {{ font-family: 'Inter', sans-serif; }}
-.stApp {{ background: {PRETO}; }}
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Manrope:wght@400;500;600;700&display=swap');
+html, body, [class*="css"], .stMarkdown, p, label, button, input, textarea {{ font-family: 'Manrope', sans-serif; }}
+.stApp {{ background: {PRETO}; color: {TEXTO}; }}
 [data-testid="stHeader"] {{ background: transparent; }}
-h1, h2, h3, h4 {{ font-family: 'Inter', sans-serif !important; color: {ROSE} !important; font-weight: 700 !important; letter-spacing: -.2px; }}
-.block-container {{ padding-top: 2.2rem; max-width: 1400px; }}
-.titulo {{ font-size: 1.9rem; font-weight: 800; color: {ROSE}; margin-bottom: 0; letter-spacing: -.5px; }}
-.titulo span {{ background: linear-gradient(90deg, #A78BFA, #7C3AED); -webkit-background-clip: text; color: transparent; }}
-.sub {{ color: {APAGADO}; font-size: .92rem; margin-top: 2px; }}
-.sub b {{ color: {VINHO_CLARO}; }}
-.kpi {{ background: {CARD}; border: 1px solid {BORDA}; border-radius: 16px; padding: 16px 18px; height: 100%;
-  box-shadow: 0 10px 30px rgba(0,0,0,.35); }}
+h1, h2, h3, h4 {{ font-family: 'Source Serif 4', Georgia, serif !important; color: {ROSE} !important; font-weight: 500 !important; }}
+.block-container {{ padding-top: 2rem; max-width: 1380px; }}
+.sobre {{ color: {APAGADO}; font-size: .72rem; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; }}
+.titulo {{ font-family: 'Source Serif 4', Georgia, serif; font-size: 2.5rem; font-weight: 500; color: {ROSE}; line-height: 1.15; margin: 2px 0; }}
+.titulo span {{ color: {ROSE}; }}
+.sub {{ color: {APAGADO}; font-size: .9rem; margin-top: 2px; }}
+.sub b {{ color: {ROSE}; }}
+.linha {{ border-top: 1px solid {BORDA}; margin: 18px 0 16px; }}
+.edital-rot {{ font-weight: 700; font-size: .85rem; color: {ROSE}; }}
+.bigpct {{ font-family: 'Source Serif 4', Georgia, serif; font-size: 4.3rem; line-height: 1; color: {ROSE}; }}
+.edital-lin {{ display: flex; justify-content: space-between; align-items: flex-end; }}
+.edital-lin small {{ color: {APAGADO}; font-size: .82rem; }}
+.barra2 {{ height: 8px; background: #E3ECF5; border-radius: 4px; display: flex; overflow: hidden; margin-top: 10px; }}
+.stats {{ display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid {BORDA}; border-bottom: 1px solid {BORDA}; margin: 16px 0 18px; }}
+.stats > div {{ display: flex; gap: 12px; padding: 14px 12px; align-items: flex-start; }}
+.stats > div + div {{ border-left: 1px solid {BORDA}; }}
+.stats .ico {{ font-size: 1.35rem; color: {ROSE}; line-height: 1.2; }}
+.stats b {{ display: block; font-size: 1.35rem; color: {ROSE}; }}
+.stats small {{ color: {APAGADO}; font-size: .78rem; }}
+.card {{ background: {CARD}; border: 1px solid {BORDA}; border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; }}
+.card .ch {{ font-family: 'Source Serif 4', Georgia, serif; color: {ROSE}; margin: 0 0 12px; font-size: 1.2rem; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }}
+.card .ch a, a.lnk {{ white-space: nowrap; font-family: 'Manrope', sans-serif; font-size: .8rem; font-weight: 700; color: {VINHO}; text-decoration: none; }}
+.card p {{ color: {APAGADO}; font-size: .86rem; margin: 0; }}
+.semana {{ display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }}
+.semana a {{ text-decoration: none; color: {ROSE}; border-radius: 10px; padding: 8px 0 6px; display: block; }}
+.semana a.hoje {{ background: #DCEAF7; }}
+.semana small {{ display: block; font-size: .62rem; font-weight: 700; letter-spacing: 1px; color: {APAGADO}; }}
+.semana b {{ display: block; font-family: 'Source Serif 4', Georgia, serif; font-size: 1.15rem; font-weight: 500; }}
+.semana i {{ font-style: normal; font-size: .65rem; color: #9AABBF; }}
+.marco {{ display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-top: 1px solid {BORDA}; font-size: .86rem; }}
+.marco .lab::before {{ content: "•"; color: {VINHO}; margin-right: 12px; }}
+.marco b {{ font-size: .85rem; white-space: nowrap; margin-left: 10px; }}
+.badge {{ white-space: nowrap; background: #FDF1CF; color: #8A6A12; font-size: .6rem; font-weight: 800; letter-spacing: .8px; border-radius: 999px; padding: 2px 8px; margin-left: 6px; text-transform: uppercase; }}
+.plano-cab {{ display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }}
+.plano-cab span:first-child {{ font-family: 'Source Serif 4', Georgia, serif; font-size: 1.45rem; color: {ROSE}; }}
+.plano-cab small {{ color: {APAGADO}; font-size: .8rem; }}
+.it b {{ color: {ROSE}; font-size: .92rem; }}
+.it small {{ display: block; color: {APAGADO}; font-size: .8rem; margin-top: 1px; }}
+.tag {{ text-align: right; color: {APAGADO}; font-size: .76rem; padding-top: 2px; }}
+.st-key-plano, .st-key-cartao {{ background: {CARD}; border: 1px solid {BORDA}; border-radius: 14px; padding: 18px 20px 14px; }}
+.st-key-plano [data-testid="stHorizontalBlock"] {{ border-left: 2px solid #E3ECF5; margin-left: 8px; padding-left: 4px; }}
+.st-key-plano [data-testid="stCheckbox"] {{ margin-left: -16px; }}
+[data-testid="stCheckbox"] label > span + div {{ border-radius: 50% !important; width: 18px; height: 18px; }}
+.kpi {{ background: {CARD}; border: 1px solid {BORDA}; border-radius: 14px; padding: 16px 18px; height: 100%; }}
 .kpi .topo {{ display: flex; align-items: center; gap: 10px; }}
-.kpi .ic {{ width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; }}
-.kpi .rot {{ color: {APAGADO}; font-size: .78rem; font-weight: 500; }}
-.kpi .val {{ color: #fff; font-size: 1.75rem; font-weight: 800; line-height: 1.2; margin-top: 10px; letter-spacing: -.5px; }}
+.kpi .ic {{ width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }}
+.kpi .rot {{ color: {APAGADO}; font-size: .78rem; font-weight: 600; }}
+.kpi .val {{ color: {ROSE}; font-family: 'Source Serif 4', Georgia, serif; font-size: 1.9rem; line-height: 1.2; margin-top: 8px; }}
 .kpi .det {{ color: {APAGADO}; font-size: .8rem; }}
-.barra {{ height: 6px; background: #22223F; border-radius: 6px; margin-top: 10px; overflow: hidden; }}
+.barra {{ height: 6px; background: #E3ECF5; border-radius: 6px; margin-top: 10px; overflow: hidden; }}
 .barra > div {{ height: 100%; border-radius: 6px; }}
-.card-tit {{ color: #fff; font-weight: 700; font-size: 1rem; margin: 6px 0 6px; }}
-.chip {{ display: inline-block; border: 1px solid {BORDA}; border-radius: 999px; padding: 4px 12px; margin: 4px 6px 0 0;
+.card-tit {{ color: {ROSE}; font-family: 'Source Serif 4', Georgia, serif; font-size: 1.2rem; margin: 8px 0 8px; }}
+.chip {{ display: inline-block; border: 1px solid {BORDA}; border-radius: 999px; padding: 3px 11px; margin: 4px 6px 0 0;
   color: {TEXTO}; font-size: .8rem; background: {CARD}; }}
-.chip b {{ color: {VINHO_CLARO}; }}
+.chip b {{ color: {VINHO}; }}
 .mat-dia {{ background: {CARD}; border: 1px solid {BORDA}; border-left: 4px solid {VINHO}; border-radius: 10px;
-  padding: 8px 12px; margin: 10px 0 4px; color: #fff; display: flex; justify-content: space-between; }}
+  padding: 8px 12px; margin: 10px 0 4px; color: {ROSE}; display: flex; justify-content: space-between; }}
 .mat-dia span {{ color: {APAGADO}; font-size: .8rem; }}
+.dia {{ background: {CARD}; border: 1px solid {BORDA}; border-radius: 12px; padding: 10px 10px; min-height: 150px; font-size: .78rem; }}
+.dia.hoje {{ border: 2px solid {VINHO}; }}
+.dia .n {{ font-family: 'Source Serif 4', Georgia, serif; font-size: 1.2rem; color: {ROSE}; }}
+.dia .m {{ border-left: 3px solid; padding-left: 6px; margin-top: 6px; color: {TEXTO}; line-height: 1.25; }}
+.dia .m small {{ color: {APAGADO}; display: block; }}
+.cal {{ display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }}
+.cal .cab {{ text-align: center; font-size: .66rem; font-weight: 700; letter-spacing: 1px; color: {APAGADO}; }}
+.cal .d {{ background: {CARD}; border: 1px solid {BORDA}; border-radius: 10px; min-height: 92px; padding: 6px 7px; font-size: .7rem; }}
+.cal .d.fora {{ opacity: .35; }}
+.cal .d.hoje {{ border: 2px solid {VINHO}; }}
+.cal .d.prova {{ background: #FDF1CF; }}
+.cal .d b {{ font-family: 'Source Serif 4', Georgia, serif; font-size: .95rem; color: {ROSE}; }}
+.cal .d div {{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: {TEXTO}; }}
 .resumo {{ background: {CARD}; border: 1px solid {BORDA}; border-radius: 14px; padding: 18px 22px; color: {TEXTO}; line-height: 1.6; }}
-.flash {{ background: linear-gradient(160deg, #1E1A3F, {CARD}); border: 1px solid {VINHO}; border-radius: 18px;
+.flash {{ background: {CARD}; border: 1px solid {BORDA}; border-radius: 16px;
   padding: 34px 28px; text-align: center; font-size: 1.15rem; color: {TEXTO}; min-height: 150px; }}
-.flash small {{ display:block; color: {APAGADO}; font-size: .75rem; letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 12px; }}
-[data-testid="stPlotlyChart"], [data-testid="stDataFrame"] {{ background: {CARD}; border: 1px solid {BORDA}; border-radius: 16px; padding: 6px; }}
-.stButton > button, .stFormSubmitButton > button, .stLinkButton > a {{ border: 1px solid {BORDA}; color: {TEXTO}; background: {CARD}; border-radius: 10px; }}
-.stButton > button:hover, .stFormSubmitButton > button:hover, .stLinkButton > a:hover {{ background: {VINHO}; color: #fff; border-color: {VINHO}; }}
-.stButton > button[kind="primary"] {{ background: {VINHO}; color: #fff; border-color: {VINHO}; }}
-[data-testid="stSidebar"] {{ background: #10101F; border-right: 1px solid {BORDA}; }}
-[data-testid="stSidebar"] .stButton > button {{ border: none; background: transparent; justify-content: flex-start; text-align: left; color: {APAGADO}; }}
-[data-testid="stSidebar"] .stButton > button[kind="primary"] {{ background: linear-gradient(90deg, #7C3AED, #6D28D9); color: #fff;
-  box-shadow: 0 6px 18px rgba(124,58,237,.35); }}
-[data-testid="stSidebar"] .stButton > button:hover {{ background: #1E1E3A; color: #fff; }}
-.logo {{ display: flex; align-items: center; gap: 10px; margin: 4px 0 10px; }}
-.logo .ic {{ width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #8B5CF6, #6D28D9);
-  display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }}
-.logo b {{ color: #fff; font-size: 1.05rem; display: block; }}
-.logo small {{ color: {APAGADO}; font-size: .75rem; }}
-.menu-rot {{ color: #5E6180; font-size: .7rem; letter-spacing: 1.3px; text-transform: uppercase; margin: 14px 0 2px 6px; }}
+.flash small {{ display:block; color: {APAGADO}; font-size: .72rem; letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 12px; }}
+.degrau {{ display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 14px; }}
+.degrau span {{ background: {CARD}; border: 1px solid {BORDA}; border-radius: 10px; padding: 6px 10px; font-size: .8rem; color: {ROSE}; }}
+[data-testid="stPlotlyChart"] {{ background: {CARD}; border: 1px solid {BORDA}; border-radius: 14px; padding: 6px; }}
+.stButton > button, .stFormSubmitButton > button, .stLinkButton > a, .stDownloadButton > button {{ border: 1px solid {BORDA}; color: {ROSE}; background: {CARD}; border-radius: 10px; font-weight: 600; }}
+.stButton > button:hover, .stFormSubmitButton > button:hover, .stLinkButton > a:hover {{ border-color: {VINHO}; color: {VINHO}; }}
+.stButton > button[kind="primary"] {{ background: #253A55; color: #fff; border-color: #253A55; }}
+.stButton > button[kind="primary"]:hover {{ background: #1B2C42; color: #fff; }}
+.stButton > button[kind="tertiary"] {{ border: none; background: transparent; color: {VINHO}; font-weight: 700; font-size: .8rem; padding: 0; min-height: 0; }}
+[data-testid="stSidebar"] {{ background: #FFFFFF; border-right: 1px solid {BORDA}; }}
+[data-testid="stSidebar"] .stButton > button {{ border: none; background: transparent; justify-content: flex-start; text-align: left;
+  color: {ROSE}; font-weight: 500; padding: 4px 10px; min-height: 34px; }}
+[data-testid="stSidebar"] .stButton > button > div {{ justify-content: flex-start; width: 100%; }}
+[data-testid="stSidebar"] .stButton > button p {{ text-align: left; }}
+[data-testid="stSidebar"] .stButton > button[kind="primary"] {{ background: #E3EEF9; color: {ROSE}; font-weight: 700; }}
+[data-testid="stSidebar"] .stButton > button:hover {{ background: #F1F6FC; color: {ROSE}; }}
+[data-testid="stSidebar"] [data-testid="stExpander"] {{ border: none; background: transparent; }}
+[data-testid="stSidebar"] [data-testid="stExpander"] details {{ border: none !important; background: transparent !important; }}
+[data-testid="stSidebar"] [data-testid="stExpander"] summary {{ background: transparent !important; border: none !important; }}
+[data-testid="stSidebar"] [data-testid="stExpander"] summary:hover {{ background: #F1F6FC !important; }}
+[data-testid="stSidebar"] [data-testid="stExpander"] summary {{ padding: 6px 10px; font-weight: 500; color: {ROSE}; }}
+[data-testid="stSidebar"] [data-testid="stExpander"] [data-testid="stExpanderDetails"] {{ padding: 0 0 4px 22px; }}
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {{ gap: .15rem; }}
+.marca {{ font-family: 'Source Serif 4', Georgia, serif; font-size: 1.55rem; color: {ROSE}; margin: 0 0 14px 4px; }}
+.marca small {{ display: block; font-family: 'Manrope', sans-serif; font-size: .66rem; letter-spacing: 1.5px; color: {APAGADO}; font-weight: 700; margin-top: 4px; }}
 [data-testid="stExpander"] {{ border: 1px solid {BORDA}; border-radius: 12px; background: {CARD}; }}
-[data-testid="stCheckbox"] label p {{ font-size: .92rem; }}
 hr {{ border-color: {BORDA} !important; }}
 </style>
 """, unsafe_allow_html=True)
@@ -629,12 +687,12 @@ def kpi(rotulo, valor, detalhe="", progresso=None, icone="📊", cor="#8B5CF6"):
 
 
 def estilo(fig, altura=330, titulo=None):
-    fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                      font=dict(color=TEXTO, family="Inter"), height=altura, showlegend=False,
+    fig.update_layout(template="plotly_white", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+                      font=dict(color=TEXTO, family="Manrope"), height=altura, showlegend=False,
                       margin=dict(l=10, r=20, t=50 if titulo else 10, b=10),
-                      title=dict(text=titulo, font=dict(color="#FFFFFF", size=15, family="Inter")))
-    fig.update_xaxes(gridcolor="#1F1F3A", zerolinecolor="#1F1F3A")
-    fig.update_yaxes(gridcolor="#1F1F3A", zerolinecolor="#1F1F3A")
+                      title=dict(text=titulo, font=dict(color=ROSE, size=16, family="Source Serif 4, Georgia, serif")))
+    fig.update_xaxes(gridcolor="#E3ECF5", zerolinecolor="#E3ECF5")
+    fig.update_yaxes(gridcolor="#E3ECF5", zerolinecolor="#E3ECF5")
     return fig
 
 
@@ -849,8 +907,12 @@ topicos, registros, questoes, plano_feito, config = carregar(ARQ.stat().st_mtime
 ciclo = carregar_ciclo(ARQ_FASES.stat().st_mtime if ARQ_FASES.exists() else 0)
 banca = carregar_banca(ARQ_BANCA.stat().st_mtime if ARQ_BANCA.exists() else 0)
 base_estudos = carregar_base(tuple(f.stat().st_mtime for f in sorted(PASTA_ESTUDOS.glob("*.md"))))
-hoje = dt.date.today()
+agora = dt.datetime.now(ZoneInfo("America/Recife"))
+hoje = agora.date()
 st.session_state.setdefault("pagina", "inicio")
+if st.query_params.get("p"):  # links dos cartões (ex.: "Ver planejamento →")
+    st.session_state.pagina = st.query_params["p"]
+    del st.query_params["p"]
 pagina = st.session_state.pagina
 
 if "aviso" in st.session_state:
@@ -858,152 +920,62 @@ if "aviso" in st.session_state:
     st.toast(_msg, icon=_ic)
 
 # ───────────────────────── Menu lateral ─────────────────────────
+n_rev = len(revisoes_pendentes(topicos, hoje))
+q_hoje = int(questoes.loc[questoes["Data"] == hoje, "Questões"].sum()) if len(questoes) else 0
+meta_q_hoje = sum(r["Meta de Questões"] for r in ciclo.get(hoje, [])) or config["meta_q"]
+meta, inicio = config["meta"], config["inicio"]
+MENU = [  # (rótulo, página, ícone, grupo)
+    ("Início", "inicio", "home", None),
+    ("Raio-X", "raiox", "radar", None),
+    ("Semana", "semana", None, "Planejamento"),
+    ("Calendário", "calendario", None, "Planejamento"),
+    ("O ano", "ano", None, "Planejamento"),
+    ("Minha rotina", "rotina", None, "Planejamento"),
+    ("Editais e trilhas", "editais", None, "Estudos"),
+    (f"Revisões · {n_rev}" if n_rev else "Revisões", "revisoes", None, "Estudos"),
+    (f"Questões · {q_hoje}/{meta_q_hoje}", "questoes", None, "Estudos"),
+    ("Provas e simulados", "simulados", None, "Estudos"),
+    ("Caderno de erros", "erros", None, "Estudos"),
+    ("Anki", "anki", None, "Estudos"),
+    ("Materiais", "materiais", None, "Estudos"),
+    ("Comparativo", "comparativo", None, "Estudos"),
+    ("Resumo do dia", "resumo_dia", "menu_book", None),
+    ("Plano de carreira", "carreira", None, "Carreira"),
+    ("Metas", "metas", None, "Carreira"),
+    ("Concursos", "concursos", "explore", None),
+    ("Relatórios", "relatorios", "bar_chart", None),
+]
+GRUPOS = {"Planejamento": "calendar_month", "Estudos": "menu_book", "Carreira": "work"}
+ORDEM_MENU = ["inicio", "raiox", "Planejamento", "Estudos", "resumo_dia", "Carreira", "concursos", "relatorios"]
+
+
+def _busca():
+    if st.session_state.get("busca", "").strip():
+        ir("busca")
+
+
 with st.sidebar:
-    st.markdown("<div class='logo'><div class='ic'>🎖️</div><div><b>PMPE Estudos</b>"
-                "<small>Soldado e Oficial · AOCP</small></div></div><div class='menu-rot'>Menu</div>", unsafe_allow_html=True)
-    st.button("🏠 Início", on_click=ir, args=("inicio",), width="stretch",
-              type="primary" if pagina == "inicio" else "secondary")
-    st.button("📚 Estudar", on_click=ir, args=("estudar",), width="stretch",
-              type="primary" if pagina == "estudar" else "secondary")
-    st.button("📝 Resumo do dia", on_click=ir, args=("resumo_dia",), width="stretch",
-              type="primary" if pagina == "resumo_dia" else "secondary")
-    q_hoje = int(questoes.loc[questoes["Data"] == hoje, "Questões"].sum()) if len(questoes) else 0
-    meta_q_hoje = sum(r["Meta de Questões"] for r in ciclo.get(hoje, [])) or config["meta_q"]
-    st.button(f"❓ Questões ({q_hoje}/{meta_q_hoje} hoje)", on_click=ir, args=("questoes",), width="stretch",
-              type="primary" if pagina == "questoes" else "secondary")
-    n_rev = len(revisoes_pendentes(topicos, hoje))
-    st.button(f"🔁 Revisões ({n_rev})", on_click=ir, args=("revisoes",), width="stretch",
-              type="primary" if pagina == "revisoes" else "secondary")
-    st.markdown("<div class='menu-rot'>Cargos</div>", unsafe_allow_html=True)
-    for chave, conc in CONCURSOS.items():
-        df_c = topicos[topicos[chave]]
-        pct = df_c["Status"].isin(FEITO).mean() * 100 if len(df_c) else 0
-        ativo = pagina == f"conc:{chave}"
-        with st.expander(f"{conc['icone']} PMPE {chave} · {pct:.0f}%", expanded=ativo):
-            mat_ativa = st.session_state.get("materia_sel") if ativo else None
-            st.button("📋 Todas as matérias", key=f"nav_{chave}_todas", width="stretch",
-                      on_click=ir, args=(f"conc:{chave}",), kwargs={"materia_sel": None},
-                      type="primary" if ativo and not mat_ativa else "secondary")
-            for mat, g in df_c.groupby("Matéria", sort=False):
-                p = g["Status"].isin(FEITO).mean() * 100
-                st.button(f"{mat} · {p:.0f}%", key=f"nav_{chave}_{mat}", width="stretch",
-                          on_click=ir, args=(f"conc:{chave}",), kwargs={"materia_sel": mat},
-                          type="primary" if ativo and mat_ativa == mat else "secondary")
-    st.write("")
-    with st.expander("⚙️ Metas e arquivo"):
-        meta = st.number_input("Meta semanal de horas", 1.0, 80.0, float(config["meta"]), 0.5, format="%.1f",
-                               help="O cronograma sugere 24h a 30h por semana até janeiro e 30h a 35h em fevereiro.")
-        inicio = st.date_input("Início do plano", config["inicio"], format="DD/MM/YYYY")
-        meta_q = st.number_input("Meta de questões por dia", 5, 200, int(config["meta_q"]), 5)
-        if (meta, inicio, meta_q) != (config["meta"], config["inicio"], config["meta_q"]):
-            if st.button("Salvar metas", width="stretch"):
-                if salvar(config={"meta": meta, "inicio": inicio, "meta_q": meta_q}):
-                    st.rerun()
-        st.caption(f"💾 Último salvamento: {st.session_state.get('ultimo_salvo', '—')}")
-        if st.button("🔄 Recarregar planilha", width="stretch",
-                     help="Use depois de editar a planilha direto no Excel."):
-            st.cache_data.clear()
-            st.session_state.versao = st.session_state.get("versao", 0) + 1
-            st.rerun()
-        st.caption("Feche a planilha no Excel enquanto usa o app, senão o salvamento é bloqueado.")
-
-
-# ═════════════ Página: Início ═════════════
-def pagina_inicio():
-    dias_prova = (PROVA - hoje).days
-    st.markdown(f'<div class="titulo">Dashboard</div><div class="sub">Bom estudo, Chris · '
-                f'{"faltam <b>" + str(dias_prova) + " dias</b> para a prova (" + f"{PROVA:%d/%m/%Y}" + ")" if dias_prova >= 0 else "prova feita"}'
-                f' · 🪖 Soldado de manhã · ⭐ Oficial à tarde</div>', unsafe_allow_html=True)
-    prox = next(((d, e) for d, e in ETAPAS if d >= hoje), None)
-    if prox:
-        st.markdown(f'<span class="chip">Próxima etapa: <b>{prox[1]}</b> em {prox[0]:%d/%m/%Y}</span>', unsafe_allow_html=True)
-    st.write("")
-
-    horas = registros["Minutos"].sum() / 60 if len(registros) else 0.0
-    planejadas = meta / 7 * max(1, (hoje - inicio).days + 1)
-    feitos = int(topicos["Status"].isin(FEITO).sum())
-    pct = feitos / len(topicos) * 100 if len(topicos) else 0
-    tot_q = int(topicos["Nº Questões"].sum())  # inclui o que veio da planilha antiga e o registrado aqui
-    q_hoje = int(questoes.loc[questoes["Data"] == hoje, "Questões"].sum()) if len(questoes) else 0
-    meta_hoje = sum(r["Meta de Questões"] for r in ciclo.get(hoje, [])) or int(config["meta_q"])
-    k1, k2, k3, k4 = st.columns(4)
-    with k1:
-        kpi("Horas estudadas", fmt_h(horas), f"de {fmt_h(planejadas)} planejadas", horas / planejadas * 100 if planejadas else 0,
-            "⏱️", "#8B5CF6")
-    with k2:
-        kpi("Recorte concluído", fmt_p(pct), f"{feitos} de {len(topicos)} tópicos", pct, "✅", "#22C55E")
-    with k3:
-        kpi("Questões hoje", f"{q_hoje}/{meta_hoje}", f"{tot_q} no total", q_hoje / meta_hoje * 100 if meta_hoje else 0,
-            "❓", "#F59E0B")
-    with k4:
-        ac = taxa_acerto(topicos)
-        kpi("Taxa de acertos", fmt_p(ac), "meta: 70% ou mais", ac, "🎯", "#3B82F6")
-    st.write("")
-
-    g1, g2 = st.columns([2, 1], gap="medium")
-    with g1:
-        dias30 = pd.date_range(hoje - dt.timedelta(days=29), hoje).date
-        por_dia_q = questoes.groupby("Data")["Questões"].sum() if len(questoes) else pd.Series(dtype=float)
-        por_dia_h = registros.groupby("Data")["Minutos"].sum() / 60 if len(registros) else pd.Series(dtype=float)
-        fig = go.Figure()
-        fig.add_scatter(x=list(dias30), y=[por_dia_q.get(d, 0) for d in dias30], mode="lines", name="Questões",
-                        line=dict(color="#A78BFA", width=3, shape="spline"), fill="tozeroy",
-                        fillcolor="rgba(139,92,246,.35)")
-        fig.add_scatter(x=list(dias30), y=[round(por_dia_h.get(d, 0), 1) for d in dias30], mode="lines", name="Horas",
-                        line=dict(color="#22D3EE", width=2, shape="spline", dash="dot"), yaxis="y2")
-        fig.update_layout(yaxis=dict(rangemode="tozero"), yaxis2=dict(overlaying="y", side="right", showgrid=False, title=None, rangemode="tozero"),
-                          showlegend=True, legend=dict(orientation="h", y=1.12, x=1, xanchor="right"))
-        fig.update_xaxes(tickformat="%d/%m")
-        st.markdown('<div class="card-tit">Desempenho diário · últimos 30 dias</div>', unsafe_allow_html=True)
-        st.plotly_chart(estilo(fig, 300), width="stretch", key="graf_diario")
-    with g2:
-        cont = topicos["Status"].replace({"Revisado": "Concluído"}).value_counts()
-        rot = ["Concluído", "Em Andamento", "Não Iniciado"]
-        fig = go.Figure(go.Pie(labels=rot, values=[int(cont.get(r, 0)) for r in rot], hole=.72, sort=False,
-                               marker=dict(colors=["#8B5CF6", "#22D3EE", "#2A2A45"]), textinfo="none"))
-        fig.add_annotation(text=f"<b>{pct:.0f}%</b><br><span style='font-size:12px;color:{APAGADO}'>concluído</span>",
-                           showarrow=False, font=dict(size=26, color=ROSE))
-        fig.update_layout(showlegend=True, legend=dict(orientation="h", y=-0.05))
-        st.markdown('<div class="card-tit">Progresso do recorte</div>', unsafe_allow_html=True)
-        st.plotly_chart(estilo(fig, 300), width="stretch", key="graf_donut")
-
-    esq, dir_ = st.columns([1.15, 1], gap="medium")
-    with esq:
-        st.markdown('<div class="card-tit">🎯 Plano de hoje</div>', unsafe_allow_html=True)
-        plano_do_dia(hoje)
-    with dir_:
-        st.markdown('<div class="card-tit">📊 Desempenho por matéria</div>', unsafe_allow_html=True)
-        res = resumo_materias(topicos)
-        st.dataframe(res[["Matéria", "% Concluído", "questoes", "% Acerto"]], hide_index=True, width="stretch",
-                     height=min(38 * len(res) + 40, 460),
-                     column_config={"% Concluído": st.column_config.ProgressColumn("Concluído", min_value=0, max_value=100, format="%.0f%%"),
-                                    "questoes": st.column_config.NumberColumn("Questões"),
-                                    "% Acerto": st.column_config.NumberColumn("Acerto", format="%.0f%%")})
-        if n_rev:
-            st.button(f"🔁 Você tem {n_rev} revisão(ões) espaçada(s) vencida(s)", on_click=ir, args=("revisoes",),
-                      width="stretch")
-
-    st.write("")
-    p1, p2 = st.columns([1, 1.15], gap="medium")
-    with p1:
-        st.markdown('<div class="card-tit">🍅 Pomodoro</div>', unsafe_allow_html=True)
-        pomodoro()
-        hoje_reg = registros[registros["Data"] == hoje] if len(registros) else registros
-        mins_hoje = hoje_reg["Minutos"].sum() if len(hoje_reg) else 0
-        st.caption(f"Hoje: **{fmt_h(mins_hoje / 60)}** de {fmt_h(meta / 7)}")
-        registrar_estudo(topicos, "inicio")
-    with p2:
-        st.markdown('<div class="card-tit">📅 Próximos dias do ciclo</div>', unsafe_allow_html=True)
-        linhas = []
-        for d in sorted(k for k in ciclo if hoje < k <= hoje + dt.timedelta(days=6)):
-            for r in ciclo[d]:
-                linhas.append({"Dia": f"{d:%d/%m} {r['Dia da Semana'][:3]}", "Ordem": r["Ordem"],
-                               "Matéria": info_materia(r["Matéria"])[0],
-                               "Novo": r["Cód"] or "revisão + questões", "Questões": r["Meta de Questões"]})
-        if linhas:
-            st.dataframe(pd.DataFrame(linhas), hide_index=True, width="stretch", height=min(36 * len(linhas) + 40, 520))
+    st.markdown("<div class='marca'>Guia de Estudos<small>PMPE 2027</small></div>", unsafe_allow_html=True)
+    st.text_input("Buscar", placeholder="Buscar tópico ou lei", key="busca", label_visibility="collapsed",
+                  icon=":material/search:", on_change=_busca)
+    ativo_ = "editais" if pagina.startswith("conc:") else pagina
+    for chave_menu in ORDEM_MENU:
+        if chave_menu in GRUPOS:
+            itens_ = [m for m in MENU if m[3] == chave_menu]
+            with st.expander(chave_menu, expanded=True, icon=f":material/{GRUPOS[chave_menu]}:"):
+                for rot, pg, _, _ in itens_:
+                    st.button(rot, key=f"menu_{pg}", on_click=ir, args=(pg,), width="stretch",
+                              type="primary" if ativo_ == pg else "secondary")
         else:
-            st.caption("Sem ciclo cadastrado para os próximos dias.")
+            rot, pg, ic, _ = next(m for m in MENU if m[1] == chave_menu)
+            st.button(rot, key=f"menu_{pg}", on_click=ir, args=(pg,), width="stretch", icon=f":material/{ic}:",
+                      type="primary" if ativo_ == pg else "secondary")
+    st.caption(f"💾 Último salvamento: {st.session_state.get('ultimo_salvo', '—')}")
+    if st.button("Recarregar planilha", icon=":material/refresh:", width="stretch",
+                 help="Use depois de editar a planilha direto no Excel."):
+        st.cache_data.clear()
+        st.session_state.versao = st.session_state.get("versao", 0) + 1
+        st.rerun()
 
 
 def plano_do_dia(dia):
@@ -1047,11 +1019,12 @@ def plano_do_dia(dia):
 
 
 # ═════════════ Página: cargo (Soldado ou Oficial) ═════════════
-def pagina_concurso(chave):
+def pagina_concurso(chave, titulo=True):
     conc = CONCURSOS[chave]
     df = topicos[topicos[chave]]
     mat = st.session_state.get("materia_sel")
-    st.markdown(f'<div class="titulo">{conc["icone"]} <span>{conc["nome"]}</span></div>', unsafe_allow_html=True)
+    if titulo:
+        st.markdown(f'<div class="titulo">{conc["icone"]} <span>{conc["nome"]}</span></div>', unsafe_allow_html=True)
     st.markdown(f"<span class='chip'>Banca <b>{conc['banca']}</b></span>"
                 f"<span class='chip'>Prova <b>{conc['prova']:%d/%m/%Y}</b> · faltam {(conc['prova'] - hoje).days} dias</span>"
                 f"<span class='chip'>Turno <b>{conc['turno']}</b></span>"
@@ -1566,15 +1539,707 @@ def pagina_resumo_dia():
                        mime="text/markdown")
 
 
+# ═════════════ Apoio do visual "Guia de Estudos" ═════════════
+DIAS_PT = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"]
+DIAS_CURTO = ["SEG", "TER", "QUA", "QUI", "SEX", "SÁB", "DOM"]
+MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro",
+         "novembro", "dezembro"]
+REV_ROTULO = {"R1 (24h)": "D+1", "R2 (7d)": "D+7", "R3 (15d)": "D+15", "R4 (30d)": "D+30"}
+TOPICO_POR_COD = dict(zip(topicos["Cód"], topicos["Tópico"]))
+FIM_NOVOS = max([d for d, rs in ciclo.items() if any(r["Cód"] for r in rs)], default=PROVA)
+ABA_SIMULADOS, ABA_ERROS, ABA_ANKI = "Simulados", "Caderno_Erros", "Anki"
+CAB_EXTRA = {
+    ABA_SIMULADOS: ["Data", "Prova", "Acertos", "Questões", "Redação (nota)", "Observações"],
+    ABA_ERROS: ["Data", "Matéria", "Cód", "O que errei", "Por que errei", "O certo é", "Revisado"],
+    ABA_ANKI: ["Data", "Cód", "Pergunta", "Resultado"],
+}
+
+
+def encurtar(txt, n):
+    return txt if len(txt) <= n else txt[:n].rsplit(" ", 1)[0] + "…"
+
+
+def data_longa(d):
+    return f"{DIAS_PT[d.weekday()]}, {d.day} de {MESES[d.month - 1]} de {d.year}"
+
+
+def saudacao():
+    h = agora.hour
+    return "Bom dia" if 5 <= h < 12 else "Boa tarde" if h < 18 else "Boa noite"
+
+
+def fase_semana(d):
+    if d < CICLO_INICIO:
+        return "Fase 0 · aquecimento"
+    sem = (d - CICLO_INICIO).days // 7 + 1
+    if d <= FIM_NOVOS:
+        return f"Fase 1 · tópicos novos · semana {sem}"
+    if d < PROVA:
+        return f"Fase 2 · reta final · semana {sem}"
+    return "Depois da prova · TAF e próximas etapas"
+
+
+def fmt_min(m):
+    h, m = divmod(int(round(m)), 60)
+    return f"{h} h {m:02d}" if h else f"{m} min"
+
+
+def ler_extra(aba):
+    cab = CAB_EXTRA[aba]
+    try:
+        wb = load_workbook(ARQ, data_only=True, read_only=True)
+        if aba not in wb.sheetnames:
+            return pd.DataFrame(columns=cab)
+        linhas = [list(r[:len(cab)]) + [None] * (len(cab) - len(r[:len(cab)]))
+                  for r in wb[aba].iter_rows(min_row=2, values_only=True) if r and not vazio(r[0])]
+    except Exception:
+        return pd.DataFrame(columns=cab)
+    df = pd.DataFrame(linhas, columns=cab)
+    df["Data"] = df["Data"].map(para_data)
+    df["linha"] = range(2, len(df) + 2)
+    return df
+
+
+def salvar_extra(aba, nova=None, editar=None):
+    """Grava numa aba extra da planilha (simulados, caderno de erros, anki). editar = (linha, coluna, valor)."""
+    try:
+        fazer_backup()
+        wb = load_workbook(ARQ)
+        if aba not in wb.sheetnames:
+            wb.create_sheet(aba).append(CAB_EXTRA[aba])
+        ws = wb[aba]
+        if nova:
+            ws.append(nova)
+            ws.cell(ws.max_row, 1).number_format = "DD/MM/YYYY"
+        if editar:
+            ws.cell(editar[0], CAB_EXTRA[aba].index(editar[1]) + 1).value = editar[2]
+        wb.save(ARQ)
+        enviar_ao_github(ARQ)
+    except PermissionError:
+        st.error("⚠️ Não consegui salvar: a planilha está aberta no Excel. Feche o arquivo e tente de novo.")
+        return False
+    st.cache_data.clear()
+    st.session_state.versao = st.session_state.get("versao", 0) + 1
+    st.session_state.ultimo_salvo = dt.datetime.now().strftime("%H:%M:%S")
+    return True
+
+
+def itens_do_dia(dia):
+    """Atividades do ciclo no dia, na ordem: revisar a matéria, estudar o tópico novo, fazer as questões."""
+    itens = []
+    linhas = ciclo.get(dia, [])
+    apertado = plano_feito.get((dia, ITEM_APERTADO), False)
+    for n, r in enumerate(linhas):
+        nome, cor, emoji = info_materia(r["Matéria"])
+        so_questoes = apertado and n > 0
+        if r["Revisar antes"] and not so_questoes:
+            cods = [c.strip() for c in str(r["Revisar antes"]).split(",") if c.strip()]
+            itens.append({"titulo": f"Revisar {nome}", "sub": encurtar(", ".join(assunto_curto(TOPICO_POR_COD.get(c, c)) for c in cods), 150),
+                          "tag": "revisão", "txt": f"🔁 Revisar antes: {r['Revisar antes']}", "min": min(40, 6 * len(cods)),
+                          "cor": cor})
+        if r["Cód"] and not so_questoes:
+            itens.append({"titulo": f"{nome} · {r['Cód']}", "sub": r["Tópico novo"], "tag": "novo",
+                          "txt": f"📖 Estudar: {r['Cód']} · {r['Tópico novo']}", "min": 50, "cod": r["Cód"], "cor": cor})
+        itens.append({"titulo": f"Questões de {nome}", "sub": f"{r['Meta de Questões']} questões AOCP no QConcursos ou TecConcursos",
+                      "tag": "questões", "txt": f"❓ {r['Meta de Questões']} questões AOCP de {nome}",
+                      "min": int(r["Meta de Questões"] or 10) * 2.5, "questoes": True, "cor": cor})
+    return itens
+
+
+ITEM_APERTADO = "⚡ Dia apertado"
+
+
+def marcos():
+    lista = [(CICLO_INICIO, "Começa o ciclo 1", True), (FIM_NOVOS, "Fim dos tópicos novos", True),
+             (FIM_NOVOS + dt.timedelta(days=1), "Reta final: só revisão e questões", True)]
+    lista += [(d, "Simulado completo (4h30)", True) for d in SIMULADOS_SUGERIDOS]
+    lista += [(d, e, False) for d, e in ETAPAS]
+    return sorted(lista)
+
+
+SIMULADOS_SUGERIDOS = [dt.date(2027, 1, 9), dt.date(2027, 1, 23), dt.date(2027, 2, 6), dt.date(2027, 2, 13)]
+
+
+def cabecalho(sobre, titulo, sub=""):
+    st.markdown(f"<div class='sobre'>{sobre}</div><div class='titulo'>{titulo}</div>"
+                + (f"<div class='sub'>{sub}</div>" if sub else ""), unsafe_allow_html=True)
+    st.write("")
+
+
+# ═════════════ Página: Início ═════════════
+def pagina_inicio():
+    esq, dir_ = st.columns([2, 1.05], gap="large")
+    with esq:
+        st.markdown(f"<div class='sobre'>{data_longa(hoje)}</div><div class='titulo'>{saudacao()}, Chris.</div>"
+                    f"<div class='sub'>{fase_semana(hoje)}</div><div class='linha'></div>", unsafe_allow_html=True)
+        feitos = int(topicos["Status"].isin(FEITO).sum())
+        andam = int((topicos["Status"] == "Em Andamento").sum())
+        n = len(topicos) or 1
+        pct = feitos / n * 100
+        horas = registros["Minutos"].sum() / 60 if len(registros) else 0.0
+        ac = taxa_acerto(topicos)
+        dominio = (topicos["Status"].isin(FEITO) & (topicos["% Acerto"] >= 80)).sum() / n * 100
+        st.markdown(
+            f"<div class='edital-rot'>Recorte do edital PMPE (Soldado e Oficial)</div>"
+            f"<div class='edital-lin'><span class='bigpct'>{pct:.0f}%</span><small>{feitos} de {len(topicos)} tópicos vistos"
+            f" · {andam} em andamento</small></div>"
+            f"<div class='barra2'><div style='width:{pct:.1f}%;background:#7FA9D6'></div>"
+            f"<div style='width:{andam / n * 100:.1f}%;background:#C9DCF0'></div></div>"
+            f"<div class='stats'><div><span class='ico'>◷</span><div><b>{fmt_h(horas).replace(',0 h', ' h')}</b>"
+            f"<small>de estudo registrado</small></div></div>"
+            f"<div><span class='ico'>◎</span><div><b>{fmt_p(ac) if ac else '—'}</b><small>de acertos em "
+            f"{int(topicos['Nº Questões'].sum())} questões</small></div></div>"
+            f"<div><span class='ico'>❒</span><div><b>{dominio:.0f}%</b><small>de domínio (80%+ de acerto)</small></div></div></div>",
+            unsafe_allow_html=True)
+
+        itens = itens_do_dia(hoje)
+        pend = revisoes_pendentes(topicos, hoje)
+        pend = pend.sort_values("Vence em") if len(pend) else pend
+        total_min = sum(i["min"] for i in itens) + 10 * len(pend)
+        feitos_hoje = sum(plano_feito.get((hoje, i["txt"]), False) for i in itens)
+        v = st.session_state.get("versao", 0)
+        with st.container(key="plano"):
+            st.markdown(f"<div class='plano-cab'><span>Seu plano de hoje</span><small>{feitos_hoje} de "
+                        f"{len(itens) + len(pend)} atividades · {fmt_min(total_min)}</small></div>", unsafe_allow_html=True)
+            if plano_feito.get((hoje, ITEM_APERTADO), False):
+                st.caption("⚡ Modo dia apertado: só a 1ª matéria completa e as questões das outras.")
+            for k, (_, r) in enumerate(pend.head(3).iterrows() if len(pend) else []):
+                c0, c1, c2 = st.columns([.06, .76, .18])
+                c0.checkbox("feito", key=f"ini_rev_{r['id']}_{r['Coluna']}_v{v}", label_visibility="collapsed",
+                            on_change=lambda i=r["id"], c=r["Coluna"]: salvar([(i, c, "Feito")]))
+                c1.markdown(f"<div class='it'><b>Revisão {REV_ROTULO[r['Coluna']]}</b><small>{r['Tópico']}</small></div>",
+                            unsafe_allow_html=True)
+                c2.markdown("<div class='tag'>revisão</div>", unsafe_allow_html=True)
+            if len(pend) > 3:
+                st.button(f"mais {len(pend) - 3} revisões", type="tertiary", on_click=ir, args=("revisoes",), key="ini_mais_rev")
+            if not itens:
+                if hoje < CICLO_INICIO:
+                    st.info(f"O ciclo começa em {CICLO_INICIO:%d/%m/%Y}. Hoje, revise o que já estudou e faça questões.")
+                elif hoje >= PROVA:
+                    st.info("Prova feita! Agora o foco é o TAF: barra, salto, natação 50 m, abdominal e corrida de 2.400 m.")
+                else:
+                    st.info("Dia de folga no ciclo. Descanse! 😊")
+            for k, it in enumerate(itens):
+                c0, c1, c2 = st.columns([.06, .76, .18])
+                chave = f"ini_{hoje}_{k}_v{v}"
+                c0.checkbox("feito", value=plano_feito.get((hoje, it["txt"]), False), key=chave, label_visibility="collapsed",
+                            on_change=lambda t=it["txt"], ch=chave: salvar(plano=(hoje, t, st.session_state[ch])))
+                c1.markdown(f"<div class='it'><b>{it['titulo']}</b><small>{it['sub']}</small></div>", unsafe_allow_html=True)
+                c2.markdown(f"<div class='tag'>{it['tag']} · {fmt_min(it['min'])}</div>", unsafe_allow_html=True)
+                if it.get("cod"):
+                    ids = topicos.index[topicos["Cód"] == it["cod"]]
+                    if len(ids):
+                        c2.button("começar", type="tertiary", key=f"ini_com_{k}", on_click=ir, args=("estudar",),
+                                  kwargs={"estudo_id": ids[0]})
+                elif it.get("questoes"):
+                    c2.button("abrir", type="tertiary", key=f"ini_q_{k}", on_click=ir, args=("questoes",))
+            st.write("")
+            b1, b2, _ = st.columns([1.25, .85, 1.2])
+            primeiro = next((topicos.index[topicos["Cód"] == i["cod"]][0] for i in itens
+                             if i.get("cod") and (topicos["Cód"] == i["cod"]).any()), None)
+            b1.button("Iniciar sessão de estudos", icon=":material/play_arrow:", type="primary", width="stretch",
+                      on_click=ir, args=("estudar",), kwargs={"estudo_id": primeiro} if primeiro else {}, key="ini_sessao")
+            b2.button("Ver semana", icon=":material/calendar_today:", width="stretch", on_click=ir, args=("semana",),
+                      key="ini_semana")
+            st.button("Dia apertado? Ajustar a rotina", type="tertiary", on_click=ir, args=("rotina",), key="ini_apertado")
+
+    with dir_:
+        seg = hoje - dt.timedelta(days=hoje.weekday())
+        dias_html = ""
+        for i in range(7):
+            d = seg + dt.timedelta(days=i)
+            its = itens_do_dia(d)
+            feitos_d = sum(plano_feito.get((d, x["txt"]), False) for x in its)
+            ponto = "●" if its and feitos_d == len(its) else "◐" if feitos_d else "○" if its else "–"
+            dias_html += (f"<a href='?p=semana' target='_self' class='{'hoje' if d == hoje else ''}'>"
+                          f"<small>{DIAS_CURTO[i]}</small><b>{d.day}</b><i>{ponto}</i></a>")
+        st.markdown(f"<div class='card'><div class='ch'>Semana "
+                    f"{max(1, (hoje - CICLO_INICIO).days // 7 + 1)}<a href='?p=semana' target='_self'>Ver planejamento →</a></div>"
+                    f"<div class='semana'>{dias_html}</div></div>", unsafe_allow_html=True)
+
+        prim = next((r for r in ciclo.get(hoje, []) if r["Cód"]), None)
+        dica = (banca.get(prim["Cód"], {}).get("AOCP") if prim else "") or PERFIL_BANCA
+        titulo_dica = "Como a AOCP cobra"
+        if prim and banca.get(prim["Cód"], {}).get("AOCP"):
+            dica = f"<b>{prim['Cód']} · {assunto_curto(prim['Tópico novo'])}:</b> {dica}"
+        st.markdown(f"<div class='card'><div class='ch'>{titulo_dica}<a href='?p=estudar' target='_self'>Estudar →</a></div>"
+                    f"<p>{dica}</p></div>", unsafe_allow_html=True)
+
+        prox = [m for m in marcos() if m[0] >= hoje][:6]
+        lin = "".join(f"<div class='marco'><span class='lab'>{t}{'<span class=badge>plano</span>' if plano else ''}</span>"
+                      f"<b>{d.day} {MESES[d.month - 1][:3]}</b></div>" for d, t, plano in prox)
+        st.markdown(f"<div class='card'><div class='ch'>Próximos marcos<a href='?p=ano' target='_self'>Ver o ano →</a></div>{lin}</div>",
+                    unsafe_allow_html=True)
+        faltam = (PROVA - hoje).days
+        if faltam >= 0:
+            st.markdown(f"<div class='card'><div class='ch'>Contagem regressiva</div><p><b style='font-size:1.6rem;color:{ROSE}'>"
+                        f"{faltam} dias</b> para a prova (21/02/2027) · 🪖 Soldado de manhã · ⭐ Oficial à tarde</p></div>",
+                        unsafe_allow_html=True)
+
+
+# ═════════════ Página: Raio-X ═════════════
+def pagina_raiox():
+    cabecalho("Diagnóstico", "Raio-X", "Onde você está forte, onde está fraca e o que falta no recorte.")
+    horas = registros["Minutos"].sum() / 60 if len(registros) else 0.0
+    planejadas = meta / 7 * max(1, (hoje - inicio).days + 1)
+    feitos = int(topicos["Status"].isin(FEITO).sum())
+    pct = feitos / len(topicos) * 100 if len(topicos) else 0
+    tot_q = int(topicos["Nº Questões"].sum())
+    k1, k2, k3, k4 = st.columns(4)
+    with k1:
+        kpi("Horas estudadas", fmt_h(horas), f"de {fmt_h(planejadas)} planejadas", horas / planejadas * 100 if planejadas else 0,
+            "⏱️", "#5B86B8")
+    with k2:
+        kpi("Recorte concluído", fmt_p(pct), f"{feitos} de {len(topicos)} tópicos", pct, "✅", "#3E9A6B")
+    with k3:
+        kpi("Questões feitas", f"{tot_q}", f"{q_hoje} hoje", None, "❓", "#C98A1B")
+    with k4:
+        ac = taxa_acerto(topicos)
+        kpi("Taxa de acertos", fmt_p(ac), "meta: 70% ou mais", ac, "🎯", "#2F5C8A")
+    st.write("")
+    res = resumo_materias(topicos)
+    g1, g2 = st.columns([1.6, 1], gap="medium")
+    with g1:
+        fig = go.Figure()
+        fig.add_bar(y=res["Matéria"], x=res["% Concluído"], orientation="h", name="Concluído",
+                    marker_color="#7FA9D6", text=[f"{v:.0f}%" for v in res["% Concluído"]], textposition="outside")
+        fig.update_xaxes(range=[0, 110], title=None)
+        fig.update_yaxes(autorange="reversed", title=None)
+        st.plotly_chart(estilo(fig, 400, "Quanto do recorte você já viu, por matéria"), width="stretch", key="rx_conc")
+    with g2:
+        cont = topicos["Status"].replace({"Revisado": "Concluído"}).value_counts()
+        rot = ["Concluído", "Em Andamento", "Não Iniciado"]
+        fig = go.Figure(go.Pie(labels=rot, values=[int(cont.get(r, 0)) for r in rot], hole=.72, sort=False,
+                               marker=dict(colors=["#2F5C8A", "#7FA9D6", "#E3ECF5"]), textinfo="none"))
+        fig.add_annotation(text=f"<b>{pct:.0f}%</b><br><span style='font-size:12px'>concluído</span>",
+                           showarrow=False, font=dict(size=26, color=ROSE))
+        fig.update_layout(showlegend=True, legend=dict(orientation="h", y=-0.05))
+        st.plotly_chart(estilo(fig, 400, "Status dos tópicos"), width="stretch", key="rx_donut")
+    com_q = res[res["questoes"] > 0]
+    if len(com_q):
+        fig = px.bar(com_q, x="Matéria", y="% Acerto", text="% Acerto", color_discrete_sequence=["#2F5C8A"])
+        fig.update_traces(texttemplate="%{text:.0f}%", textposition="outside")
+        fig.add_hline(y=70, line_dash="dot", line_color="#C98A1B", annotation_text="meta 70%")
+        fig.update_xaxes(title=None, tickangle=-20)
+        fig.update_yaxes(range=[0, 110], title=None)
+        st.plotly_chart(estilo(fig, 320, "Acerto nas questões, por matéria"), width="stretch", key="rx_acerto")
+    c1, c2 = st.columns(2, gap="medium")
+    with c1:
+        st.markdown("<div class='card-tit'>Pontos fracos (acerto abaixo de 85%)</div>", unsafe_allow_html=True)
+        fracos = topicos[(topicos["Nº Questões"] > 0) & (topicos["% Acerto"] < 85)].sort_values("% Acerto")
+        if len(fracos):
+            st.dataframe(fracos[["Matéria", "Cód", "Tópico", "Nº Questões", "% Acerto"]], hide_index=True, width="stretch",
+                         column_config={"% Acerto": st.column_config.NumberColumn(format="%.0f%%")})
+        else:
+            st.caption("Nenhum tópico abaixo de 85% por enquanto. 👏")
+    with c2:
+        st.markdown("<div class='card-tit'>Ainda não vistos, por matéria</div>", unsafe_allow_html=True)
+        nv = topicos[topicos["Status"] == "Não Iniciado"].groupby("Matéria").size().rename("Tópicos").reset_index()
+        st.dataframe(nv.sort_values("Tópicos", ascending=False), hide_index=True, width="stretch")
+
+
+# ═════════════ Planejamento ═════════════
+def pagina_semana():
+    desloc = st.session_state.get("sem_desloc", 0)
+    seg = hoje - dt.timedelta(days=hoje.weekday()) + dt.timedelta(weeks=desloc)
+    cabecalho("Planejamento", "Semana", f"{seg:%d/%m} a {seg + dt.timedelta(days=6):%d/%m/%Y} · {fase_semana(seg + dt.timedelta(days=3))}")
+    a, b, c, _ = st.columns([1, 1, 1, 4])
+    a.button("← Anterior", on_click=lambda: st.session_state.update(sem_desloc=desloc - 1), width="stretch")
+    b.button("Esta semana", on_click=lambda: st.session_state.update(sem_desloc=0), width="stretch")
+    c.button("Próxima →", on_click=lambda: st.session_state.update(sem_desloc=desloc + 1), width="stretch")
+    cols = st.columns(7, gap="small")
+    for i, col in enumerate(cols):
+        d = seg + dt.timedelta(days=i)
+        its = itens_do_dia(d)
+        feitos_d = sum(plano_feito.get((d, x["txt"]), False) for x in its)
+        corpo = ""
+        for r in ciclo.get(d, []):
+            nome, cor, emoji = info_materia(r["Matéria"])
+            corpo += (f"<div class='m' style='border-color:{cor}'>{r['Ordem']}º {nome}"
+                      f"<small>{r['Cód'] or 'revisão + questões'} · {r['Meta de Questões']} questões</small></div>")
+        if not corpo:
+            corpo = "<div class='m' style='border-color:#C98A1B'>PROVA</div>" if d == PROVA else "<small>folga</small>"
+        col.markdown(f"<div class='dia {'hoje' if d == hoje else ''}'><small>{DIAS_CURTO[i]}</small> <span class='n'>{d.day}</span>"
+                     f"<small style='float:right;color:#6B7C93'>{feitos_d}/{len(its)}</small>{corpo}</div>",
+                     unsafe_allow_html=True)
+    st.write("")
+    dia_sel = st.selectbox("Ver o checklist de um dia", [seg + dt.timedelta(days=i) for i in range(7)],
+                           index=hoje.weekday() if desloc == 0 else 0,
+                           format_func=lambda d: f"{DIAS_PT[d.weekday()].capitalize()}, {d:%d/%m}")
+    plano_do_dia(dia_sel)
+
+
+def pagina_calendario():
+    meses = [(2026, 12), (2027, 1), (2027, 2)]
+    padrao = next((i for i, (y, m) in enumerate(meses) if (y, m) == (hoje.year, hoje.month)), 0)
+    cabecalho("Planejamento", "Calendário", "Cada dia mostra as matérias do ciclo, na ordem em que você estuda.")
+    rot = [f"{MESES[mm - 1].capitalize()} {yy}" for yy, mm in meses]
+    esc = st.segmented_control("Mês", rot, default=rot[padrao], key="cal_mes", label_visibility="collapsed") or rot[padrao]
+    y, m = meses[rot.index(esc)]
+    primeiro = dt.date(y, m, 1)
+    ini = primeiro - dt.timedelta(days=primeiro.weekday())
+    html = "".join(f"<div class='cab'>{d}</div>" for d in DIAS_CURTO)
+    for k in range(42):
+        d = ini + dt.timedelta(days=k)
+        if k >= 35 and d.month != m:
+            break
+        cls = ["d"] + (["fora"] if d.month != m else []) + (["hoje"] if d == hoje else []) + (["prova"] if d == PROVA else [])
+        linhas = "".join(f"<div>{info_materia(r['Matéria'])[2]} {info_materia(r['Matéria'])[0]}</div>" for r in ciclo.get(d, []))
+        if d == PROVA:
+            linhas = "<div>📝 PROVA</div>"
+        elif not linhas and CICLO_INICIO <= d < PROVA:
+            linhas = "<div style='color:#6B7C93'>folga</div>"
+        html += f"<div class='{' '.join(cls)}'><b>{d.day}</b>{linhas}</div>"
+    st.markdown(f"<div class='cal'>{html}</div>", unsafe_allow_html=True)
+
+
+def pagina_ano():
+    cabecalho("Planejamento", "O ano", "Do começo do ciclo até a posse: fases do estudo e etapas do concurso.")
+    fases = pd.DataFrame([
+        {"Etapa": "Fase 1 · tópicos novos", "Início": CICLO_INICIO, "Fim": FIM_NOVOS, "Tipo": "Seu plano"},
+        {"Etapa": "Fase 2 · revisão + questões", "Início": FIM_NOVOS + dt.timedelta(days=1), "Fim": PROVA, "Tipo": "Seu plano"},
+        {"Etapa": "Preparação para o TAF", "Início": PROVA + dt.timedelta(days=1), "Fim": dt.date(2027, 7, 22), "Tipo": "Seu plano"},
+    ] + [{"Etapa": e, "Início": d, "Fim": d + dt.timedelta(days=3), "Tipo": "Concurso"} for d, e in ETAPAS])
+    fig = px.timeline(fases, x_start="Início", x_end="Fim", y="Etapa", color="Tipo",
+                      color_discrete_map={"Seu plano": "#7FA9D6", "Concurso": "#253A55"})
+    fig.update_yaxes(autorange="reversed", title=None)
+    fig.update_xaxes(tickformat="%m/%Y")
+    fig.add_vline(x=dt.datetime.combine(hoje, dt.time()).timestamp() * 1000, line_dash="dot", line_color="#C98A1B")
+    fig.update_layout(showlegend=True, legend=dict(orientation="h", y=1.1))
+    st.plotly_chart(estilo(fig, 420), width="stretch", key="ano_tl")
+    lin = "".join(f"<div class='marco'><span class='lab'>{t}{'<span class=badge>plano</span>' if p else ''}</span>"
+                  f"<b>{d:%d/%m/%Y}</b></div>" for d, t, p in marcos())
+    st.markdown(f"<div class='card'><div class='ch'>Todos os marcos</div>{lin}</div>", unsafe_allow_html=True)
+    st.caption("As datas do concurso vêm do edital 001/2026 e das retificações. Confira sempre em institutoaocp.org.br.")
+
+
+def pagina_rotina():
+    cabecalho("Planejamento", "Minha rotina", "As regras do seu ciclo e o ajuste para dias apertados.")
+    ap = plano_feito.get((hoje, ITEM_APERTADO), False)
+    st.markdown("<div class='card'><div class='ch'>Dia apertado?</div><p>Ligue abaixo e o plano de hoje fica só com a 1ª matéria "
+                "(a mais difícil) completa e as questões das outras. Amanhã volta ao normal.</p></div>", unsafe_allow_html=True)
+    novo = st.toggle("Hoje está apertado", value=ap, key=f"apertado_{hoje}_v{st.session_state.get('versao', 0)}")
+    if novo != ap and salvar(plano=(hoje, ITEM_APERTADO, novo)):
+        st.rerun()
+    st.markdown("<div class='card'><div class='ch'>Regras do ciclo</div>"
+                "<p>1. Seg, ter, qui, sáb e dom: 3 matérias e 30 questões. Qua e sex (horário reduzido): 2 matérias e 20 questões.</p>"
+                "<p>2. Comece sempre pela mais difícil (Raciocínio Lógico, Português ou Informática).</p>"
+                "<p>3. Antes de cada matéria, revise todos os assuntos dela já vistos.</p>"
+                "<p>4. Depois estude o tópico novo e termine com 10 questões AOCP da matéria.</p>"
+                f"<p>5. Tópicos novos até {FIM_NOVOS:%d/%m/%Y}. Depois, só revisão e questões até a prova. Folgas: 25/12 e 01/01.</p>"
+                "</div>", unsafe_allow_html=True)
+    c1, c2 = st.columns([1, 1.15], gap="medium")
+    with c1:
+        st.markdown("<div class='card-tit'>Pomodoro</div>", unsafe_allow_html=True)
+        pomodoro()
+    with c2:
+        st.markdown("<div class='card-tit'>Registrar tempo de estudo</div>", unsafe_allow_html=True)
+        hoje_reg = registros[registros["Data"] == hoje] if len(registros) else registros
+        mins_hoje = hoje_reg["Minutos"].sum() if len(hoje_reg) else 0
+        st.caption(f"Hoje: **{fmt_h(mins_hoje / 60)}** de {fmt_h(meta / 7)}")
+        registrar_estudo(topicos, "rotina")
+
+
+# ═════════════ Estudos ═════════════
+def pagina_editais():
+    cabecalho("Estudos", "Editais e trilhas", "O recorte de cada cargo, com status, revisões e questões de cada tópico.")
+    cargo = st.segmented_control("Cargo", list(CONCURSOS), default="Soldado", key="ed_cargo",
+                                 format_func=lambda c: f"{CONCURSOS[c]['icone']} PMPE {c}") or "Soldado"
+    df_c = topicos[topicos[cargo]]
+    mats = ["Todas"] + list(dict.fromkeys(df_c["Matéria"]))
+    mat = st.selectbox("Matéria", mats, key=f"ed_mat_{cargo}")
+    st.session_state.materia_sel = None if mat == "Todas" else mat
+    pagina_concurso(cargo, titulo=False)
+
+
+def pagina_simulados():
+    cabecalho("Estudos", "Provas e simulados", "Registre cada simulado e acompanhe a evolução até a prova.")
+    sim = ler_extra(ABA_SIMULADOS)
+    with st.form("novo_sim", clear_on_submit=True):
+        c1, c2, c3, c4, c5 = st.columns([1, 1.2, .8, .8, .9])
+        d = c1.date_input("Data", hoje, format="DD/MM/YYYY")
+        prova = c2.selectbox("Prova", ["Soldado (60 questões)", "Oficial (70 questões)", "Prova anterior AOCP", "Simulado por matéria"])
+        total = c4.number_input("Questões", 1, 200, 60 if prova.startswith("Soldado") else 70)
+        acertos = c3.number_input("Acertos", 0, 200, 0)
+        red = c5.number_input("Redação (nota)", 0.0, 40.0, 0.0, .5)
+        obs = st.text_input("Observações", placeholder="Ex.: errei muito em Informática; faltou tempo")
+        if st.form_submit_button("Salvar simulado", type="primary"):
+            if salvar_extra(ABA_SIMULADOS, nova=[d, prova, int(acertos), int(total), red or None, obs]):
+                avisar("Simulado salvo ✓", "📝")
+                st.rerun()
+    if len(sim):
+        sim["% Acerto"] = (sim["Acertos"].astype(float) / sim["Questões"].astype(float) * 100).round(1)
+        fig = px.line(sim, x="Data", y="% Acerto", color="Prova", markers=True)
+        fig.add_hline(y=70, line_dash="dot", line_color="#C98A1B")
+        fig.update_layout(showlegend=True)
+        st.plotly_chart(estilo(fig, 300, "Evolução nos simulados"), width="stretch", key="sim_graf")
+        st.dataframe(sim.drop(columns="linha").sort_values("Data", ascending=False), hide_index=True, width="stretch",
+                     column_config={"Data": st.column_config.DateColumn(format="DD/MM/YYYY"),
+                                    "% Acerto": st.column_config.NumberColumn(format="%.1f%%")})
+    else:
+        st.caption("Nenhum simulado registrado ainda.")
+    st.markdown("<div class='card'><div class='ch'>Datas sugeridas</div><p>"
+                + " · ".join(f"{d:%d/%m}" for d in SIMULADOS_SUGERIDOS)
+                + ". Faça no mesmo horário da sua prova, com 4h30 de duração e sem consulta. "
+                  "Para não ser eliminada: 30% em cada bloco e no total, sem zerar disciplina.</p></div>", unsafe_allow_html=True)
+    c1, c2 = st.columns(2)
+    c1.link_button("Provas anteriores da AOCP (QConcursos)", "https://www.google.com/search?q=" +
+                   quote_plus('site:qconcursos.com provas "Instituto AOCP" polícia militar soldado'), width="stretch")
+    c2.link_button("Provas anteriores da AOCP (TecConcursos)", "https://www.google.com/search?q=" +
+                   quote_plus('site:tecconcursos.com.br provas "Instituto AOCP" polícia militar'), width="stretch")
+
+
+def pagina_erros():
+    cabecalho("Estudos", "Caderno de erros", "Anote cada questão errada: o que caiu, por que errou e qual é o certo.")
+    err = ler_extra(ABA_ERROS)
+    with st.form("novo_erro", clear_on_submit=True):
+        c1, c2, c3 = st.columns([1, 1.6, 1])
+        mats = list(dict.fromkeys(topicos["Matéria"]))
+        mat = c1.selectbox("Matéria", mats)
+        sub = topicos[topicos["Matéria"] == mat]
+        top = c2.selectbox("Tópico", ["—"] + [f"{r['Cód']} · {str(r['Tópico'])[:55]}" for _, r in sub.iterrows()])
+        motivo = c3.selectbox("Por que errei", ["Não sabia o conteúdo", "Confundi conceitos", "Falta de atenção",
+                                                "Interpretação do enunciado", "Pegadinha da banca", "Chutei"])
+        oque = st.text_input("O que caiu (resumo da questão)")
+        certo = st.text_area("O certo é", height=80)
+        if st.form_submit_button("Salvar no caderno", type="primary") and oque.strip():
+            cod = "" if top == "—" else top.split(" · ")[0]
+            if salvar_extra(ABA_ERROS, nova=[hoje, mat, cod, oque.strip(), motivo, certo.strip(), "Não"]):
+                avisar("Erro anotado ✓", "📕")
+                st.rerun()
+    if not len(err):
+        st.caption("Seu caderno está vazio. Cada erro anotado vira revisão certeira antes da prova.")
+        return
+    c1, c2 = st.columns([1, 1.4], gap="medium")
+    with c1:
+        fig = px.pie(err, names="Por que errei", hole=.6, color_discrete_sequence=px.colors.sequential.Blues_r)
+        fig.update_layout(showlegend=True)
+        st.plotly_chart(estilo(fig, 300, "Por que você erra"), width="stretch", key="err_pie")
+    with c2:
+        fig = px.histogram(err, y="Matéria", color_discrete_sequence=["#2F5C8A"])
+        fig.update_yaxes(title=None)
+        st.plotly_chart(estilo(fig, 300, "Erros por matéria"), width="stretch", key="err_bar")
+    so_pend = st.toggle("Mostrar só os que ainda não revisei", value=True)
+    vis = err[err["Revisado"] != "Sim"] if so_pend else err
+    for _, r in vis.sort_values("Data", ascending=False).iterrows():
+        with st.expander(f"{r['Data']:%d/%m} · {r['Matéria']} · {str(r['O que errei'])[:70]}"):
+            st.markdown(f"**Tópico:** {r['Cód'] or '—'} · **Motivo:** {r['Por que errei']}")
+            st.markdown(f"**O certo é:** {r['O certo é'] or '—'}")
+            if r["Revisado"] != "Sim" and st.button("Marcar como revisado", key=f"err_rev_{r['linha']}"):
+                if salvar_extra(ABA_ERROS, editar=(int(r["linha"]), "Revisado", "Sim")):
+                    st.rerun()
+
+
+def pagina_anki():
+    cabecalho("Estudos", "Anki", "Flashcards dos seus resumos. Primeiro os que você errou ou nunca viu.")
+    vistos = st.toggle("Só tópicos que já estudei", value=True)
+    base = topicos[topicos["Status"] != "Não Iniciado"] if vistos else topicos
+    mats = ["Todas"] + list(dict.fromkeys(base["Matéria"]))
+    mat = st.selectbox("Matéria", mats, key="anki_mat")
+    if mat != "Todas":
+        base = base[base["Matéria"] == mat]
+    cartas = [(cod, p, r) for cod in base["Cód"] for p, r in base_estudos.get(cod, {}).get("flashcards", [])]
+    if not cartas:
+        st.info("Ainda não há flashcards para esses tópicos.")
+        return
+    hist = ler_extra(ABA_ANKI)
+    ultimo = dict(zip(hist["Pergunta"], hist["Resultado"])) if len(hist) else {}
+    prio = {"Errei": 0, None: 1, "Difícil": 2, "Fácil": 3}
+    cartas.sort(key=lambda c: prio.get(ultimo.get(c[1]), 1))
+    idx = st.session_state.get("anki_i", 0) % len(cartas)
+    cod, perg, resp = cartas[idx]
+    st.caption(f"{len(cartas)} cartões · {sum(1 for c in cartas if ultimo.get(c[1]) == 'Errei')} para refazer")
+    st.markdown(f"<div class='flash'><small>{cod} · cartão {idx + 1} de {len(cartas)}</small>{perg}</div>", unsafe_allow_html=True)
+    if st.session_state.get("anki_ver"):
+        st.markdown(f"<div class='flash' style='margin-top:10px'><small>Resposta</small>{resp}</div>", unsafe_allow_html=True)
+        b = st.columns(3)
+        for col, res in zip(b, ["Errei", "Difícil", "Fácil"]):
+            if col.button(res, width="stretch", key=f"anki_{res}"):
+                salvar_extra(ABA_ANKI, nova=[hoje, cod, perg, res])
+                st.session_state.anki_i = idx + 1
+                st.session_state.anki_ver = False
+                st.rerun()
+    else:
+        st.button("Mostrar resposta", type="primary", width="stretch", on_click=lambda: st.session_state.update(anki_ver=True))
+    csv = "\n".join(f'"{p.replace(chr(34), chr(39))}";"{r.replace(chr(34), chr(39))}";"{c}"' for c, p, r in cartas)
+    st.download_button("Baixar estes cartões para o app Anki (.csv)", csv, file_name="flashcards_pmpe.csv", mime="text/csv")
+    st.caption("No Anki: Arquivo › Importar, escolha o .csv e use ponto e vírgula como separador.")
+
+
+def pagina_materiais():
+    cabecalho("Estudos", "Materiais", "Videoaulas, PDFs do curso e seus links, por tópico.")
+    c1, c2 = st.columns([1, 2])
+    mats = list(dict.fromkeys(topicos["Matéria"]))
+    mat = c1.selectbox("Matéria", mats, key="mat_pg_m")
+    sub = topicos[topicos["Matéria"] == mat]
+    ident = c2.selectbox("Tópico", list(sub.index), format_func=lambda i: f"{sub.at[i, 'Cód']} · {sub.at[i, 'Tópico']}",
+                         key=f"mat_pg_t_{mat}")
+    t = topicos.loc[ident]
+    materiais(t["Cód"], t["Tópico"])
+
+
+def pagina_comparativo():
+    cabecalho("Estudos", "Comparativo", "Soldado e Oficial lado a lado: o que é comum e o que é só de um cargo.")
+    c1, c2 = st.columns(2, gap="medium")
+    for col, ch in ((c1, "Soldado"), (c2, "Oficial")):
+        df = topicos[topicos[ch]]
+        f_ = df["Status"].isin(FEITO).sum()
+        with col:
+            kpi(f"{CONCURSOS[ch]['icone']} PMPE {ch}", fmt_p(f_ / len(df) * 100), f"{f_} de {len(df)} tópicos · "
+                f"acerto {fmt_p(taxa_acerto(df))}", f_ / len(df) * 100, "📘", "#2F5C8A")
+            st.caption(CONCURSOS[ch]["matriz"])
+    comuns = int((topicos["Soldado"] & topicos["Oficial"]).sum())
+    st.markdown(f"<span class='chip'>Em comum <b>{comuns}</b></span>"
+                f"<span class='chip'>Só Soldado <b>{int((topicos['Soldado'] & ~topicos['Oficial']).sum())}</b></span>"
+                f"<span class='chip'>Só Oficial <b>{int((topicos['Oficial'] & ~topicos['Soldado']).sum())}</b></span>",
+                unsafe_allow_html=True)
+    linhas = []
+    for aba, (s, o) in QUESTOES_PROVA.items():
+        nome = info_materia(aba)[0]
+        df = topicos[topicos["aba"] == aba]
+        linhas.append({"Matéria": nome, "Questões Soldado": s, "Questões Oficial": o,
+                       "% visto": round(df["Status"].isin(FEITO).mean() * 100 if len(df) else 0)})
+    tab = pd.DataFrame(linhas)
+    fig = go.Figure()
+    fig.add_bar(x=tab["Matéria"], y=tab["Questões Soldado"], name="Soldado", marker_color="#7FA9D6")
+    fig.add_bar(x=tab["Matéria"], y=tab["Questões Oficial"], name="Oficial", marker_color="#253A55")
+    fig.update_layout(barmode="group", showlegend=True, legend=dict(orientation="h", y=1.12))
+    fig.update_xaxes(tickangle=-20, title=None)
+    st.plotly_chart(estilo(fig, 340, "Peso de cada matéria nas provas (nº de questões)"), width="stretch", key="cmp_graf")
+    st.dataframe(tab, hide_index=True, width="stretch",
+                 column_config={"% visto": st.column_config.ProgressColumn(min_value=0, max_value=100, format="%d%%")})
+
+
+# ═════════════ Carreira ═════════════
+def pagina_carreira():
+    cabecalho("Carreira", "Plano de carreira", "O caminho depois da aprovação, nos dois cargos.")
+    st.markdown("<div class='card-tit'>🪖 Praças (entrada como Soldado)</div><div class='degrau'>"
+                + "".join(f"<span>{x}</span>" for x in ["Soldado", "Cabo", "3º Sargento", "2º Sargento", "1º Sargento", "Subtenente"])
+                + "</div><div class='card-tit'>⭐ Oficiais (entrada pelo CFO)</div><div class='degrau'>"
+                + "".join(f"<span>{x}</span>" for x in ["Cadete (CFO)", "2º Tenente", "1º Tenente", "Capitão", "Major",
+                                                        "Tenente-Coronel", "Coronel"])
+                + "</div>", unsafe_allow_html=True)
+    st.markdown("<div class='card-tit'>Depois da prova objetiva</div>", unsafe_allow_html=True)
+    st.dataframe(pd.DataFrame([{"Data": d, "Etapa": e} for d, e in ETAPAS if d > PROVA]), hide_index=True, width="stretch",
+                 column_config={"Data": st.column_config.DateColumn(format="DD/MM/YYYY")})
+    st.markdown("<div class='card'><div class='ch'>Comece já o TAF</div><p>O teste físico vem poucos meses depois da prova: barra, salto, "
+                "natação 50 m, abdominal e corrida de 2.400 m. Treinar 3 vezes por semana desde agora evita correria. "
+                "Confira os índices exatos no edital.</p></div>", unsafe_allow_html=True)
+    st.caption("Promoções seguem as leis da PMPE (tempo de serviço, cursos e merecimento). Os detalhes não caem no seu recorte.")
+
+
+def pagina_metas():
+    cabecalho("Carreira", "Metas", "Suas metas de horas e de questões, e como está o ritmo.")
+    seg = hoje - dt.timedelta(days=hoje.weekday())
+    h_sem = registros.loc[registros["Data"] >= seg, "Minutos"].sum() / 60 if len(registros) else 0
+    q_sem = int(questoes.loc[questoes["Data"] >= seg, "Questões"].sum()) if len(questoes) else 0
+    meta_q_sem = sum(r["Meta de Questões"] for d in (seg + dt.timedelta(days=i) for i in range(7)) for r in ciclo.get(d, []))
+    meta_q_sem = meta_q_sem or config["meta_q"] * 7
+    vistos = topicos["Status"].isin(FEITO).sum()
+    k1, k2, k3 = st.columns(3)
+    with k1:
+        kpi("Horas nesta semana", fmt_h(h_sem), f"meta {fmt_h(meta)}", h_sem / meta * 100 if meta else 0, "⏱️", "#2F5C8A")
+    with k2:
+        kpi("Questões nesta semana", f"{q_sem}/{meta_q_sem}", "pelo ciclo", q_sem / meta_q_sem * 100, "❓", "#C98A1B")
+    with k3:
+        kpi("Recorte visto", f"{vistos}/{len(topicos)}", f"tópicos novos até {FIM_NOVOS:%d/%m}", vistos / len(topicos) * 100,
+            "✅", "#3E9A6B")
+    st.write("")
+    with st.form("metas"):
+        c1, c2, c3 = st.columns(3)
+        m_h = c1.number_input("Meta semanal de horas", 1.0, 80.0, float(config["meta"]), 0.5, format="%.1f")
+        ini = c2.date_input("Início do plano", config["inicio"], format="DD/MM/YYYY")
+        m_q = c3.number_input("Meta de questões por dia (dias sem ciclo)", 5, 200, int(config["meta_q"]), 5)
+        if st.form_submit_button("Salvar metas", type="primary"):
+            if salvar(config={"meta": m_h, "inicio": ini, "meta_q": m_q}):
+                avisar("Metas salvas ✓", "🎯")
+                st.rerun()
+
+
+def pagina_concursos():
+    cabecalho("Concursos", "Concursos", "PMPE 2026/2027 · edital 001/2026 · Instituto AOCP")
+    c1, c2 = st.columns(2, gap="medium")
+    for col, (ch, conc) in zip((c1, c2), CONCURSOS.items()):
+        df = topicos[topicos[ch]]
+        with col:
+            st.markdown(f"<div class='card'><div class='ch'>{conc['icone']} {conc['nome']}</div>"
+                        f"<p>Banca <b>{conc['banca']}</b> · prova <b>{conc['prova']:%d/%m/%Y}</b> ({conc['turno']}) · "
+                        f"faltam <b>{(conc['prova'] - hoje).days} dias</b></p><p style='margin-top:8px'>{conc['matriz']}</p>"
+                        f"<p style='margin-top:8px'>{df['Status'].isin(FEITO).sum()} de {len(df)} tópicos do recorte vistos.</p></div>",
+                        unsafe_allow_html=True)
+            st.button(f"Ver trilha de {ch}", key=f"conc_btn_{ch}", width="stretch", on_click=ir, args=("editais",),
+                      kwargs={"ed_cargo": ch})
+    st.markdown("<div class='card-tit'>Etapas</div>", unsafe_allow_html=True)
+    st.dataframe(pd.DataFrame([{"Data": d, "Etapa": e, "Situação": "feita" if d < hoje else "próxima"} for d, e in ETAPAS]),
+                 hide_index=True, width="stretch", column_config={"Data": st.column_config.DateColumn(format="DD/MM/YYYY")})
+    st.caption(PERFIL_BANCA)
+    st.link_button("Site do Instituto AOCP", "https://www.institutoaocp.org.br", icon=":material/open_in_new:")
+
+
+def pagina_relatorios():
+    cabecalho("Relatórios", "Relatórios", "Horas, questões e acertos ao longo do tempo.")
+    if len(registros):
+        r = registros.copy()
+        r["Semana"] = [d - dt.timedelta(days=d.weekday()) for d in r["Data"]]
+        sem = r.groupby("Semana")["Minutos"].sum().div(60).round(1).reset_index()
+        fig = px.bar(sem, x="Semana", y="Minutos", text="Minutos", color_discrete_sequence=["#7FA9D6"])
+        fig.add_hline(y=meta, line_dash="dot", line_color="#C98A1B")
+        fig.update_yaxes(title="horas")
+        st.plotly_chart(estilo(fig, 300, "Horas por semana"), width="stretch", key="rel_h")
+    else:
+        st.caption("Ainda não há horas registradas.")
+    if len(questoes):
+        q = questoes.groupby("Data")[["Questões", "Acertos"]].sum().reset_index()
+        fig = go.Figure()
+        fig.add_bar(x=q["Data"], y=q["Questões"], name="Questões", marker_color="#7FA9D6")
+        fig.add_bar(x=q["Data"], y=q["Acertos"], name="Acertos", marker_color="#253A55")
+        fig.update_layout(barmode="overlay", showlegend=True)
+        st.plotly_chart(estilo(fig, 300, "Questões por dia"), width="stretch", key="rel_q")
+    vistos = topicos[topicos["Data Estudada"].notna()].sort_values("Data Estudada")
+    if len(vistos):
+        acum = vistos.groupby("Data Estudada").size().cumsum().reset_index(name="Tópicos")
+        fig = px.area(acum, x="Data Estudada", y="Tópicos", color_discrete_sequence=["#2F5C8A"])
+        st.plotly_chart(estilo(fig, 280, "Tópicos estudados (acumulado)"), width="stretch", key="rel_t")
+    res = resumo_materias(topicos)[["Matéria", "total", "feitos", "% Concluído", "questoes", "% Acerto"]]
+    st.dataframe(res, hide_index=True, width="stretch")
+    c1, c2 = st.columns(2)
+    c1.download_button("Baixar resumo por matéria (.csv)", res.to_csv(index=False, sep=";").encode("utf-8-sig"),
+                       file_name=f"relatorio_{hoje:%Y-%m-%d}.csv", mime="text/csv", width="stretch")
+    c2.download_button("Baixar a planilha completa (.xlsx)", ARQ.read_bytes(), file_name=ARQ.name, width="stretch")
+
+
+def pagina_busca():
+    termo = st.session_state.get("busca", "").strip()
+    cabecalho("Busca", f"“{termo}”" if termo else "Buscar")
+    if not termo:
+        st.caption("Digite no campo Buscar do menu.")
+        return
+    t = termo.lower()
+    achados = [i for i, r in topicos.iterrows()
+               if t in f"{r['Cód']} {r['Tópico']} {r['MatériaNome']}".lower()
+               or t in base_estudos.get(r["Cód"], {}).get("resumo", "").lower()]
+    st.caption(f"{len(achados)} tópico(s) encontrado(s)")
+    for i in achados[:40]:
+        r = topicos.loc[i]
+        c1, c2 = st.columns([5, 1])
+        c1.markdown(f"<div class='it'><b>{r['Cód']} · {r['Tópico']}</b><small>{r['Matéria']} · {r['Status']}</small></div>",
+                    unsafe_allow_html=True)
+        c2.button("Abrir", key=f"busca_{i}", on_click=ir, args=("estudar",), kwargs={"estudo_id": i}, width="stretch")
+
+
+PAGINAS = {
+    "estudar": lambda: pagina_estudar(), "resumo_dia": lambda: pagina_resumo_dia(), "revisoes": lambda: pagina_revisoes(),
+    "questoes": lambda: pagina_questoes(), "raiox": pagina_raiox, "semana": pagina_semana, "calendario": pagina_calendario,
+    "ano": pagina_ano, "rotina": pagina_rotina, "editais": pagina_editais, "simulados": pagina_simulados,
+    "erros": pagina_erros, "anki": pagina_anki, "materiais": pagina_materiais, "comparativo": pagina_comparativo,
+    "carreira": pagina_carreira, "metas": pagina_metas, "concursos": pagina_concursos, "relatorios": pagina_relatorios,
+    "busca": pagina_busca,
+}
+
+
 if pagina.startswith("conc:"):
     pagina_concurso(pagina.split(":", 1)[1])
-elif pagina == "estudar":
-    pagina_estudar()
-elif pagina == "resumo_dia":
-    pagina_resumo_dia()
-elif pagina == "revisoes":
-    pagina_revisoes()
-elif pagina == "questoes":
-    pagina_questoes()
+elif pagina in PAGINAS:
+    PAGINAS[pagina]()
 else:
     pagina_inicio()
