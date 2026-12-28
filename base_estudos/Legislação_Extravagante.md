@@ -241,3 +241,30 @@ Formato: cada tópico começa com "## CÓDIGO". Edite à vontade; o app lê este
   R: Não.
 - P: Qual o prazo da interceptação telefônica?
   R: 15 dias, renovável por igual período, se indispensável.
+
+## LEG-15
+### Resumo
+- **Lavagem (Lei 9.613/1998, art. 1º)**: ocultar ou dissimular a origem de bens vindos de **infração penal**. Pena: reclusão de **3 a 10 anos** e multa.
+- **Qualquer infração penal** serve como antecedente, inclusive **contravenção** (mudança de 2012).
+- **Fases**: **colocação** (dinheiro entra no sistema), **ocultação** (várias operações para confundir) e **integração** (volta com cara de legal).
+- **Processo independente**: não exige condenação pelo crime anterior; bastam **indícios** dele.
+- **COAF**: recebe comunicações de operações suspeitas de bancos, imobiliárias, joalherias e outros.
+- **Aumento de pena**: lavagem reiterada, por organização criminosa ou com ativo virtual.
+### Flashcards
+- P: Dinheiro do jogo do bicho pode gerar lavagem?
+  R: Sim. Qualquer infração penal pode ser antecedente, inclusive contravenção.
+- P: Quais as três fases da lavagem?
+  R: Colocação, ocultação e integração.
+
+## LEG-16
+### Resumo
+- **Crimes eleitorais (Lei 4.737/1965)**: ação penal **pública** (art. 355). Quem julga é a **Justiça Eleitoral**, inclusive os crimes comuns conexos.
+- **Corrupção eleitoral (art. 299)**: dar, oferecer, **pedir ou receber** vantagem por voto ou abstenção. Pune quem compra **e** quem vende; vale mesmo que a oferta **não seja aceita**.
+- **Sem pena mínima na lei**: considera-se **15 dias** para detenção e **1 ano** para reclusão (art. 284).
+- **Prisão de eleitor (art. 236)**: proibida de **5 dias antes a 48 horas depois** da eleição. Exceções: **flagrante**, sentença por crime inafiançável e desrespeito a salvo-conduto.
+- **Candidato**: a proteção começa **15 dias antes**.
+### Flashcards
+- P: Eleitor pode ser preso na véspera da eleição?
+  R: Sim, em flagrante, por sentença de crime inafiançável ou por desrespeito a salvo-conduto.
+- P: Quem vende o voto comete crime?
+  R: Sim. O art. 299 pune quem dá e quem recebe.

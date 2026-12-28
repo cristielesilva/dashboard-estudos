@@ -1,5 +1,5 @@
 """
-Dashboard de Estudos · PMPE 2026/2027 (Soldado e Oficial · Instituto AOCP)
+Dashboard de Estudos · PMPE (Soldado e Oficial), PCPE (Agente e Escrivão) e Polícia Penal de PE
 Rodar (dentro da pasta):  streamlit run app.py
 
 Fontes de dados (mesma pasta deste arquivo):
@@ -40,6 +40,8 @@ ARQ_MAPA = PASTA_ESTUDOS / "materiais_mapa.json"  # tópico -> PDFs da PASTA_CUR
 ARQ_VIDEOS = PASTA_ESTUDOS / "videos.json"  # tópico -> videoaulas do YouTube
 ARQ_LEGATUS = PASTA_ESTUDOS / "legatus.json"  # curso Legatus: módulos, aulas (links da Kiwify) e PDFs
 ARQ_PODCAST = PASTA_ESTUDOS / "podcasts" / "roteiros.txt"  # roteiros do podcast (Ana e Léo), por tópico
+ARQ_CONCURSOS = PASTA_ESTUDOS / "concursos.json"  # PCPE e Polícia Penal: cargos, datas, pesos e tópicos
+ARQ_PROGRESSO = PASTA_ESTUDOS / "progresso_extra.json"  # progresso dos tópicos que não estão na planilha da PMPE
 PERFIL_BANCA = ("Múltipla escolha com 5 alternativas e só uma correta. O erro não desconta ponto, então nunca deixe "
                 "em branco. Cobra muito a letra da lei, conceitos diretos e \"de acordo com o texto\". Leia todas as alternativas.")
 ABA_REGISTRO = "Registro_Estudos"
@@ -80,6 +82,11 @@ MATERIAS = {
     "Direito_Penal_e_Processual": ("Dir. Penal & Proc. Penal", "#C0392B", "🔺"),
     "Direito_Militar": ("Direito Militar", "#7FD1C7", "🎖️"),
     "Língua_Estrangeira": ("Inglês / Espanhol", "#D9D9D9", "⚪"),
+    "Legislação_Estadual": ("Legislação Estadual", "#3E9A6B", "🟩"),
+    "Contabilidade_Geral": ("Contabilidade", "#5B86B8", "🧮"),
+    "Arquivologia": ("Arquivologia", "#B08968", "🗂️"),
+    "Execução_Penal": ("Execução Penal", "#6D597A", "🔐"),
+    "Ética_no_Serviço_Público": ("Ética no Serviço Público", "#2A9D8F", "⚖️"),
 }
 # Peso de cada matéria nas duas provas (nº de questões). Serve para dividir a meta de questões da semana.
 QUESTOES_PROVA = {
@@ -95,6 +102,8 @@ DISCIPLINA_SITE = {
     "Legislação_Extravagante": "Legislação Penal Especial", "História_de_Pernambuco": "História de Pernambuco",
     "Direito_Administrativo": "Direito Administrativo", "Direito_Penal_e_Processual": "Direito Penal",
     "Direito_Militar": "Direito Penal Militar", "Língua_Estrangeira": "Inglês",
+    "Legislação_Estadual": "Legislação Estadual de Pernambuco", "Contabilidade_Geral": "Contabilidade Geral",
+    "Arquivologia": "Arquivologia", "Execução_Penal": "Direito Penal - Execução Penal", "Ética_no_Serviço_Público": "Ética na Administração Pública",
 }
 
 CARGOS = ["Soldado", "Oficial"]
@@ -110,6 +119,7 @@ CONCURSOS = {
                           "Constitucional 5 · Administrativo 5 · Penal 5 · Proc. Penal 5 · Direitos e Garantias 10 · "
                           "Penal Militar 5 · Proc. Penal Militar 5) + redação de 30 pontos"},
 }
+CARGOS_PMPE, CONCURSOS_PMPE = CARGOS, CONCURSOS  # a planilha é sempre lida e gravada com os cargos da PMPE
 # Próximas etapas do concurso (edital 001/2026 e retificações). Confira sempre no site da banca.
 ETAPAS = [
     (dt.date(2026, 12, 4), "Deferimento das inscrições"),
@@ -122,7 +132,11 @@ ETAPAS = [
     (dt.date(2027, 8, 29), "Avaliação psicológica"),
 ]
 
-st.set_page_config(page_title="Guia de Estudos · PMPE", page_icon="📘", layout="wide")
+BANCA, BANCA_NOME = "AOCP", "Instituto AOCP"
+MINIMO = "Para não ser eliminada: 30% em cada bloco e no total, sem zerar disciplina."
+TXT_TAF, DATA_TAF = "Prova feita! Agora o foco é o TAF: barra, salto, natação 50 m, abdominal e corrida de 2.400 m.", dt.date(2027, 7, 22)
+
+st.set_page_config(page_title="Guia de Estudos", page_icon="📘", layout="wide")
 
 # ───────────────────────── Estilo claro (Guia de Estudos) ─────────────────────────
 st.markdown(f"""
@@ -288,8 +302,8 @@ def acerto_fracao(v):
 def cargos_do_topico(txt):
     """'PMPE Soldado / Oficial' -> {Soldado, Oficial}. Texto sem cargo vale para os dois."""
     t = str(txt or "").lower()
-    achados = {c for c in CARGOS if c.lower()[:4] in t}
-    return achados or set(CARGOS)
+    achados = {c for c in CARGOS_PMPE if c.lower()[:4] in t}
+    return achados or set(CARGOS_PMPE)
 
 
 def info_materia(aba):
@@ -330,9 +344,9 @@ def carregar(_mtime):
                 reg[c] = reg[c] if reg[c] in OPC_REV else "Pendente"
             reg["Observações"] = "" if vazio(reg["Observações"]) else str(reg["Observações"])
             cs = cargos_do_topico(reg["Cargos"])
-            for c in CARGOS:
+            for c in CARGOS_PMPE:
                 reg[c] = c in cs
-            for k, conc in CONCURSOS.items():
+            for k, conc in CONCURSOS_PMPE.items():
                 reg[k] = any(c in cs for c in conc["cargos"])
             linhas.append(reg)
     topicos = pd.DataFrame(linhas).set_index("id")
@@ -535,7 +549,7 @@ def _baixar_do_github(chave_token):
         _garantir_branch(cfg)
     except (ErroGitHub, requests.RequestException) as erro:
         return str(erro)
-    for arq in (ARQ, ARQ_ANOTACOES):
+    for arq in (ARQ, ARQ_ANOTACOES, ARQ_PROGRESSO):
         rel = arq.relative_to(BASE).as_posix()
         r = _api(cfg, "GET", f"contents/{rel}", params={"ref": cfg["branch"]},
                  headers={"Accept": "application/vnd.github.raw"})
@@ -578,8 +592,8 @@ def atualizar_dashboard(wb):
     """Atualiza a coluna '% Concluído' da aba Dashboard_Estratégico."""
     if ABA_DASH not in wb.sheetnames:
         return
-    total = {c: 0 for c in CARGOS}
-    feitos = {c: 0 for c in CARGOS}
+    total = {c: 0 for c in CARGOS_PMPE}
+    feitos = {c: 0 for c in CARGOS_PMPE}
     for aba in abas_de_materia(wb):
         ws = wb[aba]
         for r in range(LINHA_INICIAL, ws.max_row + 1):
@@ -592,15 +606,44 @@ def atualizar_dashboard(wb):
     ws = wb[ABA_DASH]
     for r in range(1, ws.max_row + 1):
         nome = str(ws.cell(r, 1).value or "")
-        for c in CARGOS:
+        for c in CARGOS_PMPE:
             if nome.startswith("PMPE -") and c.lower() in nome.lower() and total[c]:
                 cel = ws.cell(r, 8)
                 cel.value = feitos[c] / total[c]
                 cel.number_format = "0.0%"
 
 
+def ler_progresso():
+    try:
+        return json.loads(ARQ_PROGRESSO.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+
+
+def salvar_progresso(alteracoes):
+    """Grava o progresso dos tópicos da PCPE e da Polícia Penal que não existem na planilha da PMPE."""
+    todos = ler_progresso()
+    for ident, col, valor in alteracoes:
+        if hasattr(valor, "isoformat"):
+            valor = valor.isoformat()[:10]
+        elif hasattr(valor, "item"):
+            valor = valor.item()
+        todos.setdefault(ident.split("|", 1)[1], {})[col] = valor
+    ARQ_PROGRESSO.write_text(json.dumps(todos, ensure_ascii=False, indent=1), encoding="utf-8")
+    enviar_ao_github(ARQ_PROGRESSO)
+
+
 def salvar(alteracoes=(), novos_registros=(), config=None, plano=None, novas_questoes=()):
     """alteracoes: lista de (id, coluna, valor). Grava tudo de uma vez na planilha original."""
+    alteracoes = list(alteracoes)
+    extras = [x for x in alteracoes if x[0].startswith("EXTRA|")]
+    alteracoes = [x for x in alteracoes if not x[0].startswith("EXTRA|")]
+    if extras:
+        salvar_progresso(extras)
+        if not (alteracoes or novos_registros or config or plano or novas_questoes):
+            st.session_state.versao = st.session_state.get("versao", 0) + 1
+            st.session_state.ultimo_salvo = dt.datetime.now().strftime("%H:%M:%S")
+            return True
     try:
         fazer_backup()
         wb = load_workbook(ARQ)
@@ -912,6 +955,114 @@ banca = carregar_banca(ARQ_BANCA.stat().st_mtime if ARQ_BANCA.exists() else 0)
 base_estudos = carregar_base(tuple(f.stat().st_mtime for f in sorted(PASTA_ESTUDOS.glob("*.md"))))
 agora = dt.datetime.now(ZoneInfo("America/Recife"))
 hoje = agora.date()
+
+# ───────────────────────── Concurso ativo: PMPE, PCPE ou Polícia Penal ─────────────────────────
+OUTROS = json.loads(ARQ_CONCURSOS.read_text(encoding="utf-8")) if ARQ_CONCURSOS.exists() else {}
+ROTULO_CONCURSO = {"PMPE": "🪖 PMPE", **{k: f"{c['icone']} {c['rotulo']}" for k, c in OUTROS.items()}}
+PROVAS_DATAS = {"PMPE": PROVA, **{k: dt.date.fromisoformat(c["prova"]) for k, c in OUTROS.items()}}
+if "concurso_ativo" not in st.session_state:
+    _c = st.query_params.get("c", "PMPE")
+    st.session_state.concurso_ativo = _c if _c in ROTULO_CONCURSO else "PMPE"
+ATIVO = st.session_state.concurso_ativo
+topicos_pmpe = topicos
+INICIO_OUTROS = dt.date(2026, 12, 29)
+
+
+def provas_escolhidas():
+    """Provas que você vai fazer (guardadas em anotacoes.json, chave "_provas"). Definem o plano sem repetir assunto."""
+    return ler_anotacoes().get("_provas", list(ROTULO_CONCURSO))
+
+
+def topicos_do_concurso(chave):
+    """Tópicos do edital. O que já existe na planilha da PMPE usa a mesma linha, então o progresso é um só."""
+    conc, prog = OUTROS[chave], ler_progresso()
+    por_cod = {r["Cód"]: (i, r) for i, r in topicos_pmpe.iterrows()}
+    linhas = {}
+    for d in conc["disciplinas"]:
+        nome, cor, emoji = info_materia(d["aba"])
+        for t in d["topicos"]:
+            if t["cod"] in por_cod:
+                ident, base = por_cod[t["cod"]]
+                reg = base.to_dict()
+            else:
+                ident, p = f"EXTRA|{t['cod']}", prog.get(t["cod"], {})
+                reg = {"linha": 0, "Cód": t["cod"], "Cargos": "", "Tópico": t["nome"], "Data Planejada": None,
+                       "Data Estudada": para_data(p.get("Data Estudada")), "Nº Questões": int(p.get("Nº Questões") or 0),
+                       "% Acerto": float(p.get("% Acerto") or 0), "Status": p.get("Status", "Não Iniciado"),
+                       "Observações": p.get("Observações") or "", **{c: p.get(c, "Pendente") for c, _ in REVISOES}}
+            reg.update({"aba": d["aba"], "Matéria": f"{emoji} {nome}", "MatériaNome": nome, "Cor": cor, "Fase": None})
+            reg.update({c: c in d["cargos"] for c in conc["cargos"]})
+            linhas[ident] = reg
+    df = pd.DataFrame.from_dict(linhas, orient="index")
+    df.index.name = "id"
+    return df
+
+
+def alternar_materias(chave, cods):
+    """Fila que alterna as matérias, para não estudar a mesma vários dias seguidos."""
+    filas = [[(d["aba"], t["cod"], t["nome"]) for t in d["topicos"] if t["cod"] in cods] for d in OUTROS[chave]["disciplinas"]]
+    fila = []
+    while any(filas):
+        for f in filas:
+            if f:
+                fila.append(f.pop(0))
+    return fila
+
+
+def ciclo_do_concurso(chave):
+    """Plano sugerido: só o que as provas anteriores da sua lista não cobrem; depois, revisão geral."""
+    escolhidas = [k for k in ROTULO_CONCURSO if k in provas_escolhidas()]
+    prova = PROVAS_DATAS[chave]
+    todos = {t["cod"] for d in OUTROS[chave]["disciplinas"] for t in d["topicos"]}
+    ja = set(topicos_pmpe["Cód"]) if "PMPE" in escolhidas else set()
+    civil_junto = chave == "PPPE" and "PCPE" in escolhidas
+    if civil_junto:
+        ja |= {t["cod"] for d in OUTROS["PCPE"]["disciplinas"] for t in d["topicos"]}
+    fila = alternar_materias(chave, todos - ja)
+    dias = [INICIO_OUTROS + dt.timedelta(days=n) for n in range((prova - INICIO_OUTROS).days)]
+    dias = [d for d in dias if d != dt.date(2027, 1, 1)]
+    if civil_junto:  # domingos até a prova da PCPE; depois, todos os dias
+        p_civil = PROVAS_DATAS["PCPE"]
+        novos = [d for d in dias if d < p_civil - dt.timedelta(days=14) and d.weekday() == 6 for _ in range(2)]
+        novos += [d for d in dias if p_civil < d < prova - dt.timedelta(days=2) for _ in range(2)]
+        inicio_rev = prova - dt.timedelta(days=2)
+    elif chave == "PCPE" and "PMPE" in escolhidas:  # a PMPE é duas semanas antes: dá para usar também a semana seguinte a ela
+        inicio_rev = prova - dt.timedelta(days=7)
+        novos = [d for d in dias if d < inicio_rev and d.weekday() != 6]
+    else:
+        inicio_rev = prova - dt.timedelta(days=14)
+        novos = [d for d in dias if d < inicio_rev and d.weekday() != 6]
+    if "PMPE" in escolhidas:  # semana final da PMPE fica livre
+        novos = [d for d in novos if not PROVAS_DATAS["PMPE"] - dt.timedelta(days=7) <= d <= PROVAS_DATAS["PMPE"]]
+    plano = {}
+    for i, (aba, cod, nome) in enumerate(fila):
+        d = novos[i * len(novos) // len(fila)]
+        plano.setdefault(d, []).append({"Data": d, "Matéria": aba, "Tipo": "Tópico novo", "Revisar antes": "", "Cód": cod,
+                                        "Tópico novo": nome, "Meta de Questões": 10})
+    discs = OUTROS[chave]["disciplinas"]
+    for n, d in enumerate(x for x in dias if x >= inicio_rev):
+        for m in (discs[2 * n % len(discs)], discs[(2 * n + 1) % len(discs)]):
+            plano.setdefault(d, []).append({"Data": d, "Matéria": m["aba"], "Tipo": "Revisão geral", "Cód": "", "Tópico novo": "",
+                                            "Revisar antes": ", ".join(t["cod"] for t in m["topicos"][:8]), "Meta de Questões": 15})
+    for linhas in plano.values():
+        for n, r in enumerate(linhas, 1):
+            r["Ordem"] = n
+    return dict(sorted(plano.items()))
+
+
+if ATIVO != "PMPE":
+    _conc = OUTROS[ATIVO]
+    CARGOS = list(_conc["cargos"])
+    PROVA = PROVAS_DATAS[ATIVO]
+    CONCURSOS = {k: {**c, "cargos": [k], "prova": PROVA, "banca": _conc["banca"]} for k, c in _conc["cargos"].items()}
+    ETAPAS = [(dt.date.fromisoformat(d), e) for d, e in _conc["etapas"]]
+    QUESTOES_PROVA = {aba: tuple(v) for aba, v in _conc["pesos"].items()}
+    BANCA = BANCA_NOME = _conc["banca"]
+    PERFIL_BANCA, MINIMO, TXT_TAF = _conc["perfil"], _conc["minimo"], _conc["taf"]
+    DATA_TAF, CICLO_INICIO = dt.date.fromisoformat(_conc["taf_data"]), INICIO_OUTROS
+    topicos = topicos_do_concurso(ATIVO)
+    ciclo = ciclo_do_concurso(ATIVO)
+    banca = {c: {"palavras": b["palavras"], "AOCP": ""} for c, b in banca.items()}  # a análise por tópico é da AOCP
 st.session_state.setdefault("pagina", "inicio")
 if st.query_params.get("p"):  # links dos cartões (ex.: "Ver planejamento →")
     st.session_state.pagina = st.query_params["p"]
@@ -959,7 +1110,20 @@ def _busca():
 
 
 with st.sidebar:
-    st.markdown("<div class='marca'>Guia de Estudos<small>PMPE 2027</small></div>", unsafe_allow_html=True)
+    st.markdown(f"<div class='marca'>Guia de Estudos<small>{ROTULO_CONCURSO[ATIVO].split(' ', 1)[1]} 2027</small></div>",
+                unsafe_allow_html=True)
+
+    def _trocar_concurso():
+        novo_ = st.session_state.get("sel_concurso")
+        if novo_:
+            st.session_state.concurso_ativo = novo_
+            st.session_state.materia_sel = None
+
+    if st.session_state.get("sel_concurso") != ATIVO:
+        st.session_state.sel_concurso = ATIVO
+    st.segmented_control("Prova", list(ROTULO_CONCURSO), key="sel_concurso", format_func=ROTULO_CONCURSO.get,
+                         on_change=_trocar_concurso, help="A dashboard inteira muda para a prova escolhida. "
+                         "O progresso dos assuntos em comum vale para todas.")
     st.text_input("Buscar", placeholder="Buscar tópico ou lei", key="busca", label_visibility="collapsed",
                   icon=":material/search:", on_change=_busca)
     ativo_ = "editais" if pagina.startswith("conc:") else pagina
@@ -989,9 +1153,9 @@ def plano_do_dia(dia):
         if dia < CICLO_INICIO:
             st.info(f"O ciclo começa em {CICLO_INICIO:%d/%m/%Y}. Até lá, revise o que já estudou e faça questões.")
         elif dia >= PROVA:
-            st.info("Prova feita! Agora o foco é o TAF: barra, salto, natação 50 m, abdominal e corrida de 2.400 m.")
+            st.info(TXT_TAF)
         else:
-            st.info("Dia de folga no ciclo. Descanse! 😊")
+            st.info(TXT_FOLGA)
         return
     v = st.session_state.get("versao", 0)
     total = feitos = 0
@@ -1005,7 +1169,7 @@ def plano_do_dia(dia):
             itens.append((f"🔁 Revisar antes: {r['Revisar antes']}", None))
         if r["Cód"]:
             itens.append((f"📖 Estudar: {r['Cód']} · {r['Tópico novo']}", r["Cód"]))
-        itens.append((f"❓ {r['Meta de Questões']} questões AOCP de {nome}", None))
+        itens.append((f"❓ {r['Meta de Questões']} questões {BANCA} de {nome}{ETIQUETA}", None))
         for i, (txt, cod) in enumerate(itens):
             chave = f"plano_{dia}_{aba}_{i}_v{v}"
             marcado = plano_feito.get((dia, txt), False)
@@ -1032,8 +1196,8 @@ def pagina_concurso(chave, titulo=True):
     st.markdown(f"<span class='chip'>Banca <b>{conc['banca']}</b></span>"
                 f"<span class='chip'>Prova <b>{conc['prova']:%d/%m/%Y}</b> · faltam {(conc['prova'] - hoje).days} dias</span>"
                 f"<span class='chip'>Turno <b>{conc['turno']}</b></span>"
-                f"<span class='chip'>Tópicos comuns a Soldado e Oficial atualizam nos dois</span>", unsafe_allow_html=True)
-    st.caption(f"📋 Prova: {conc['matriz']}. Para não ser eliminada: 30% em cada bloco e no total, sem zerar disciplina.")
+                "<span class='chip'>Tópicos em comum atualizam em todas as provas</span>", unsafe_allow_html=True)
+    st.caption(f"📋 Prova: {conc['matriz']}. {MINIMO}")
     st.write("")
     f_ = df["Status"].isin(FEITO).sum()
     p_ = f_ / len(df) * 100
@@ -1414,8 +1578,8 @@ def pagina_estudar():
         else:
             st.info("Ainda não há pontos para este tópico.")
     with aba_banca:
-        st.markdown(f"#### Instituto AOCP · cai em {concursos}")
-        st.markdown(f"<div class='resumo'><b>Neste assunto:</b> {analise['AOCP'] or 'sem análise cadastrada.'}"
+        st.markdown(f"#### {BANCA_NOME} · cai em {concursos}")
+        st.markdown(f"<div class='resumo'><b>Neste assunto:</b> {analise['AOCP'] or 'estude pelo resumo e resolva questões recentes da banca.'}"
                     f"<br><br><small style='color:{APAGADO}'>Estilo da banca: {PERFIL_BANCA}</small></div>",
                     unsafe_allow_html=True)
         st.write("")
@@ -1520,10 +1684,10 @@ def links_questoes(t, chave):
     st.markdown("#### ❓ Questões deste assunto")
     c1, c2 = st.columns(2)
     for col, nome, site in ((c1, "QConcursos", "qconcursos.com"), (c2, "TecConcursos", "tecconcursos.com.br")):
-        busca = "https://www.google.com/search?q=" + quote_plus(f'site:{site} "Instituto AOCP" {disc} {assunto}')
-        col.link_button(f"🔎 {nome} · AOCP", busca, width="stretch")
+        busca = "https://www.google.com/search?q=" + quote_plus(f'site:{site} "{BANCA_NOME}" {disc} {assunto}')
+        col.link_button(f"🔎 {nome} · {BANCA}", busca, width="stretch")
     st.caption("No site, use o filtro de questões e copie estes campos:")
-    st.code(f"Banca: Instituto AOCP\nDisciplina: {disc}\nAssunto: {assunto}", language=None)
+    st.code(f"Banca: {BANCA_NOME}\nDisciplina: {disc}\nAssunto: {assunto}", language=None)
 
 
 def materias_do_dia(dia):
@@ -1572,7 +1736,7 @@ def registrar_questoes(chave, aba_padrao=None):
 
 def pagina_questoes():
     st.markdown('<div class="titulo">❓ <span>Questões</span></div>', unsafe_allow_html=True)
-    st.caption("Resolva no QConcursos ou no TecConcursos, filtrando pela banca **Instituto AOCP**, e registre aqui "
+    st.caption(f"Resolva no QConcursos ou no TecConcursos, filtrando pela banca **{BANCA_NOME}**, e registre aqui "
                "quantas fez e acertou. O app soma por dia e por matéria.")
     meta_dia = sum(r["Meta de Questões"] for r in ciclo.get(hoje, [])) or int(config["meta_q"])
     q = questoes.copy()
@@ -1636,14 +1800,14 @@ def pagina_questoes():
         f = q_sem.loc[q_sem["Matéria"] == nome, "Questões"].sum() if len(q_sem) else 0
         a = q_sem.loc[q_sem["Matéria"] == nome, "Acertos"].sum() if len(q_sem) else 0
         meta_m = max(5, round(meta_sem * p / soma / 5) * 5)
-        s_, o_ = QUESTOES_PROVA[aba]
-        linhas.append({"Matéria": f"{info_materia(aba)[2]} {nome}", "Na prova": f"Sold. {s_} · Of. {o_}",
+        na_prova = " · ".join(f"{c[:4]}. {q}" if len(CARGOS) > 1 else str(q) for c, q in zip(CARGOS, QUESTOES_PROVA[aba]))
+        linhas.append({"Matéria": f"{info_materia(aba)[2]} {nome}", "Na prova": na_prova if ATIVO == "PMPE" else f"≈ {na_prova}",
                        "Meta da semana": meta_m, "Feitas": int(f), "Progresso": min(100.0, f / meta_m * 100),
                        "% Acerto": round(a / f * 100, 1) if f else None})
     st.dataframe(pd.DataFrame(linhas), hide_index=True, width="stretch", column_config={
         "Progresso": st.column_config.ProgressColumn("Progresso", min_value=0, max_value=100, format="%.0f%%"),
         "% Acerto": st.column_config.NumberColumn("% Acerto", format="%.0f%%")})
-    st.caption("A meta da semana é dividida pelo peso de cada matéria nas duas provas. Acerto abaixo de 70%? "
+    st.caption("A meta da semana é dividida pelo peso de cada matéria na prova (com ≈, é estimativa: o edital só fixa o total do bloco). Acerto abaixo de 70%? "
                "Volte ao resumo do assunto antes de fazer mais questões.")
 
     if len(q):
@@ -1842,6 +2006,12 @@ def salvar_extra(aba, nova=None, editar=None):
     return True
 
 
+FOLGA = "folga" if ATIVO == "PMPE" else "outra prova"
+TXT_FOLGA = ("Dia de folga no ciclo. Descanse! 😊" if ATIVO == "PMPE" else
+             "Hoje não há assunto exclusivo desta prova. Siga o plano das outras provas da sua lista ou faça as revisões.")
+ETIQUETA = "" if ATIVO == "PMPE" else f" ({OUTROS[ATIVO]['rotulo']})"  # não mistura as marcações de provas diferentes
+
+
 def itens_do_dia(dia):
     """Atividades do ciclo no dia, na ordem: revisar a matéria, estudar o tópico novo, fazer as questões."""
     itens = []
@@ -1858,8 +2028,8 @@ def itens_do_dia(dia):
         if r["Cód"] and not so_questoes:
             itens.append({"titulo": f"{nome} · {r['Cód']}", "sub": r["Tópico novo"], "tag": "novo",
                           "txt": f"📖 Estudar: {r['Cód']} · {r['Tópico novo']}", "min": 50, "cod": r["Cód"], "cor": cor})
-        itens.append({"titulo": f"Questões de {nome}", "sub": f"{r['Meta de Questões']} questões AOCP no QConcursos ou TecConcursos",
-                      "tag": "questões", "txt": f"❓ {r['Meta de Questões']} questões AOCP de {nome}",
+        itens.append({"titulo": f"Questões de {nome}", "sub": f"{r['Meta de Questões']} questões {BANCA} no QConcursos ou TecConcursos",
+                      "tag": "questões", "txt": f"❓ {r['Meta de Questões']} questões {BANCA} de {nome}{ETIQUETA}",
                       "min": int(r["Meta de Questões"] or 10) * 2.5, "questoes": True, "cor": cor})
     return itens
 
@@ -1870,12 +2040,14 @@ ITEM_APERTADO = "⚡ Dia apertado"
 def marcos():
     lista = [(CICLO_INICIO, "Começa o ciclo 1", True), (FIM_NOVOS, "Fim dos tópicos novos", True),
              (FIM_NOVOS + dt.timedelta(days=1), "Reta final: só revisão e questões", True)]
-    lista += [(d, "Simulado completo (4h30)", True) for d in SIMULADOS_SUGERIDOS]
+    lista += [(d, "Simulado completo", True) for d in SIMULADOS_SUGERIDOS]
     lista += [(d, e, False) for d, e in ETAPAS]
     return sorted(lista)
 
 
 SIMULADOS_SUGERIDOS = [dt.date(2027, 1, 9), dt.date(2027, 1, 23), dt.date(2027, 2, 6), dt.date(2027, 2, 13)]
+if ATIVO != "PMPE":
+    SIMULADOS_SUGERIDOS = [dt.date.fromisoformat(d) for d in OUTROS[ATIVO]["simulados"]]
 
 
 def cabecalho(sobre, titulo, sub=""):
@@ -1898,7 +2070,7 @@ def pagina_inicio():
         ac = taxa_acerto(topicos)
         dominio = (topicos["Status"].isin(FEITO) & (topicos["% Acerto"] >= 80)).sum() / n * 100
         st.markdown(
-            f"<div class='edital-rot'>Recorte do edital PMPE (Soldado e Oficial)</div>"
+            f"<div class='edital-rot'>Edital {ROTULO_CONCURSO[ATIVO]} ({' e '.join(CONCURSOS)})</div>"
             f"<div class='edital-lin'><span class='bigpct'>{pct:.0f}%</span><small>{feitos} de {len(topicos)} tópicos vistos"
             f" · {andam} em andamento</small></div>"
             f"<div class='barra2'><div style='width:{pct:.1f}%;background:#7FA9D6'></div>"
@@ -1934,9 +2106,9 @@ def pagina_inicio():
                 if hoje < CICLO_INICIO:
                     st.info(f"O ciclo começa em {CICLO_INICIO:%d/%m/%Y}. Hoje, revise o que já estudou e faça questões.")
                 elif hoje >= PROVA:
-                    st.info("Prova feita! Agora o foco é o TAF: barra, salto, natação 50 m, abdominal e corrida de 2.400 m.")
+                    st.info(TXT_TAF)
                 else:
-                    st.info("Dia de folga no ciclo. Descanse! 😊")
+                    st.info(TXT_FOLGA)
             for k, it in enumerate(itens):
                 c0, c1, c2 = st.columns([.06, .76, .18])
                 chave = f"ini_{hoje}_{k}_v{v}"
@@ -1969,29 +2141,30 @@ def pagina_inicio():
             its = itens_do_dia(d)
             feitos_d = sum(plano_feito.get((d, x["txt"]), False) for x in its)
             ponto = "●" if its and feitos_d == len(its) else "◐" if feitos_d else "○" if its else "–"
-            dias_html += (f"<a href='?p=semana' target='_self' class='{'hoje' if d == hoje else ''}'>"
+            dias_html += (f"<a href='?c={ATIVO}&p=semana' target='_self' class='{'hoje' if d == hoje else ''}'>"
                           f"<small>{DIAS_CURTO[i]}</small><b>{d.day}</b><i>{ponto}</i></a>")
         st.markdown(f"<div class='card'><div class='ch'>Semana "
-                    f"{max(1, (hoje - CICLO_INICIO).days // 7 + 1)}<a href='?p=semana' target='_self'>Ver planejamento →</a></div>"
+                    f"{max(1, (hoje - CICLO_INICIO).days // 7 + 1)}<a href='?c={ATIVO}&p=semana' target='_self'>Ver planejamento →</a></div>"
                     f"<div class='semana'>{dias_html}</div></div>", unsafe_allow_html=True)
 
         prim = next((r for r in ciclo.get(hoje, []) if r["Cód"]), None)
         dica = (banca.get(prim["Cód"], {}).get("AOCP") if prim else "") or PERFIL_BANCA
-        titulo_dica = "Como a AOCP cobra"
+        titulo_dica = f"Como a {BANCA} cobra" if BANCA == "AOCP" else f"Como o {BANCA} cobra"
         if prim and banca.get(prim["Cód"], {}).get("AOCP"):
             dica = f"<b>{prim['Cód']} · {assunto_curto(prim['Tópico novo'])}:</b> {dica}"
-        st.markdown(f"<div class='card'><div class='ch'>{titulo_dica}<a href='?p=estudar' target='_self'>Estudar →</a></div>"
+        st.markdown(f"<div class='card'><div class='ch'>{titulo_dica}<a href='?c={ATIVO}&p=estudar' target='_self'>Estudar →</a></div>"
                     f"<p>{dica}</p></div>", unsafe_allow_html=True)
 
         prox = [m for m in marcos() if m[0] >= hoje][:6]
         lin = "".join(f"<div class='marco'><span class='lab'>{t}{'<span class=badge>plano</span>' if plano else ''}</span>"
                       f"<b>{d.day} {MESES[d.month - 1][:3]}</b></div>" for d, t, plano in prox)
-        st.markdown(f"<div class='card'><div class='ch'>Próximos marcos<a href='?p=ano' target='_self'>Ver o ano →</a></div>{lin}</div>",
+        st.markdown(f"<div class='card'><div class='ch'>Próximos marcos<a href='?c={ATIVO}&p=ano' target='_self'>Ver o ano →</a></div>{lin}</div>",
                     unsafe_allow_html=True)
         faltam = (PROVA - hoje).days
         if faltam >= 0:
             st.markdown(f"<div class='card'><div class='ch'>Contagem regressiva</div><p><b style='font-size:1.6rem;color:{ROSE}'>"
-                        f"{faltam} dias</b> para a prova (21/02/2027) · 🪖 Soldado de manhã · ⭐ Oficial à tarde</p></div>",
+                        f"{faltam} dias</b> para a prova ({PROVA:%d/%m/%Y}) · "
+                        + " · ".join(f"{c['icone']} {k}: {c['turno']}" for k, c in CONCURSOS.items()) + "</p></div>",
                         unsafe_allow_html=True)
 
 
@@ -2076,7 +2249,7 @@ def pagina_semana():
             corpo += (f"<div class='m' style='border-color:{cor}'>{r['Ordem']}º {nome}"
                       f"<small>{r['Cód'] or 'revisão + questões'} · {r['Meta de Questões']} questões</small></div>")
         if not corpo:
-            corpo = "<div class='m' style='border-color:#C98A1B'>PROVA</div>" if d == PROVA else "<small>folga</small>"
+            corpo = "<div class='m' style='border-color:#C98A1B'>PROVA</div>" if d == PROVA else f"<small>{FOLGA}</small>"
         col.markdown(f"<div class='dia {'hoje' if d == hoje else ''}'><small>{DIAS_CURTO[i]}</small> <span class='n'>{d.day}</span>"
                      f"<small style='float:right;color:#6B7C93'>{feitos_d}/{len(its)}</small>{corpo}</div>",
                      unsafe_allow_html=True)
@@ -2088,7 +2261,7 @@ def pagina_semana():
 
 
 def pagina_calendario():
-    meses = [(2026, 12), (2027, 1), (2027, 2)]
+    meses = [(2026, 12), (2027, 1), (2027, 2)] + ([(2027, 3)] if ATIVO != "PMPE" else [])
     padrao = next((i for i, (y, m) in enumerate(meses) if (y, m) == (hoje.year, hoje.month)), 0)
     cabecalho("Planejamento", "Calendário", "Cada dia mostra as matérias do ciclo, na ordem em que você estuda.")
     rot = [f"{MESES[mm - 1].capitalize()} {yy}" for yy, mm in meses]
@@ -2106,7 +2279,7 @@ def pagina_calendario():
         if d == PROVA:
             linhas = "<div>📝 PROVA</div>"
         elif not linhas and CICLO_INICIO <= d < PROVA:
-            linhas = "<div style='color:#6B7C93'>folga</div>"
+            linhas = f"<div style='color:#6B7C93'>{FOLGA}</div>"
         html += f"<div class='{' '.join(cls)}'><b>{d.day}</b>{linhas}</div>"
     st.markdown(f"<div class='cal'>{html}</div>", unsafe_allow_html=True)
 
@@ -2116,7 +2289,7 @@ def pagina_ano():
     fases = pd.DataFrame([
         {"Etapa": "Fase 1 · tópicos novos", "Início": CICLO_INICIO, "Fim": FIM_NOVOS, "Tipo": "Seu plano"},
         {"Etapa": "Fase 2 · revisão + questões", "Início": FIM_NOVOS + dt.timedelta(days=1), "Fim": PROVA, "Tipo": "Seu plano"},
-        {"Etapa": "Preparação para o TAF", "Início": PROVA + dt.timedelta(days=1), "Fim": dt.date(2027, 7, 22), "Tipo": "Seu plano"},
+        {"Etapa": "Preparação para o TAF", "Início": PROVA + dt.timedelta(days=1), "Fim": DATA_TAF, "Tipo": "Seu plano"},
     ] + [{"Etapa": e, "Início": d, "Fim": d + dt.timedelta(days=3), "Tipo": "Concurso"} for d, e in ETAPAS])
     fig = px.timeline(fases, x_start="Início", x_end="Fim", y="Etapa", color="Tipo",
                       color_discrete_map={"Seu plano": "#7FA9D6", "Concurso": "#253A55"})
@@ -2128,7 +2301,7 @@ def pagina_ano():
     lin = "".join(f"<div class='marco'><span class='lab'>{t}{'<span class=badge>plano</span>' if p else ''}</span>"
                   f"<b>{d:%d/%m/%Y}</b></div>" for d, t, p in marcos())
     st.markdown(f"<div class='card'><div class='ch'>Todos os marcos</div>{lin}</div>", unsafe_allow_html=True)
-    st.caption("As datas do concurso vêm do edital 001/2026 e das retificações. Confira sempre em institutoaocp.org.br.")
+    st.caption("Datas previstas no edital e nas retificações. Confira sempre no site da banca.")
 
 
 def pagina_rotina():
@@ -2139,13 +2312,20 @@ def pagina_rotina():
     novo = st.toggle("Hoje está apertado", value=ap, key=f"apertado_{hoje}_v{st.session_state.get('versao', 0)}")
     if novo != ap and salvar(plano=(hoje, ITEM_APERTADO, novo)):
         st.rerun()
-    st.markdown("<div class='card'><div class='ch'>Regras do ciclo</div>"
-                "<p>1. Seg, ter, qui, sáb e dom: 3 matérias e 30 questões. Qua e sex (horário reduzido): 2 matérias e 20 questões.</p>"
-                "<p>2. Comece sempre pela mais difícil (Raciocínio Lógico, Português ou Informática).</p>"
-                "<p>3. Antes de cada matéria, revise todos os assuntos dela já vistos.</p>"
-                "<p>4. Depois estude o tópico novo e termine com 10 questões AOCP da matéria.</p>"
-                f"<p>5. Tópicos novos até {FIM_NOVOS:%d/%m/%Y}. Depois, só revisão e questões até a prova. Folgas: 25/12 e 01/01.</p>"
-                "</div>", unsafe_allow_html=True)
+    if ATIVO != "PMPE":
+        st.markdown("<div class='card'><div class='ch'>Regras deste plano</div>"
+                    "<p>1. Aqui entram só os assuntos que as provas anteriores da sua lista não cobrem. O que é comum você estuda uma vez.</p>"
+                    "<p>2. As matérias se alternam. Termine cada tópico com 10 questões da banca.</p>"
+                    f"<p>3. Tópicos novos até {FIM_NOVOS:%d/%m/%Y}. Depois, revisão geral e questões até a prova.</p>"
+                    "<p>4. Vai fazer só algumas provas? Ajuste em <b>Concursos</b> e o plano se refaz.</p></div>", unsafe_allow_html=True)
+    else:
+        st.markdown("<div class='card'><div class='ch'>Regras do ciclo</div>"
+                    "<p>1. Seg, ter, qui, sáb e dom: 3 matérias e 30 questões. Qua e sex (horário reduzido): 2 matérias e 20 questões.</p>"
+                    "<p>2. Comece sempre pela mais difícil (Raciocínio Lógico, Português ou Informática).</p>"
+                    "<p>3. Antes de cada matéria, revise todos os assuntos dela já vistos.</p>"
+                    "<p>4. Depois estude o tópico novo e termine com 10 questões da banca, na mesma matéria.</p>"
+                    f"<p>5. Tópicos novos até {FIM_NOVOS:%d/%m/%Y}. Depois, só revisão e questões até a prova. Folgas: 25/12 e 01/01.</p>"
+                    "</div>", unsafe_allow_html=True)
     c1, c2 = st.columns([1, 1.15], gap="medium")
     with c1:
         st.markdown("<div class='card-tit'>Pomodoro</div>", unsafe_allow_html=True)
@@ -2160,9 +2340,11 @@ def pagina_rotina():
 
 # ═════════════ Estudos ═════════════
 def pagina_editais():
-    cabecalho("Estudos", "Editais e trilhas", "O recorte de cada cargo, com status, revisões e questões de cada tópico.")
-    cargo = st.segmented_control("Cargo", list(CONCURSOS), default="Soldado", key="ed_cargo",
-                                 format_func=lambda c: f"{CONCURSOS[c]['icone']} PMPE {c}") or "Soldado"
+    cabecalho("Estudos", "Editais e trilhas", "O edital de cada cargo, com status, revisões e questões de cada tópico.")
+    if st.session_state.get("ed_cargo") not in CONCURSOS:
+        st.session_state.ed_cargo = next(iter(CONCURSOS))
+    cargo = st.segmented_control("Cargo", list(CONCURSOS), key="ed_cargo",
+                                 format_func=lambda c: f"{CONCURSOS[c]['icone']} {c}") or next(iter(CONCURSOS))
     df_c = topicos[topicos[cargo]]
     mats = ["Todas"] + list(dict.fromkeys(df_c["Matéria"]))
     mat = st.selectbox("Matéria", mats, key=f"ed_mat_{cargo}")
@@ -2173,11 +2355,15 @@ def pagina_editais():
 def pagina_simulados():
     cabecalho("Estudos", "Provas e simulados", "Registre cada simulado e acompanhe a evolução até a prova.")
     sim = ler_extra(ABA_SIMULADOS)
+    if ATIVO == "PMPE":
+        opcoes_sim = ["Soldado (60 questões)", "Oficial (70 questões)", "Prova anterior AOCP", "Simulado por matéria"]
+    else:
+        opcoes_sim = [f"{c} (60 questões)" for c in CONCURSOS] + [f"Prova anterior {BANCA}", "Simulado por matéria"]
     with st.form("novo_sim", clear_on_submit=True):
         c1, c2, c3, c4, c5 = st.columns([1, 1.2, .8, .8, .9])
         d = c1.date_input("Data", hoje, format="DD/MM/YYYY")
-        prova = c2.selectbox("Prova", ["Soldado (60 questões)", "Oficial (70 questões)", "Prova anterior AOCP", "Simulado por matéria"])
-        total = c4.number_input("Questões", 1, 200, 60 if prova.startswith("Soldado") else 70)
+        prova = c2.selectbox("Prova", opcoes_sim)
+        total = c4.number_input("Questões", 1, 200, 70 if prova.startswith("Oficial") else 60)
         acertos = c3.number_input("Acertos", 0, 200, 0)
         red = c5.number_input("Redação (nota)", 0.0, 40.0, 0.0, .5)
         obs = st.text_input("Observações", placeholder="Ex.: errei muito em Informática; faltou tempo")
@@ -2198,13 +2384,14 @@ def pagina_simulados():
         st.caption("Nenhum simulado registrado ainda.")
     st.markdown("<div class='card'><div class='ch'>Datas sugeridas</div><p>"
                 + " · ".join(f"{d:%d/%m}" for d in SIMULADOS_SUGERIDOS)
-                + ". Faça no mesmo horário da sua prova, com 4h30 de duração e sem consulta. "
-                  "Para não ser eliminada: 30% em cada bloco e no total, sem zerar disciplina.</p></div>", unsafe_allow_html=True)
+                + f". Faça no mesmo horário da sua prova, com {'4h30' if ATIVO == 'PMPE' else OUTROS[ATIVO]['duracao']} de duração "
+                  f"e sem consulta. {MINIMO}</p></div>", unsafe_allow_html=True)
+    busca_prova = {"PMPE": "polícia militar soldado", "PCPE": "polícia civil agente escrivão"}.get(ATIVO, "policial penal")
     c1, c2 = st.columns(2)
-    c1.link_button("Provas anteriores da AOCP (QConcursos)", "https://www.google.com/search?q=" +
-                   quote_plus('site:qconcursos.com provas "Instituto AOCP" polícia militar soldado'), width="stretch")
-    c2.link_button("Provas anteriores da AOCP (TecConcursos)", "https://www.google.com/search?q=" +
-                   quote_plus('site:tecconcursos.com.br provas "Instituto AOCP" polícia militar'), width="stretch")
+    c1.link_button("Provas anteriores no QConcursos", "https://www.google.com/search?q=" +
+                   quote_plus(f'site:qconcursos.com provas "{BANCA_NOME}" {busca_prova}'), width="stretch")
+    c2.link_button("Provas anteriores no TecConcursos", "https://www.google.com/search?q=" +
+                   quote_plus(f'site:tecconcursos.com.br provas "{BANCA_NOME}" {busca_prova}'), width="stretch")
 
 
 def pagina_erros():
@@ -2298,6 +2485,8 @@ def pagina_materiais():
 
 def pagina_legatus():
     curso = ler_json(ARQ_LEGATUS)
+    if ATIVO != "PMPE":
+        st.info("O Legatus é um curso para a PMPE. As aulas de assuntos em comum também servem para esta prova.")
     cabecalho("Estudos", "Curso Legatus", "As aulas do curso por módulo. O vídeo abre na Kiwify, com o seu login.")
     if not curso:
         st.info("O arquivo base_estudos/legatus.json não foi encontrado.")
@@ -2347,39 +2536,51 @@ def pagina_legatus():
 
 
 def pagina_comparativo():
-    cabecalho("Estudos", "Comparativo", "Soldado e Oficial lado a lado: o que é comum e o que é só de um cargo.")
-    c1, c2 = st.columns(2, gap="medium")
-    for col, ch in ((c1, "Soldado"), (c2, "Oficial")):
-        df = topicos[topicos[ch]]
-        f_ = df["Status"].isin(FEITO).sum()
-        with col:
-            kpi(f"{CONCURSOS[ch]['icone']} PMPE {ch}", fmt_p(f_ / len(df) * 100), f"{f_} de {len(df)} tópicos · "
-                f"acerto {fmt_p(taxa_acerto(df))}", f_ / len(df) * 100, "📘", "#2F5C8A")
-            st.caption(CONCURSOS[ch]["matriz"])
-    comuns = int((topicos["Soldado"] & topicos["Oficial"]).sum())
-    st.markdown(f"<span class='chip'>Em comum <b>{comuns}</b></span>"
-                f"<span class='chip'>Só Soldado <b>{int((topicos['Soldado'] & ~topicos['Oficial']).sum())}</b></span>"
-                f"<span class='chip'>Só Oficial <b>{int((topicos['Oficial'] & ~topicos['Soldado']).sum())}</b></span>",
-                unsafe_allow_html=True)
+    cabecalho("Estudos", "Comparativo", "O que você já viu para cada prova e o que é comum entre elas.")
+    quadros = {"PMPE": topicos_pmpe, **{k: topicos_do_concurso(k) for k in OUTROS}}
+    pmpe_cods = set(topicos_pmpe["Cód"])
+    st.markdown("<div class='card-tit'>As provas, lado a lado</div>", unsafe_allow_html=True)
+    lin = []
+    for k, df in quadros.items():
+        cargos = CONCURSOS_PMPE if k == "PMPE" else OUTROS[k]["cargos"]
+        for ch in cargos:
+            d = df[df[ch]]
+            comuns = int(d["Cód"].isin(pmpe_cods).sum())
+            lin.append({"Prova": f"{cargos[ch]['icone']} {ROTULO_CONCURSO[k].split(' ', 1)[1]} · {ch}", "Data": PROVAS_DATAS[k], "Tópicos": len(d),
+                        "Em comum com a PMPE": comuns, "Só desta prova em diante": len(d) - comuns,
+                        "% visto": round(d["Status"].isin(FEITO).mean() * 100)})
+    st.dataframe(pd.DataFrame(lin), hide_index=True, width="stretch", column_config={
+        "Data": st.column_config.DateColumn(format="DD/MM/YYYY"),
+        "Só desta prova em diante": st.column_config.NumberColumn("Fora da PMPE"),
+        "% visto": st.column_config.ProgressColumn(min_value=0, max_value=100, format="%d%%")})
+    st.caption("Assunto comum conta uma vez só: ao concluir em uma prova, ele aparece concluído nas outras.")
     linhas = []
-    for aba, (s, o) in QUESTOES_PROVA.items():
-        nome = info_materia(aba)[0]
+    for aba, pesos_ in QUESTOES_PROVA.items():
         df = topicos[topicos["aba"] == aba]
-        linhas.append({"Matéria": nome, "Questões Soldado": s, "Questões Oficial": o,
+        linhas.append({"Matéria": info_materia(aba)[0], **{f"Questões {c}": q for c, q in zip(CARGOS, pesos_)},
                        "% visto": round(df["Status"].isin(FEITO).mean() * 100 if len(df) else 0)})
     tab = pd.DataFrame(linhas)
     fig = go.Figure()
-    fig.add_bar(x=tab["Matéria"], y=tab["Questões Soldado"], name="Soldado", marker_color="#7FA9D6")
-    fig.add_bar(x=tab["Matéria"], y=tab["Questões Oficial"], name="Oficial", marker_color="#253A55")
+    for c, cor in zip(CARGOS, ["#7FA9D6", "#253A55"]):
+        fig.add_bar(x=tab["Matéria"], y=tab[f"Questões {c}"], name=c, marker_color=cor)
     fig.update_layout(barmode="group", showlegend=True, legend=dict(orientation="h", y=1.12))
     fig.update_xaxes(tickangle=-20, title=None)
-    st.plotly_chart(estilo(fig, 340, "Peso de cada matéria nas provas (nº de questões)"), width="stretch", key="cmp_graf")
+    st.plotly_chart(estilo(fig, 340, f"Peso de cada matéria · {ROTULO_CONCURSO[ATIVO]}"), width="stretch", key="cmp_graf")
+    if ATIVO != "PMPE":
+        st.caption("Estimativa: o edital fixa só o total de cada bloco (20 e 40 questões), e não a divisão por matéria.")
     st.dataframe(tab, hide_index=True, width="stretch",
                  column_config={"% visto": st.column_config.ProgressColumn(min_value=0, max_value=100, format="%d%%")})
 
 
 # ═════════════ Carreira ═════════════
 def pagina_carreira():
+    if ATIVO != "PMPE":
+        cabecalho("Carreira", "Depois da prova", f"As próximas fases do concurso · {ROTULO_CONCURSO[ATIVO]}")
+        st.markdown(f"<div class='card'><div class='ch'>O que vem depois da objetiva</div><p>{OUTROS[ATIVO]['depois']}</p></div>",
+                    unsafe_allow_html=True)
+        st.dataframe(pd.DataFrame([{"Data": d, "Etapa": e} for d, e in ETAPAS if d > PROVA]), hide_index=True, width="stretch",
+                     column_config={"Data": st.column_config.DateColumn(format="DD/MM/YYYY")})
+        return
     cabecalho("Carreira", "Plano de carreira", "O caminho depois da aprovação, nos dois cargos.")
     st.markdown("<div class='card-tit'>🪖 Praças (entrada como Soldado)</div><div class='degrau'>"
                 + "".join(f"<span>{x}</span>" for x in ["Soldado", "Cabo", "3º Sargento", "2º Sargento", "1º Sargento", "Subtenente"])
@@ -2425,23 +2626,49 @@ def pagina_metas():
 
 
 def pagina_concursos():
-    cabecalho("Concursos", "Concursos", "PMPE 2026/2027 · edital 001/2026 · Instituto AOCP")
-    c1, c2 = st.columns(2, gap="medium")
-    for col, (ch, conc) in zip((c1, c2), CONCURSOS.items()):
-        df = topicos[topicos[ch]]
-        with col:
-            st.markdown(f"<div class='card'><div class='ch'>{conc['icone']} {conc['nome']}</div>"
-                        f"<p>Banca <b>{conc['banca']}</b> · prova <b>{conc['prova']:%d/%m/%Y}</b> ({conc['turno']}) · "
-                        f"faltam <b>{(conc['prova'] - hoje).days} dias</b></p><p style='margin-top:8px'>{conc['matriz']}</p>"
-                        f"<p style='margin-top:8px'>{df['Status'].isin(FEITO).sum()} de {len(df)} tópicos do recorte vistos.</p></div>",
-                        unsafe_allow_html=True)
-            st.button(f"Ver trilha de {ch}", key=f"conc_btn_{ch}", width="stretch", on_click=ir, args=("editais",),
-                      kwargs={"ed_cargo": ch})
-    st.markdown("<div class='card-tit'>Etapas</div>", unsafe_allow_html=True)
+    cabecalho("Concursos", "Concursos", "As suas provas, da primeira à última. Escolha uma para a dashboard inteira mudar.")
+    atuais = [k for k in ROTULO_CONCURSO if k in provas_escolhidas()]
+    novas = st.pills("Quais provas você vai fazer?", list(ROTULO_CONCURSO), selection_mode="multi", default=atuais,
+                     format_func=ROTULO_CONCURSO.get, key="provas_sel")
+    if novas and set(novas) != set(atuais):
+        todas = ler_anotacoes()
+        todas["_provas"] = [k for k in ROTULO_CONCURSO if k in novas]
+        ARQ_ANOTACOES.write_text(json.dumps(todas, ensure_ascii=False, indent=2), encoding="utf-8")
+        enviar_ao_github(ARQ_ANOTACOES)
+        st.rerun()
+    st.caption("O plano da PCPE e da Polícia Penal pula o que já está nas provas marcadas antes delas.")
+
+    def _ativar(k):
+        st.session_state.concurso_ativo = k
+        st.session_state.pagina = "inicio"
+
+    for k in ROTULO_CONCURSO:
+        df_k = topicos_pmpe if k == "PMPE" else topicos_do_concurso(k)
+        cargos = CONCURSOS_PMPE if k == "PMPE" else OUTROS[k]["cargos"]
+        banca_k = "Instituto AOCP" if k == "PMPE" else OUTROS[k]["banca"]
+        st.markdown(f"<div class='card-tit'>{ROTULO_CONCURSO[k]} · {PROVAS_DATAS[k]:%d/%m/%Y} · faltam {(PROVAS_DATAS[k] - hoje).days} dias</div>",
+                    unsafe_allow_html=True)
+        cols = st.columns(max(2, len(cargos)), gap="medium")
+        for col, (ch, c) in zip(cols, cargos.items()):
+            d = df_k[df_k[ch]]
+            vagas = f" · {c['vagas']}" if c.get("vagas") else ""
+            col.markdown(f"<div class='card'><div class='ch'>{c['icone']} {c['nome']}</div><p>Banca <b>{banca_k}</b> · turno "
+                         f"<b>{c['turno']}</b>{vagas}</p><p style='margin-top:8px'>{c['matriz']}</p><p style='margin-top:8px'>"
+                         f"{d['Status'].isin(FEITO).sum()} de {len(d)} tópicos vistos.</p></div>", unsafe_allow_html=True)
+        if k != "PMPE":
+            st.caption(f"{OUTROS[k]['inscricao']} {OUTROS[k]['minimo']} Fonte: {OUTROS[k]['edital']}.")
+        if k == ATIVO:
+            st.caption("✅ É a prova que está aberta agora na dashboard.")
+        else:
+            st.button(f"Abrir {ROTULO_CONCURSO[k]}", key=f"conc_abrir_{k}", on_click=_ativar, args=(k,))
+    st.markdown(f"<div class='card-tit'>Etapas · {ROTULO_CONCURSO[ATIVO]}</div>", unsafe_allow_html=True)
     st.dataframe(pd.DataFrame([{"Data": d, "Etapa": e, "Situação": "feita" if d < hoje else "próxima"} for d, e in ETAPAS]),
                  hide_index=True, width="stretch", column_config={"Data": st.column_config.DateColumn(format="DD/MM/YYYY")})
     st.caption(PERFIL_BANCA)
-    st.link_button("Site do Instituto AOCP", "https://www.institutoaocp.org.br", icon=":material/open_in_new:")
+    if ATIVO == "PMPE":
+        st.link_button("Site do Instituto AOCP", "https://www.institutoaocp.org.br", icon=":material/open_in_new:")
+    else:
+        st.link_button(OUTROS[ATIVO]["site_nome"], OUTROS[ATIVO]["site"], icon=":material/open_in_new:")
 
 
 def pagina_relatorios():

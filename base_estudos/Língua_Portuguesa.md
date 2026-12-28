@@ -266,3 +266,42 @@ Formato: cada tópico começa com "## CÓDIGO". Edite à vontade; o app lê este
   R: 40 pontos no Soldado e 30 pontos no Oficial.
 - P: O que deve conter a introdução de uma dissertação-argumentativa?
   R: Contextualização do tema e apresentação clara da tese (ponto de vista).
+
+## PORT-19
+### Resumo
+- **Redação oficial**: impessoal, clara, concisa, formal, padronizada e no padrão culto da língua. Quem comunica é sempre o **serviço público**.
+- **Padrão ofício** (Manual de Redação da Presidência, 3ª edição, 2018): ofício, aviso e memorando foram unificados na forma do **ofício**.
+- **Partes do ofício**: cabeçalho, identificação do expediente, local e data, destinatário, assunto, texto, fecho e assinatura.
+- **Fechos**: "**Respeitosamente**" para autoridade superior; "**Atenciosamente**" para mesma hierarquia, inferior ou demais casos.
+- **Pronome de tratamento** pede verbo na **3ª pessoa**: "Vossa Senhoria **nomeará** seu substituto". O adjetivo concorda com o sexo da pessoa.
+### Flashcards
+- P: Qual fecho usar para autoridade superior?
+  R: Respeitosamente.
+- P: "Vossa Excelência" leva o verbo para qual pessoa?
+  R: Terceira pessoa.
+
+## RED-02
+### Resumo
+- **Regra da PCPE**: 1 redação de até **30 linhas**, valendo **30 pontos**, com mínimo de **15**. Tema atual de **segurança pública**.
+- **Desconto por erro de português**: NPD = NC − 6 × NE ÷ TL (NC é a nota de conteúdo, NE os erros e TL as linhas escritas). Texto curto com erros perde muito.
+- **Estrutura segura**: 1 parágrafo de introdução com tese, 2 de desenvolvimento e 1 de conclusão. Responda **todos** os itens pedidos no comando, na ordem.
+- **Treine temas**: violência doméstica, crimes digitais, organizações criminosas, investigação e provas digitais, letalidade, polícia comunitária.
+- **Repertório útil**: art. 144 da CF, Pacto pela Vida, Lei Maria da Penha e cadeia de custódia.
+### Flashcards
+- P: Qual a nota mínima da redação da PCPE?
+  R: 15 pontos, de 30.
+- P: Por que não é bom escrever pouco na redação do Cebraspe?
+  R: Porque os erros são divididos pelo total de linhas: menos linhas aumentam o desconto por erro.
+
+## RED-03
+### Resumo
+- **Regra da Polícia Penal**: 1 redação de até **30 linhas**, valendo **10 pontos**, com mínimo de **5**. Tema de **segurança prisional** e **direitos humanos**.
+- **Desconto por erro de português**: nota = NC − 2 × NE ÷ TL.
+- **Temas para treinar**: superlotação, facções nas prisões, ressocialização pelo trabalho e estudo, saúde prisional, mulheres presas, saída temporária e monitoração eletrônica.
+- **Repertório útil**: Lei de Execução Penal, Regras de Mandela, art. 5º, XLIX, da CF (integridade do preso) e **ADPF 347** (estado de coisas inconstitucional).
+- **Cuidado**: respeito aos direitos humanos conta. Proponha soluções dentro da lei.
+### Flashcards
+- P: Qual ação do STF reconheceu o estado de coisas inconstitucional nas prisões?
+  R: A ADPF 347.
+- P: Qual a nota mínima da redação da Polícia Penal PE?
+  R: 5 pontos, de 10.

@@ -1,0 +1,1323 @@
+{
+ "PCPE": {
+  "rotulo": "PCPE",
+  "titulo": "Polícia Civil de PE · 2027",
+  "icone": "🕵️",
+  "banca": "Cebraspe",
+  "edital": "Edital nº 1 – PCPE, de 02/10/2026, com as retificações de outubro e novembro",
+  "prova": "2027-03-07",
+  "perfil": "Múltipla escolha com 5 alternativas (A a E) e só uma correta. Erro não desconta, então nunca deixe em branco. O Cebraspe costuma trazer casos práticos e trocar uma palavra da lei.",
+  "minimo": "Para não ser eliminada: 30 de 60 pontos nas objetivas e 15 de 30 na redação.",
+  "inscricao": "Inscrições encerradas em 16/12/2026 (taxa até 18/12).",
+  "simulados": [
+   "2027-01-17",
+   "2027-01-31",
+   "2027-02-24",
+   "2027-02-28"
+  ],
+  "questoes_simulado": 60,
+  "redacao": 30,
+  "duracao": "4 horas",
+  "site": "https://www.cebraspe.org.br/concursos/PC_PE_26",
+  "site_nome": "Página do concurso no Cebraspe",
+  "taf": "Prova feita! Agora o foco é a prova de capacidade física (30/07 a 11/08/2027) e os exames médicos.",
+  "taf_data": "2027-07-29",
+  "depois": "Exames médicos, prova de capacidade física, investigação social, avaliação psicológica e curso de formação. O Escrivão também faz prova prática de digitação: treine velocidade e precisão. Confira os índices no edital.",
+  "cargos": {
+   "Agente": {
+    "nome": "PCPE · Agente de Polícia",
+    "icone": "🕵️",
+    "turno": "tarde",
+    "vagas": "1.200 vagas",
+    "matriz": "60 questões (Noções de Direito 20 · Conhecimentos Específicos 40: Português, Informática, Raciocínio Lógico, Estatística e Contabilidade) + redação de 30 pontos"
+   },
+   "Escrivão": {
+    "nome": "PCPE · Escrivão de Polícia",
+    "icone": "🖋️",
+    "turno": "manhã",
+    "vagas": "70 vagas",
+    "matriz": "60 questões (Noções de Direito 20 · Conhecimentos Específicos 40: Português, Informática, Raciocínio Lógico, Estatística e Arquivologia) + redação de 30 pontos + prova de digitação"
+   }
+  },
+  "pesos": {
+   "Legislação_Estadual": [
+    3,
+    3
+   ],
+   "Direito_Constitucional": [
+    4,
+    4
+   ],
+   "Direito_Administrativo": [
+    4,
+    4
+   ],
+   "Direito_Penal_e_Processual": [
+    5,
+    5
+   ],
+   "Legislação_Extravagante": [
+    4,
+    4
+   ],
+   "Língua_Portuguesa": [
+    13,
+    13
+   ],
+   "Informática": [
+    8,
+    8
+   ],
+   "Raciocínio_e_Estatística": [
+    11,
+    11
+   ],
+   "Contabilidade_Geral": [
+    8,
+    0
+   ],
+   "Arquivologia": [
+    0,
+    8
+   ]
+  },
+  "etapas": [
+   [
+    "2027-01-18",
+    "Relação provisória de inscritos"
+   ],
+   [
+    "2027-02-12",
+    "Relação final de inscritos"
+   ],
+   [
+    "2027-02-22",
+    "Locais de prova"
+   ],
+   [
+    "2027-03-07",
+    "Prova: Escrivão de manhã, Agente à tarde"
+   ],
+   [
+    "2027-03-12",
+    "Gabaritos preliminares"
+   ],
+   [
+    "2027-04-13",
+    "Resultado final das objetivas e provisório da redação"
+   ],
+   [
+    "2027-05-19",
+    "Exames médicos (até 30/05)"
+   ],
+   [
+    "2027-07-30",
+    "Prova de capacidade física (até 11/08)"
+   ],
+   [
+    "2027-11-06",
+    "Prova de digitação (Escrivão)"
+   ],
+   [
+    "2028-01-09",
+    "Avaliação psicológica"
+   ]
+  ],
+  "disciplinas": [
+   {
+    "aba": "Legislação_Estadual",
+    "cargos": [
+     "Agente",
+     "Escrivão"
+    ],
+    "topicos": [
+     {
+      "cod": "LE-01",
+      "nome": "Constituição de PE: segurança pública (arts. 101 a 105-B)"
+     },
+     {
+      "cod": "LE-02",
+      "nome": "Estatuto do Policial Civil de PE (Lei 6.425/1972)"
+     },
+     {
+      "cod": "LE-03",
+      "nome": "Estatuto dos Servidores de PE (Lei 6.123/1968)"
+     },
+     {
+      "cod": "LE-04",
+      "nome": "Plano de cargos da Polícia Civil (LC 137/2008)"
+     },
+     {
+      "cod": "LE-05",
+      "nome": "Cargo de Delegado (LC 317/2015)"
+     }
+    ]
+   },
+   {
+    "aba": "Direito_Constitucional",
+    "cargos": [
+     "Agente",
+     "Escrivão"
+    ],
+    "topicos": [
+     {
+      "cod": "DIR-CONST-01",
+      "nome": "Princípios fundamentais (arts. 1º a 4º)"
+     },
+     {
+      "cod": "DIR-CONST-12",
+      "nome": "Poder constituinte; recepção, repristinação e mutação constitucional"
+     },
+     {
+      "cod": "DIR-CONST-15",
+      "nome": "Teoria da Constituição: conceito, classificação, elementos, eficácia e aplicabilidade das normas"
+     },
+     {
+      "cod": "DIR-CONST-02",
+      "nome": "Direitos e deveres individuais e coletivos (art. 5º)"
+     },
+     {
+      "cod": "DIR-CONST-03",
+      "nome": "Direitos sociais, nacionalidade e direitos políticos (arts. 6º a 17)"
+     },
+     {
+      "cod": "DIR-CONST-04",
+      "nome": "Remédios constitucionais (HC, MS, MI, HD, ação popular)"
+     },
+     {
+      "cod": "DIR-CONST-05",
+      "nome": "Organização do Estado: União, Estados, DF e Municípios; competências"
+     },
+     {
+      "cod": "DIR-CONST-06",
+      "nome": "Administração Pública e servidores públicos (arts. 37 a 41)"
+     },
+     {
+      "cod": "DIR-CONST-08",
+      "nome": "Organização dos Poderes: Legislativo, Executivo e Judiciário"
+     },
+     {
+      "cod": "DIR-CONST-09",
+      "nome": "Funções essenciais à Justiça (MP, Advocacia, Defensoria)"
+     },
+     {
+      "cod": "DIR-CONST-10",
+      "nome": "Defesa do Estado e das instituições democráticas; segurança pública (art. 144)"
+     }
+    ]
+   },
+   {
+    "aba": "Direito_Administrativo",
+    "cargos": [
+     "Agente",
+     "Escrivão"
+    ],
+    "topicos": [
+     {
+      "cod": "DIR-ADM-01",
+      "nome": "Estado, Governo e Administração Pública; regime jurídico-administrativo"
+     },
+     {
+      "cod": "DIR-ADM-02",
+      "nome": "Princípios da Administração e LINDB"
+     },
+     {
+      "cod": "DIR-ADM-03",
+      "nome": "Poderes administrativos e abuso de poder"
+     },
+     {
+      "cod": "DIR-ADM-04",
+      "nome": "Atos administrativos: elementos, atributos, classificação, convalidação e extinção"
+     },
+     {
+      "cod": "DIR-ADM-05",
+      "nome": "Organização administrativa: direta e indireta, desconcentração e descentralização"
+     },
+     {
+      "cod": "DIR-ADM-06",
+      "nome": "Agentes públicos, PAD e Estatuto dos Servidores de PE (Lei 6.123/1968)"
+     },
+     {
+      "cod": "DIR-ADM-07",
+      "nome": "Responsabilidade civil do Estado"
+     },
+     {
+      "cod": "DIR-ADM-08",
+      "nome": "Serviços públicos: concessão, permissão e autorização"
+     },
+     {
+      "cod": "DIR-ADM-09",
+      "nome": "Licitações e contratos (Lei 14.133/2021)"
+     },
+     {
+      "cod": "DIR-ADM-10",
+      "nome": "Improbidade administrativa (Lei 8.429/1992 com a Lei 14.230/2021)"
+     },
+     {
+      "cod": "DIR-ADM-11",
+      "nome": "Processo administrativo estadual (Lei 11.781/2000)"
+     },
+     {
+      "cod": "DIR-ADM-12",
+      "nome": "Controle da Administração Pública"
+     }
+    ]
+   },
+   {
+    "aba": "Direito_Penal_e_Processual",
+    "cargos": [
+     "Agente",
+     "Escrivão"
+    ],
+    "topicos": [
+     {
+      "cod": "PENAL-01",
+      "nome": "Princípios do Direito Penal; lei penal no tempo e no espaço"
+     },
+     {
+      "cod": "PENAL-13",
+      "nome": "Crime e contravenção penal"
+     },
+     {
+      "cod": "PENAL-07",
+      "nome": "Crimes contra a pessoa"
+     },
+     {
+      "cod": "PENAL-08",
+      "nome": "Crimes contra o patrimônio"
+     },
+     {
+      "cod": "PENAL-09",
+      "nome": "Crimes contra a dignidade sexual"
+     },
+     {
+      "cod": "PENAL-10",
+      "nome": "Crimes contra a Administração Pública"
+     },
+     {
+      "cod": "PROC-PENAL-13",
+      "nome": "Processo penal: princípios, sistemas processuais e lei processual no tempo e no espaço"
+     },
+     {
+      "cod": "PROC-PENAL-01",
+      "nome": "Inquérito policial: características, instauração, indiciamento e prazos"
+     },
+     {
+      "cod": "PROC-PENAL-04",
+      "nome": "Provas: teoria geral, perícias, interrogatório, testemunhas"
+     },
+     {
+      "cod": "PROC-PENAL-05",
+      "nome": "Busca e apreensão"
+     },
+     {
+      "cod": "PROC-PENAL-06",
+      "nome": "Prisão em flagrante, preventiva e temporária (Lei 7.960/1989)"
+     },
+     {
+      "cod": "PROC-PENAL-07",
+      "nome": "Medidas cautelares diversas da prisão, liberdade provisória e fiança"
+     },
+     {
+      "cod": "PROC-PENAL-08",
+      "nome": "Juizados Especiais Criminais (Lei 9.099/1995)"
+     }
+    ]
+   },
+   {
+    "aba": "Legislação_Extravagante",
+    "cargos": [
+     "Agente",
+     "Escrivão"
+    ],
+    "topicos": [
+     {
+      "cod": "LEG-02",
+      "nome": "Abuso de Autoridade (Lei 13.869/2019)"
+     },
+     {
+      "cod": "LEG-03",
+      "nome": "Tortura (Lei 9.455/1997)"
+     },
+     {
+      "cod": "LEG-04",
+      "nome": "Maria da Penha (Lei 11.340/2006)"
+     },
+     {
+      "cod": "LEG-08",
+      "nome": "Lei de Drogas (Lei 11.343/2006)"
+     },
+     {
+      "cod": "LEG-01",
+      "nome": "ECA (Lei 8.069/1990): ato infracional, apreensão, atuação policial e crimes"
+     },
+     {
+      "cod": "LEG-07",
+      "nome": "Crimes hediondos (Lei 8.072/1990)"
+     },
+     {
+      "cod": "LEG-10",
+      "nome": "Organizações criminosas (Lei 12.850/2013) e Marco Legal do Crime Organizado (Lei 15.358/2026)"
+     },
+     {
+      "cod": "LEG-09",
+      "nome": "Estatuto do Desarmamento (Lei 10.826/2003)"
+     },
+     {
+      "cod": "LEG-05",
+      "nome": "Crimes de preconceito de raça ou cor (Lei 7.716/1989)"
+     },
+     {
+      "cod": "LEG-06",
+      "nome": "Crimes ambientais (Lei 9.605/1998)"
+     },
+     {
+      "cod": "LEG-12",
+      "nome": "Crimes de trânsito do CTB (Lei 9.503/1997)"
+     },
+     {
+      "cod": "LEG-13",
+      "nome": "Lei Henry Borel (Lei 14.344/2022)"
+     },
+     {
+      "cod": "LEG-11",
+      "nome": "Estatuto da Pessoa Idosa (Lei 10.741/2003) e Estatuto da Juventude (Lei 12.852/2013)"
+     }
+    ]
+   },
+   {
+    "aba": "Língua_Portuguesa",
+    "cargos": [
+     "Agente",
+     "Escrivão"
+    ],
+    "topicos": [
+     {
+      "cod": "PORT-01",
+      "nome": "Compreensão e interpretação de textos"
+     },
+     {
+      "cod": "PORT-02",
+      "nome": "Tipologias e gêneros textuais"
+     },
+     {
+      "cod": "PORT-04",
+      "nome": "Relações semânticas entre orações, períodos e parágrafos (conectivos)"
+     },
+     {
+      "cod": "PORT-05",
+      "nome": "Ortografia oficial"
+     },
+     {
+      "cod": "PORT-06",
+      "nome": "Acentuação gráfica"
+     },
+     {
+      "cod": "PORT-07",
+      "nome": "Classes de palavras: emprego e flexão"
+     },
+     {
+      "cod": "PORT-08",
+      "nome": "Emprego do sinal indicativo de crase"
+     },
+     {
+      "cod": "PORT-09",
+      "nome": "Sintaxe da oração: termos essenciais, integrantes e acessórios"
+     },
+     {
+      "cod": "PORT-10",
+      "nome": "Sintaxe do período: coordenação e subordinação"
+     },
+     {
+      "cod": "PORT-12",
+      "nome": "Coesão textual (referenciação, substituição, conectivos)"
+     },
+     {
+      "cod": "PORT-13",
+      "nome": "Emprego dos sinais de pontuação"
+     },
+     {
+      "cod": "PORT-14",
+      "nome": "Concordância nominal e verbal"
+     },
+     {
+      "cod": "PORT-15",
+      "nome": "Regência nominal e verbal"
+     },
+     {
+      "cod": "PORT-16",
+      "nome": "Colocação pronominal (próclise, mesóclise, ênclise)"
+     },
+     {
+      "cod": "PORT-17",
+      "nome": "Formação de palavras e significação das palavras (sinônimos, antônimos, polissemia)"
+     },
+     {
+      "cod": "PORT-19",
+      "nome": "Redação oficial: padrão ofício, fechos e pronomes de tratamento"
+     },
+     {
+      "cod": "RED-02",
+      "nome": "Redação da PCPE: segurança pública (30 pontos)"
+     }
+    ]
+   },
+   {
+    "aba": "Informática",
+    "cargos": [
+     "Agente",
+     "Escrivão"
+    ],
+    "topicos": [
+     {
+      "cod": "INF-01",
+      "nome": "Windows 11: arquivos e pastas, configurações, Painel de Controle e Prompt de Comando"
+     },
+     {
+      "cod": "INF-02",
+      "nome": "Word (Office 2019) e Writer (LibreOffice 7)"
+     },
+     {
+      "cod": "INF-03",
+      "nome": "Excel (Office 2019) e Calc (LibreOffice 7): fórmulas, funções e referências"
+     },
+     {
+      "cod": "INF-04",
+      "nome": "PowerPoint (Office 2019) e Impress (LibreOffice 7)"
+     },
+     {
+      "cod": "INF-05",
+      "nome": "Internet e intranet; navegadores (Chrome, Edge, Firefox)"
+     },
+     {
+      "cod": "INF-06",
+      "nome": "Serviços de internet e computação em nuvem"
+     },
+     {
+      "cod": "INF-07",
+      "nome": "Segurança da informação: malware, phishing, criptografia, autenticação e boas práticas"
+     },
+     {
+      "cod": "INF-08",
+      "nome": "Armazenamento e backup: tipos de backup e restauração"
+     }
+    ]
+   },
+   {
+    "aba": "Raciocínio_e_Estatística",
+    "cargos": [
+     "Agente",
+     "Escrivão"
+    ],
+    "topicos": [
+     {
+      "cod": "RLM-01",
+      "nome": "Proposições, conectivos, quantificadores e falácias"
+     },
+     {
+      "cod": "RLM-02",
+      "nome": "Tabelas-verdade, tautologia, contradição e contingência"
+     },
+     {
+      "cod": "RLM-03",
+      "nome": "Argumentação: analogias, inferências, deduções e argumentos válidos"
+     },
+     {
+      "cod": "RLM-04",
+      "nome": "Equivalência e implicação lógica (Leis de De Morgan, negações)"
+     },
+     {
+      "cod": "RLM-05",
+      "nome": "Diagramas lógicos"
+     },
+     {
+      "cod": "RLM-06",
+      "nome": "Princípios de contagem: multiplicativo, permutação, arranjo e combinação"
+     },
+     {
+      "cod": "RLM-07",
+      "nome": "Probabilidade"
+     },
+     {
+      "cod": "MAT-01",
+      "nome": "Conjuntos numéricos e sistema legal de medidas"
+     },
+     {
+      "cod": "MAT-02",
+      "nome": "Razões, proporções, regra de três e porcentagem"
+     },
+     {
+      "cod": "MAT-03",
+      "nome": "Equações, inequações (1º e 2º graus) e sistemas lineares"
+     },
+     {
+      "cod": "MAT-04",
+      "nome": "Funções e gráficos"
+     },
+     {
+      "cod": "MAT-05",
+      "nome": "Progressões aritméticas e geométricas"
+     },
+     {
+      "cod": "MAT-06",
+      "nome": "Operações com conjuntos; problemas geométricos e matriciais"
+     },
+     {
+      "cod": "EST-01",
+      "nome": "Estatística: população, censo, amostra aleatória e apresentação de dados (tabelas e gráficos)"
+     },
+     {
+      "cod": "EST-02",
+      "nome": "Medidas de centralidade, posição e dispersão; histograma e boxplot"
+     },
+     {
+      "cod": "EST-04",
+      "nome": "Probabilidade clássica, geométrica e axiomática; amostragem"
+     }
+    ]
+   },
+   {
+    "aba": "Contabilidade_Geral",
+    "cargos": [
+     "Agente"
+    ],
+    "topicos": [
+     {
+      "cod": "CONT-01",
+      "nome": "Contabilidade: conceitos, objetivos e finalidades"
+     },
+     {
+      "cod": "CONT-02",
+      "nome": "Patrimônio, equação fundamental, atos e fatos administrativos"
+     },
+     {
+      "cod": "CONT-03",
+      "nome": "Contas: débito, crédito, saldo e plano de contas"
+     },
+     {
+      "cod": "CONT-04",
+      "nome": "Escrituração, partidas dobradas e regimes de competência e caixa"
+     },
+     {
+      "cod": "CONT-05",
+      "nome": "Operações contábeis e contabilização"
+     },
+     {
+      "cod": "CONT-06",
+      "nome": "Balancete, Balanço Patrimonial, DRE e normas brasileiras"
+     }
+    ]
+   },
+   {
+    "aba": "Arquivologia",
+    "cargos": [
+     "Escrivão"
+    ],
+    "topicos": [
+     {
+      "cod": "ARQ-01",
+      "nome": "Conceitos, princípios, legislação e sistemas de arquivo"
+     },
+     {
+      "cod": "ARQ-02",
+      "nome": "Gestão de documentos e teoria das três idades"
+     },
+     {
+      "cod": "ARQ-03",
+      "nome": "Protocolo: recebimento, registro, distribuição, tramitação e expedição"
+     },
+     {
+      "cod": "ARQ-04",
+      "nome": "Classificação, avaliação, temporalidade e análise tipológica"
+     },
+     {
+      "cod": "ARQ-05",
+      "nome": "Arquivamento, ordenação, descrição, acondicionamento e conservação"
+     },
+     {
+      "cod": "ARQ-06",
+      "nome": "Documentos digitais, metadados, microfilmagem e acesso"
+     }
+    ]
+   }
+  ]
+ },
+ "PPPE": {
+  "rotulo": "Polícia Penal",
+  "titulo": "Polícia Penal de PE · 2027",
+  "icone": "🔐",
+  "banca": "Cebraspe",
+  "edital": "Edital nº 1 – SAD-SEAP/PE, de 03/11/2026",
+  "prova": "2027-03-21",
+  "perfil": "Múltipla escolha com 5 alternativas (A a E) e só uma correta. Erro não desconta, então nunca deixe em branco. O Cebraspe costuma trazer casos práticos e trocar uma palavra da lei.",
+  "minimo": "Para não ser eliminada: 30 de 60 pontos nas objetivas e 5 de 10 na redação.",
+  "inscricao": "Inscrições abertas até 04/01/2027 (taxa de R$ 250, boleto até 06/01/2027).",
+  "simulados": [
+   "2027-02-14",
+   "2027-03-10",
+   "2027-03-14",
+   "2027-03-17"
+  ],
+  "questoes_simulado": 60,
+  "redacao": 10,
+  "duracao": "4h30",
+  "site": "https://www.cebraspe.org.br/concursos/SEAP_PE_26",
+  "site_nome": "Página do concurso no Cebraspe",
+  "taf": "Prova feita! Agora o foco é o TAF (12 a 18/08/2027): barra, impulsão horizontal, abdominal e corrida de 12 minutos.",
+  "taf_data": "2027-08-11",
+  "depois": "Exames médicos, TAF (barra, impulsão horizontal, abdominal e corrida de 12 minutos), avaliação psicológica, investigação social e curso de formação, cuja nota é a nota final do concurso. Confira os índices no edital.",
+  "cargos": {
+   "Policial Penal": {
+    "nome": "Polícia Penal de PE · Policial Penal",
+    "icone": "🔐",
+    "turno": "tarde",
+    "vagas": "700 vagas (163 femininas)",
+    "matriz": "60 questões (Conhecimentos Gerais 20: Português, Ética, Legislação Estadual e Informática · Específicos 40: Administrativo, Constitucional, Penal, Processo Penal, Legislação Especial, Execução Penal e Direitos Humanos) + redação de 10 pontos"
+   }
+  },
+  "pesos": {
+   "Execução_Penal": [
+    7
+   ],
+   "Legislação_Estadual": [
+    4
+   ],
+   "Ética_no_Serviço_Público": [
+    3
+   ],
+   "Direito_Penal_e_Processual": [
+    10
+   ],
+   "Legislação_Extravagante": [
+    6
+   ],
+   "Direito_Constitucional": [
+    7
+   ],
+   "Direito_Administrativo": [
+    6
+   ],
+   "Direitos_Humanos": [
+    4
+   ],
+   "Língua_Portuguesa": [
+    8
+   ],
+   "Informática": [
+    5
+   ]
+  },
+  "etapas": [
+   [
+    "2027-01-04",
+    "Fim das inscrições"
+   ],
+   [
+    "2027-01-06",
+    "Último dia do boleto"
+   ],
+   [
+    "2027-01-26",
+    "Relação provisória de inscritos"
+   ],
+   [
+    "2027-02-19",
+    "Relação final de inscritos"
+   ],
+   [
+    "2027-03-05",
+    "Locais de prova"
+   ],
+   [
+    "2027-03-21",
+    "Prova objetiva + redação (tarde)"
+   ],
+   [
+    "2027-03-23",
+    "Gabaritos preliminares"
+   ],
+   [
+    "2027-04-23",
+    "Resultado final das objetivas e provisório da redação"
+   ],
+   [
+    "2027-06-05",
+    "Exame clínico (até 09/06)"
+   ],
+   [
+    "2027-08-12",
+    "TAF (até 18/08)"
+   ],
+   [
+    "2027-10-10",
+    "Avaliação psicológica"
+   ]
+  ],
+  "disciplinas": [
+   {
+    "aba": "Execução_Penal",
+    "cargos": [
+     "Policial Penal"
+    ],
+    "topicos": [
+     {
+      "cod": "EP-01",
+      "nome": "LEP: objetivo, classificação, assistência e trabalho"
+     },
+     {
+      "cod": "EP-02",
+      "nome": "LEP: direitos, faltas, sanções e RDD"
+     },
+     {
+      "cod": "EP-03",
+      "nome": "Órgãos da execução: CNPCP, juiz, Conselhos e Patronato"
+     },
+     {
+      "cod": "EP-04",
+      "nome": "Estabelecimentos penais"
+     },
+     {
+      "cod": "EP-05",
+      "nome": "Regimes, progressão e regressão (regras de 2026)"
+     },
+     {
+      "cod": "EP-06",
+      "nome": "Saídas, remição, livramento condicional e monitoração"
+     },
+     {
+      "cod": "EP-07",
+      "nome": "Sistema penitenciário federal (Lei 11.671/2008 e Decreto 6.877/2009)"
+     },
+     {
+      "cod": "EP-08",
+      "nome": "Saúde, educação e mulheres no sistema prisional"
+     },
+     {
+      "cod": "EP-09",
+      "nome": "Resoluções do CNPCP: 1/2014, 3/2009 e 9/2009"
+     }
+    ]
+   },
+   {
+    "aba": "Legislação_Estadual",
+    "cargos": [
+     "Policial Penal"
+    ],
+    "topicos": [
+     {
+      "cod": "LE-06",
+      "nome": "Código Penitenciário de PE (Lei 15.755/2016)"
+     },
+     {
+      "cod": "LE-07",
+      "nome": "Normas disciplinares dos policiais penais (LC 106/2007)"
+     },
+     {
+      "cod": "LE-08",
+      "nome": "Carreira do policial penal (LC 150/2009, LC 422/2019 e EC 53/2020)"
+     },
+     {
+      "cod": "LE-03",
+      "nome": "Estatuto dos Servidores de PE (Lei 6.123/1968)"
+     },
+     {
+      "cod": "LE-01",
+      "nome": "Constituição de PE: segurança pública (arts. 101 a 105-B)"
+     }
+    ]
+   },
+   {
+    "aba": "Ética_no_Serviço_Público",
+    "cargos": [
+     "Policial Penal"
+    ],
+    "topicos": [
+     {
+      "cod": "ETI-01",
+      "nome": "Ética, moral, valores, cidadania e função pública"
+     },
+     {
+      "cod": "ETI-02",
+      "nome": "Sindicância e processo disciplinar (Lei 8.112/1990)"
+     },
+     {
+      "cod": "ETI-03",
+      "nome": "Código de Ética dos agentes públicos de PE (Decreto 46.852/2018)"
+     }
+    ]
+   },
+   {
+    "aba": "Direito_Penal_e_Processual",
+    "cargos": [
+     "Policial Penal"
+    ],
+    "topicos": [
+     {
+      "cod": "PENAL-01",
+      "nome": "Princípios do Direito Penal; lei penal no tempo e no espaço"
+     },
+     {
+      "cod": "PENAL-02",
+      "nome": "Teoria do crime: fato típico, conduta, resultado, nexo causal"
+     },
+     {
+      "cod": "PENAL-03",
+      "nome": "Dolo, culpa, preterdolo; erro de tipo e de proibição"
+     },
+     {
+      "cod": "PENAL-04",
+      "nome": "Iter criminis: tentativa, desistência, arrependimento eficaz e posterior, crime impossível"
+     },
+     {
+      "cod": "PENAL-05",
+      "nome": "Ilicitude e excludentes (legítima defesa, estado de necessidade...)"
+     },
+     {
+      "cod": "PENAL-06",
+      "nome": "Culpabilidade e concurso de pessoas"
+     },
+     {
+      "cod": "PENAL-07",
+      "nome": "Crimes contra a pessoa"
+     },
+     {
+      "cod": "PENAL-08",
+      "nome": "Crimes contra o patrimônio"
+     },
+     {
+      "cod": "PENAL-09",
+      "nome": "Crimes contra a dignidade sexual"
+     },
+     {
+      "cod": "PENAL-10",
+      "nome": "Crimes contra a Administração Pública"
+     },
+     {
+      "cod": "PENAL-11",
+      "nome": "Penas, concurso de crimes, sursis, livramento e extinção da punibilidade"
+     },
+     {
+      "cod": "PENAL-12",
+      "nome": "Crimes contra a fé pública"
+     },
+     {
+      "cod": "PENAL-14",
+      "nome": "Crimes contra a incolumidade e a paz públicas"
+     },
+     {
+      "cod": "PROC-PENAL-13",
+      "nome": "Processo penal: princípios, sistemas processuais e lei processual no tempo e no espaço"
+     },
+     {
+      "cod": "PROC-PENAL-01",
+      "nome": "Inquérito policial: características, instauração, indiciamento e prazos"
+     },
+     {
+      "cod": "PROC-PENAL-02",
+      "nome": "Arquivamento do inquérito e termo circunstanciado"
+     },
+     {
+      "cod": "PROC-PENAL-03",
+      "nome": "Ação penal e ação civil ex delicto"
+     },
+     {
+      "cod": "PROC-PENAL-10",
+      "nome": "Jurisdição e competência"
+     },
+     {
+      "cod": "PROC-PENAL-04",
+      "nome": "Provas: teoria geral, perícias, interrogatório, testemunhas"
+     },
+     {
+      "cod": "PROC-PENAL-05",
+      "nome": "Busca e apreensão"
+     },
+     {
+      "cod": "PROC-PENAL-06",
+      "nome": "Prisão em flagrante, preventiva e temporária (Lei 7.960/1989)"
+     },
+     {
+      "cod": "PROC-PENAL-07",
+      "nome": "Medidas cautelares diversas da prisão, liberdade provisória e fiança"
+     },
+     {
+      "cod": "PROC-PENAL-12",
+      "nome": "Sujeitos do processo, citação e intimação, questões incidentes e medidas assecuratórias"
+     },
+     {
+      "cod": "PROC-PENAL-11",
+      "nome": "Procedimentos, nulidades, sentença e recursos"
+     },
+     {
+      "cod": "PROC-PENAL-08",
+      "nome": "Juizados Especiais Criminais (Lei 9.099/1995)"
+     }
+    ]
+   },
+   {
+    "aba": "Legislação_Extravagante",
+    "cargos": [
+     "Policial Penal"
+    ],
+    "topicos": [
+     {
+      "cod": "LEG-08",
+      "nome": "Lei de Drogas (Lei 11.343/2006)"
+     },
+     {
+      "cod": "LEG-02",
+      "nome": "Abuso de Autoridade (Lei 13.869/2019)"
+     },
+     {
+      "cod": "LEG-03",
+      "nome": "Tortura (Lei 9.455/1997)"
+     },
+     {
+      "cod": "LEG-01",
+      "nome": "ECA (Lei 8.069/1990): ato infracional, apreensão, atuação policial e crimes"
+     },
+     {
+      "cod": "LEG-09",
+      "nome": "Estatuto do Desarmamento (Lei 10.826/2003)"
+     },
+     {
+      "cod": "LEG-06",
+      "nome": "Crimes ambientais (Lei 9.605/1998)"
+     },
+     {
+      "cod": "LEG-04",
+      "nome": "Maria da Penha (Lei 11.340/2006)"
+     },
+     {
+      "cod": "LEG-15",
+      "nome": "Lavagem de dinheiro (Lei 9.613/1998)"
+     },
+     {
+      "cod": "LEG-07",
+      "nome": "Crimes hediondos (Lei 8.072/1990)"
+     },
+     {
+      "cod": "LEG-05",
+      "nome": "Crimes de preconceito de raça ou cor (Lei 7.716/1989)"
+     },
+     {
+      "cod": "LEG-11",
+      "nome": "Estatuto da Pessoa Idosa (Lei 10.741/2003) e Estatuto da Juventude (Lei 12.852/2013)"
+     },
+     {
+      "cod": "LEG-12",
+      "nome": "Crimes de trânsito do CTB (Lei 9.503/1997)"
+     },
+     {
+      "cod": "LEG-16",
+      "nome": "Crimes eleitorais (Lei 4.737/1965)"
+     },
+     {
+      "cod": "LEG-10",
+      "nome": "Organizações criminosas (Lei 12.850/2013) e Marco Legal do Crime Organizado (Lei 15.358/2026)"
+     },
+     {
+      "cod": "LEG-14",
+      "nome": "Interceptação telefônica (Lei 9.296/1996)"
+     }
+    ]
+   },
+   {
+    "aba": "Direito_Constitucional",
+    "cargos": [
+     "Policial Penal"
+    ],
+    "topicos": [
+     {
+      "cod": "DIR-CONST-15",
+      "nome": "Teoria da Constituição: conceito, classificação, elementos, eficácia e aplicabilidade das normas"
+     },
+     {
+      "cod": "DIR-CONST-12",
+      "nome": "Poder constituinte; recepção, repristinação e mutação constitucional"
+     },
+     {
+      "cod": "DIR-CONST-01",
+      "nome": "Princípios fundamentais (arts. 1º a 4º)"
+     },
+     {
+      "cod": "DIR-CONST-02",
+      "nome": "Direitos e deveres individuais e coletivos (art. 5º)"
+     },
+     {
+      "cod": "DIR-CONST-03",
+      "nome": "Direitos sociais, nacionalidade e direitos políticos (arts. 6º a 17)"
+     },
+     {
+      "cod": "DIR-CONST-04",
+      "nome": "Remédios constitucionais (HC, MS, MI, HD, ação popular)"
+     },
+     {
+      "cod": "DIR-CONST-05",
+      "nome": "Organização do Estado: União, Estados, DF e Municípios; competências"
+     },
+     {
+      "cod": "DIR-CONST-06",
+      "nome": "Administração Pública e servidores públicos (arts. 37 a 41)"
+     },
+     {
+      "cod": "DIR-CONST-08",
+      "nome": "Organização dos Poderes: Legislativo, Executivo e Judiciário"
+     },
+     {
+      "cod": "DIR-CONST-09",
+      "nome": "Funções essenciais à Justiça (MP, Advocacia, Defensoria)"
+     },
+     {
+      "cod": "DIR-CONST-13",
+      "nome": "Controle de constitucionalidade (difuso, concentrado, ADI, ADO, ADC, ADPF)"
+     },
+     {
+      "cod": "DIR-CONST-10",
+      "nome": "Defesa do Estado e das instituições democráticas; segurança pública (art. 144)"
+     },
+     {
+      "cod": "DIR-CONST-16",
+      "nome": "Ordem social (seguridade, educação, família, criança, idoso, indígenas)"
+     },
+     {
+      "cod": "DIR-CONST-17",
+      "nome": "Sistema tributário nacional"
+     },
+     {
+      "cod": "DIR-CONST-18",
+      "nome": "Finanças públicas e orçamento (PPA, LDO e LOA)"
+     },
+     {
+      "cod": "DIR-CONST-19",
+      "nome": "Ordem econômica e sistema financeiro nacional"
+     },
+     {
+      "cod": "DIR-CONST-20",
+      "nome": "Reforma da Previdência (EC 103/2019)"
+     },
+     {
+      "cod": "DIR-CONST-21",
+      "nome": "Direitos dos povos indígenas e das comunidades quilombolas"
+     },
+     {
+      "cod": "DIR-CONST-11",
+      "nome": "Constituição do Estado de Pernambuco"
+     }
+    ]
+   },
+   {
+    "aba": "Direito_Administrativo",
+    "cargos": [
+     "Policial Penal"
+    ],
+    "topicos": [
+     {
+      "cod": "DIR-ADM-01",
+      "nome": "Estado, Governo e Administração Pública; regime jurídico-administrativo"
+     },
+     {
+      "cod": "DIR-ADM-02",
+      "nome": "Princípios da Administração e LINDB"
+     },
+     {
+      "cod": "DIR-ADM-03",
+      "nome": "Poderes administrativos e abuso de poder"
+     },
+     {
+      "cod": "DIR-ADM-04",
+      "nome": "Atos administrativos: elementos, atributos, classificação, convalidação e extinção"
+     },
+     {
+      "cod": "DIR-ADM-05",
+      "nome": "Organização administrativa: direta e indireta, desconcentração e descentralização"
+     },
+     {
+      "cod": "DIR-ADM-06",
+      "nome": "Agentes públicos, PAD e Estatuto dos Servidores de PE (Lei 6.123/1968)"
+     },
+     {
+      "cod": "DIR-ADM-07",
+      "nome": "Responsabilidade civil do Estado"
+     },
+     {
+      "cod": "DIR-ADM-08",
+      "nome": "Serviços públicos: concessão, permissão e autorização"
+     },
+     {
+      "cod": "DIR-ADM-09",
+      "nome": "Licitações e contratos (Lei 14.133/2021)"
+     },
+     {
+      "cod": "DIR-ADM-10",
+      "nome": "Improbidade administrativa (Lei 8.429/1992 com a Lei 14.230/2021)"
+     },
+     {
+      "cod": "DIR-ADM-12",
+      "nome": "Controle da Administração Pública"
+     },
+     {
+      "cod": "DIR-ADM-14",
+      "nome": "Intervenção do Estado na propriedade (desapropriação, servidão, tombamento, requisição)"
+     },
+     {
+      "cod": "DIR-ADM-15",
+      "nome": "Bens públicos"
+     },
+     {
+      "cod": "DIR-ADM-16",
+      "nome": "Concessões, PPP, convênios e consórcios"
+     },
+     {
+      "cod": "DIR-ADM-17",
+      "nome": "Processo administrativo federal (Lei 9.784/1999)"
+     },
+     {
+      "cod": "DIR-ADM-13",
+      "nome": "Lei de Acesso à Informação e LGPD"
+     }
+    ]
+   },
+   {
+    "aba": "Direitos_Humanos",
+    "cargos": [
+     "Policial Penal"
+    ],
+    "topicos": [
+     {
+      "cod": "DIR-DH-01",
+      "nome": "Teoria geral dos Direitos Humanos: conceito, evolução histórica e gerações"
+     },
+     {
+      "cod": "DIR-DH-04",
+      "nome": "Tratados de DH na CF (art. 5º, §§ 2º e 3º) e sua hierarquia"
+     },
+     {
+      "cod": "DIR-DH-02",
+      "nome": "Declaração Universal dos Direitos Humanos (1948)"
+     },
+     {
+      "cod": "DIR-DH-03",
+      "nome": "Pacto de San José da Costa Rica (Decreto 678/1992)"
+     },
+     {
+      "cod": "DIR-DH-12",
+      "nome": "Regras mínimas da ONU para presos (Regras de Mandela)"
+     },
+     {
+      "cod": "DIR-DH-13",
+      "nome": "PNDH-3, conselhos e responsabilidade do Estado"
+     }
+    ]
+   },
+   {
+    "aba": "Língua_Portuguesa",
+    "cargos": [
+     "Policial Penal"
+    ],
+    "topicos": [
+     {
+      "cod": "PORT-01",
+      "nome": "Compreensão e interpretação de textos"
+     },
+     {
+      "cod": "PORT-02",
+      "nome": "Tipologias e gêneros textuais"
+     },
+     {
+      "cod": "PORT-04",
+      "nome": "Relações semânticas entre orações, períodos e parágrafos (conectivos)"
+     },
+     {
+      "cod": "PORT-05",
+      "nome": "Ortografia oficial"
+     },
+     {
+      "cod": "PORT-06",
+      "nome": "Acentuação gráfica"
+     },
+     {
+      "cod": "PORT-07",
+      "nome": "Classes de palavras: emprego e flexão"
+     },
+     {
+      "cod": "PORT-08",
+      "nome": "Emprego do sinal indicativo de crase"
+     },
+     {
+      "cod": "PORT-09",
+      "nome": "Sintaxe da oração: termos essenciais, integrantes e acessórios"
+     },
+     {
+      "cod": "PORT-10",
+      "nome": "Sintaxe do período: coordenação e subordinação"
+     },
+     {
+      "cod": "PORT-12",
+      "nome": "Coesão textual (referenciação, substituição, conectivos)"
+     },
+     {
+      "cod": "PORT-13",
+      "nome": "Emprego dos sinais de pontuação"
+     },
+     {
+      "cod": "PORT-14",
+      "nome": "Concordância nominal e verbal"
+     },
+     {
+      "cod": "PORT-15",
+      "nome": "Regência nominal e verbal"
+     },
+     {
+      "cod": "PORT-16",
+      "nome": "Colocação pronominal (próclise, mesóclise, ênclise)"
+     },
+     {
+      "cod": "RED-03",
+      "nome": "Redação da Polícia Penal: segurança prisional e direitos humanos (10 pontos)"
+     }
+    ]
+   },
+   {
+    "aba": "Informática",
+    "cargos": [
+     "Policial Penal"
+    ],
+    "topicos": [
+     {
+      "cod": "INF-01",
+      "nome": "Windows 11: arquivos e pastas, configurações, Painel de Controle e Prompt de Comando"
+     },
+     {
+      "cod": "INF-02",
+      "nome": "Word (Office 2019) e Writer (LibreOffice 7)"
+     },
+     {
+      "cod": "INF-03",
+      "nome": "Excel (Office 2019) e Calc (LibreOffice 7): fórmulas, funções e referências"
+     },
+     {
+      "cod": "INF-04",
+      "nome": "PowerPoint (Office 2019) e Impress (LibreOffice 7)"
+     },
+     {
+      "cod": "INF-05",
+      "nome": "Internet e intranet; navegadores (Chrome, Edge, Firefox)"
+     },
+     {
+      "cod": "INF-06",
+      "nome": "Serviços de internet e computação em nuvem"
+     },
+     {
+      "cod": "INF-07",
+      "nome": "Segurança da informação: malware, phishing, criptografia, autenticação e boas práticas"
+     },
+     {
+      "cod": "INF-08",
+      "nome": "Armazenamento e backup: tipos de backup e restauração"
+     }
+    ]
+   }
+  ]
+ }
+}

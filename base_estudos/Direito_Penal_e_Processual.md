@@ -338,3 +338,33 @@ Formato: cada tópico começa com "## CÓDIGO". Edite à vontade; o app lê este
   R: Contravenções e crimes com pena máxima não superior a 2 anos.
 - P: Cabe transação penal em lesão leve contra a mulher em violência doméstica?
   R: Não. O art. 41 da Lei 11.340/06 afasta a Lei 9.099/95.
+
+## PENAL-13
+### Resumo
+- **Infração penal** é o gênero: **crime** (ou delito) e **contravenção**. A diferença está na **pena** (art. 1º da Lei de Introdução ao CP).
+- **Crime**: reclusão ou detenção, com ou sem multa. **Contravenção**: **prisão simples** e/ou multa.
+- **Tentativa de contravenção não é punida**. **Ação penal**: sempre pública **incondicionada**.
+- **Lugar**: a lei brasileira só pune contravenção praticada **no Brasil**.
+- **Tempo máximo**: **5 anos** na contravenção e **40 anos** no crime.
+- **Exemplos de contravenção**: jogo do bicho, vias de fato e perturbação do sossego. O porte de arma **de fogo** é crime (Estatuto do Desarmamento).
+### Flashcards
+- P: Pune-se a tentativa de contravenção?
+  R: Não.
+- P: Qual a pena típica da contravenção?
+  R: Prisão simples e/ou multa.
+- P: Qual o limite de cumprimento de pena por crime?
+  R: 40 anos.
+
+## PENAL-14
+### Resumo
+- **Incolumidade pública**: põem em risco um número **indeterminado** de pessoas. Ex.: **incêndio** (art. 250), **explosão** (art. 251), desabamento.
+- **Epidemia com resultado morte** é crime **hediondo**.
+- **Paz pública**: incitação ao crime (art. 286), apologia (art. 287), **associação criminosa** (art. 288) e **milícia privada** (art. 288-A).
+- **Associação criminosa**: **3 ou mais** pessoas, com vínculo estável, para cometer **crimes**. Consuma-se com a **união**, mesmo sem outro crime.
+- **Compare os números**: associação criminosa = 3; organização criminosa = **4**; associação para o tráfico = **2**.
+- **Incitar** é estimular crime futuro; **apologia** é elogiar crime ou criminoso.
+### Flashcards
+- P: Quantas pessoas formam associação criminosa, organização criminosa e associação para o tráfico?
+  R: 3, 4 e 2, respectivamente.
+- P: A associação criminosa exige que o grupo cometa algum crime?
+  R: Não. Basta a união estável com esse fim.

@@ -184,3 +184,44 @@ Formato: cada tópico começa com "## CÓDIGO". Edite à vontade; o app lê este
   R: Não. Bens públicos são imprescritíveis.
 - P: Em que caso cabe desapropriação sem indenização?
   R: Expropriação de propriedades com cultura ilegal de psicotrópicos ou trabalho escravo (art. 243 da CF).
+
+## DIR-ADM-15
+### Resumo
+- **Uso comum do povo**: ruas, praças, praias. **Uso especial**: usados pelo serviço (delegacia, presídio, viatura). **Dominicais**: sem destinação.
+- **Características**: inalienabilidade (relativa), **impenhorabilidade**, **imprescritibilidade** (sem usucapião) e não onerabilidade.
+- **Afetação** dá uso público; **desafetação** retira. Só bem **desafetado** pode ser vendido.
+- **Venda**: interesse público, avaliação e licitação (leilão). Imóvel exige também **autorização legislativa**.
+- **Uso por particular**: autorização (precária), permissão e concessão (contrato).
+### Flashcards
+- P: Um presídio é qual tipo de bem público?
+  R: De uso especial.
+- P: Cabe usucapião de bem dominical?
+  R: Não. Nenhum bem público pode ser usucapido.
+
+## DIR-ADM-16
+### Resumo
+- **Concessão comum (Lei 8.987/1995)**: o particular presta o serviço por sua conta e risco e cobra **tarifa**. Exige licitação (concorrência ou diálogo competitivo).
+- **Permissão**: precária, por contrato de adesão; pode ser com pessoa física ou jurídica.
+- **PPP (Lei 11.079/2004)**: **patrocinada** (tarifa + pagamento do governo) e **administrativa** (o governo é o usuário e paga).
+- **Limites da PPP**: mínimo de **R$ 10 milhões**, prazo de **5 a 35 anos**; proibida só para mão de obra, equipamento ou obra.
+- **Extinção da concessão**: termo final, **encampação** (interesse público, com lei), **caducidade** (culpa da empresa), rescisão, anulação e falência.
+- **Convênio**: interesses **comuns**. **Contrato**: interesses opostos. **Consórcio público**: só entre entes federativos (Lei 11.107/2005).
+### Flashcards
+- P: Qual a diferença entre encampação e caducidade?
+  R: Encampação é por interesse público; caducidade é por culpa da concessionária.
+- P: Qual o prazo de uma PPP?
+  R: De 5 a 35 anos, já com prorrogação.
+
+## DIR-ADM-17
+### Resumo
+- **Lei 9.784/1999**: processo administrativo **federal**; Estados podem aplicá-la quando não têm lei própria. Pernambuco tem a Lei 11.781/2000 (DIR-ADM-11).
+- **Início**: de ofício ou a pedido. A regra é a **gratuidade** e a forma simples. **Advogado é facultativo**.
+- **Não se delega**: ato normativo, decisão de **recurso** e matéria de competência **exclusiva**.
+- **Prazos**: decidir em **30 dias + 30**; recorrer em **10 dias**; até **3 instâncias**. Recurso, em regra, **sem** efeito suspensivo.
+- **Anular ato favorável** ao cidadão: decai em **5 anos**, salvo má-fé.
+- **Recurso pode piorar** a situação, com aviso prévio; na **revisão**, a sanção não pode aumentar.
+### Flashcards
+- P: O que não pode ser delegado?
+  R: Atos normativos, decisão de recursos e competência exclusiva.
+- P: Em quanto tempo decai o direito de anular ato favorável?
+  R: 5 anos, salvo má-fé.

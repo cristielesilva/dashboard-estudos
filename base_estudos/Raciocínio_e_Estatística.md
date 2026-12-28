@@ -171,3 +171,81 @@ Formato: cada tópico começa com "## CÓDIGO". Edite à vontade; o app lê este
   R: R² = 0,81, ou seja, 81% da variação de y é explicada pela reta.
 - P: Por qual ponto a reta de mínimos quadrados sempre passa?
   R: Pelo ponto médio (x̄, ȳ).
+
+## MAT-01
+### Resumo
+- **Conjuntos numéricos**: naturais (N), inteiros (Z), racionais (Q, que viram fração), irracionais (raiz de 2, pi) e reais (R).
+- **Dízima periódica é racional**: 0,333... = 1/3.
+- **Medidas**: comprimento anda de 10 em 10, área de 100 em 100 e volume de 1.000 em 1.000.
+- **Volume e capacidade**: 1 m³ = 1.000 litros; 1 dm³ = 1 litro.
+- **Tempo não é decimal**: 1,5 h = 1 h 30 min. **Velocidade**: de km/h para m/s, divida por 3,6.
+### Flashcards
+- P: Quantos litros cabem em 2 m³?
+  R: 2.000 litros.
+- P: 0,777... é racional ou irracional?
+  R: Racional, porque é dízima periódica (7/9).
+
+## MAT-02
+### Resumo
+- **Razão** é divisão. **Proporção** é a igualdade de duas razões: multiplique em cruz.
+- **Divisão proporcional**: some as partes, ache a constante k e multiplique. Se for **inversamente** proporcional, use os inversos (1/2, 1/3...).
+- **Regra de três**: na direta, as grandezas crescem juntas; na inversa, uma cresce e a outra diminui (mais agentes, menos dias).
+- **Regra de três composta**: compare cada grandeza com a que tem o x, uma de cada vez.
+- **Porcentagem**: aumento de 20% = multiplicar por 1,20; desconto de 20% = multiplicar por 0,80. Aumentar e depois descontar 20% **não** volta ao início (dá 96%).
+### Flashcards
+- P: Um preço sobe 10% e depois cai 10%. Volta ao valor inicial?
+  R: Não. 1,10 x 0,90 = 0,99, ou seja, perde 1%.
+- P: 6 agentes fazem um serviço em 10 dias. E 12 agentes, no mesmo ritmo?
+  R: 5 dias (grandezas inversas).
+
+## MAT-03
+### Resumo
+- **Equação do 1º grau**: isole o x. **Inequação**: ao multiplicar ou dividir por número **negativo**, o sinal da desigualdade **inverte**.
+- **2º grau** (ax² + bx + c = 0): delta = b² − 4ac. Delta positivo dá 2 raízes reais, zero dá 1 raiz (dupla) e negativo não dá raiz real.
+- **Soma e produto**: soma = −b/a e produto = c/a.
+- **Sistema linear**: use substituição ou adição. Pode ter uma solução, infinitas ou nenhuma.
+- **Dica de prova**: chame de x o que a questão pergunta e **teste as alternativas**.
+### Flashcards
+- P: Em x² − 5x + 6 = 0, quais são as raízes?
+  R: 2 e 3 (soma 5, produto 6).
+- P: O que acontece com a desigualdade ao dividir por número negativo?
+  R: O sinal inverte.
+
+## MAT-04
+### Resumo
+- **Função**: cada x tem **um único** y. Domínio são os valores de x; imagem são os valores de y.
+- **Função afim** (f(x) = ax + b): gráfico é **reta**. Se a é positivo, cresce; se é negativo, decresce. O b é onde corta o eixo y.
+- **Função quadrática**: gráfico é **parábola**. Se a é positivo, tem mínimo; se é negativo, tem máximo.
+- **Vértice**: xv = −b/2a e yv = −delta/4a. Use em questões de lucro máximo ou custo mínimo.
+- **Função exponencial**: cresce se a base é maior que 1 e decresce se a base está entre 0 e 1.
+### Flashcards
+- P: Em f(x) = −2x + 8, a função cresce ou decresce? Qual a raiz?
+  R: Decresce, e a raiz é x = 4.
+- P: Onde fica o máximo de uma parábola voltada para baixo?
+  R: No vértice.
+
+## MAT-05
+### Resumo
+- **PA** (progressão aritmética): soma sempre a mesma **razão r**. Termo geral: an = a1 + (n − 1) x r.
+- **Soma da PA**: (a1 + an) x n / 2.
+- **PG** (progressão geométrica): multiplica sempre pela mesma **razão q**. Termo geral: an = a1 x q elevado a (n − 1).
+- **Soma da PG infinita** (razão entre −1 e 1): a1 / (1 − q).
+- **Truque**: em três termos seguidos, na PA o do meio é a **média aritmética**; na PG, o quadrado do meio é o **produto** dos vizinhos.
+### Flashcards
+- P: Qual o 10º termo da PA 3, 7, 11...?
+  R: 39 (3 + 9 x 4).
+- P: Quanto dá 1 + 1/2 + 1/4 + ... até o infinito?
+  R: 2 (soma da PG infinita: 1 / (1 − 1/2)).
+
+## MAT-06
+### Resumo
+- **Conjuntos**: n(A ou B) = n(A) + n(B) − n(A e B). No diagrama, comece pela **interseção**.
+- **Áreas**: retângulo = base x altura; triângulo = base x altura / 2; círculo = pi x r².
+- **Pitágoras**: hipotenusa² = soma dos quadrados dos catetos. Decore o 3, 4, 5.
+- **Volume**: caixa = comprimento x largura x altura; cilindro = pi x r² x h.
+- **Problemas matriciais**: leia linha e coluna com calma. O elemento a23 está na linha 2, coluna 3. Questões de associação (quem é quem) saem com uma **tabela** de sim e não.
+### Flashcards
+- P: De 50 pessoas, 30 leem A, 25 leem B e 10 leem os dois. Quantas não leem nenhum?
+  R: 5 (30 + 25 − 10 = 45).
+- P: Um triângulo retângulo tem catetos 6 e 8. Qual a hipotenusa?
+  R: 10.

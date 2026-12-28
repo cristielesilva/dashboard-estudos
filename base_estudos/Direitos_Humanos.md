@@ -131,3 +131,31 @@ Formato: cada tópico começa com "## CÓDIGO". Edite à vontade; o app lê este
   R: Supralegal.
 - P: Em quanto tempo deve ocorrer a audiência de custódia?
   R: Em até 24 horas após a prisão.
+
+## DIR-DH-12
+### Resumo
+- **Regras de Mandela**: regras mínimas da ONU para o tratamento de presos, revisadas em **2015**. São **122 regras**, orientação sem força de tratado.
+- **Princípio central**: respeito à **dignidade**; tortura e maus-tratos proibidos, sem exceção.
+- **Separação**: homens e mulheres, provisórios e condenados, jovens e adultos.
+- **Confinamento solitário**: **22 horas ou mais** por dia sem contato humano significativo. **Prolongado** é o que passa de **15 dias seguidos**, e é **proibido**.
+- **Saúde**: mesmo padrão da comunidade. Médico **não** participa de punição.
+- **Exercício**: pelo menos **1 hora** por dia ao ar livre. **Algemas** nunca em parto; instrumentos dolorosos são proibidos.
+- **Revista íntima**: só se absolutamente necessária, em local privado e por pessoa do mesmo sexo.
+### Flashcards
+- P: O que é confinamento solitário prolongado?
+  R: O que passa de 15 dias consecutivos.
+- P: Quantas horas de exercício ao ar livre as Regras de Mandela garantem?
+  R: Pelo menos 1 hora por dia.
+
+## DIR-DH-13
+### Resumo
+- **PNDH-3 (Decreto 7.037/2009)**: programa nacional organizado em **6 eixos orientadores**.
+- **Eixos**: interação democrática entre Estado e sociedade; desenvolvimento e direitos humanos; universalizar direitos em contexto de desigualdades; **segurança pública, acesso à Justiça e combate à violência**; educação e cultura; memória e verdade.
+- **Participação social na execução penal**: Conselho da Comunidade, Conselho Penitenciário e CNPCP (veja EP-03).
+- **Conselho da Comunidade**: no mínimo, representante de associação comercial ou industrial, advogado da OAB, defensor público e assistente social.
+- **Responsabilidade do Estado**: responde pela **morte e pelos maus-tratos** de preso quando descumpre o dever de proteção (STF, Tema 592). Superlotação pode gerar **dano moral** (Tema 365).
+### Flashcards
+- P: Quantos eixos tem o PNDH-3?
+  R: Seis.
+- P: O Estado responde por dano moral ao preso em cela superlotada?
+  R: Sim (STF, Tema 365).

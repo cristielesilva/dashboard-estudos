@@ -230,3 +230,70 @@ Formato: cada tópico começa com "## CÓDIGO". Edite à vontade; o app lê este
   R: Em 5 de outubro de 1989.
 - P: Em quais artigos da Constituição de PE está a segurança pública?
   R: Arts. 101 a 105-B.
+
+## DIR-CONST-17
+### Resumo
+- **Espécies de tributo**: impostos, taxas, contribuições de melhoria, empréstimos compulsórios e contribuições especiais.
+- **Imposto** não depende de atividade do Estado. **Taxa** paga serviço específico e divisível ou **poder de polícia**.
+- **Limites ao poder de tributar (art. 150)**: legalidade, isonomia, irretroatividade, **anterioridade** (ano seguinte), **noventena** (90 dias) e não confisco.
+- **Imunidade recíproca**: União, Estados, DF e Municípios não cobram impostos uns dos outros. Há também para templos, livros e partidos.
+- **Impostos do Estado**: ICMS, IPVA e ITCMD. A **EC 132/2023** criou IBS, CBS e Imposto Seletivo, com transição.
+### Flashcards
+- P: Qual tributo remunera o poder de polícia?
+  R: A taxa.
+- P: Quais são os impostos tradicionais dos Estados?
+  R: ICMS, IPVA e ITCMD.
+
+## DIR-CONST-18
+### Resumo
+- **PPA**: metas de **4 anos**. **LDO**: prioridades do ano e ligação entre PPA e LOA. **LOA**: receitas e despesas do ano.
+- **Iniciativa** é sempre do **Poder Executivo**.
+- **LOA tem três orçamentos**: fiscal, de investimento das estatais e da seguridade social.
+- **Créditos adicionais**: suplementares (reforço), especiais (despesa nova) e **extraordinários** (guerra, comoção ou calamidade), que podem vir por **medida provisória**.
+- **Vedação clássica**: vincular receita de impostos a despesa, salvo exceções como saúde e educação.
+### Flashcards
+- P: De quem é a iniciativa do PPA, da LDO e da LOA?
+  R: Do Poder Executivo.
+- P: Qual crédito serve para calamidade pública?
+  R: O extraordinário.
+
+## DIR-CONST-19
+### Resumo
+- **Fundamentos da ordem econômica (art. 170)**: valorização do trabalho humano e livre iniciativa.
+- **Princípios**: soberania, propriedade privada, **função social da propriedade**, livre concorrência, defesa do consumidor e do meio ambiente, redução das desigualdades e pleno emprego.
+- **Estado empresário (art. 173)**: só por **segurança nacional** ou **relevante interesse coletivo**, definidos em lei.
+- **Serviço público (art. 175)**: direto ou por concessão e permissão, **sempre com licitação**.
+- **Sistema financeiro nacional (art. 192)**: deve promover o desenvolvimento equilibrado e servir à coletividade; é regulado por **leis complementares**.
+### Flashcards
+- P: Quando o Estado pode explorar atividade econômica?
+  R: Por segurança nacional ou relevante interesse coletivo.
+- P: Que tipo de lei regula o sistema financeiro nacional?
+  R: Lei complementar.
+
+## DIR-CONST-20
+### Resumo
+- **EC 103/2019**: Reforma da Previdência. Na União, a regra geral do servidor passou a **62 anos** (mulher) e **65 anos** (homem).
+- **Estados e Municípios**: definem idade em sua própria Constituição ou Lei Orgânica, e os demais requisitos por lei complementar.
+- **Policiais (art. 40, § 4º-B)**: lei complementar do ente pode fixar idade e tempo **diferenciados** para policial civil, **policial penal** e agente socioeducativo.
+- **Novos regimes próprios** de previdência estão **proibidos**.
+- **Previdência complementar**: obrigatória para os entes com regime próprio; só na modalidade contribuição definida.
+- **Atenção**: a **EC 104/2019**, vizinha, é a que criou a Polícia Penal na CF.
+### Flashcards
+- P: Qual emenda criou a Polícia Penal na Constituição Federal?
+  R: A EC 104/2019.
+- P: A CF permite regra de aposentadoria diferenciada ao policial penal?
+  R: Sim, por lei complementar do ente (art. 40, § 4º-B).
+
+## DIR-CONST-21
+### Resumo
+- **Índios (arts. 231 e 232)**: a CF reconhece organização social, costumes, línguas, crenças e os **direitos originários** sobre as terras que ocupam. À União cabe **demarcar**.
+- **Terras indígenas**: são **bens da União**, com **usufruto exclusivo** dos índios. São **inalienáveis, indisponíveis**, e os direitos sobre elas são **imprescritíveis**.
+- **Água e minérios** nessas terras: dependem de **autorização do Congresso**, ouvidas as comunidades.
+- **Remoção**: proibida, salvo epidemia, catástrofe ou soberania, com participação do Congresso e retorno garantido.
+- **Defesa em juízo**: índios, comunidades e organizações podem ir à Justiça; o **MP** intervém em todos os atos.
+- **Quilombolas (ADCT, art. 68)**: têm a **propriedade definitiva** das terras que ocupam; o Estado emite os **títulos**.
+### Flashcards
+- P: De quem é a propriedade das terras indígenas?
+  R: Da União. Os índios têm posse permanente e usufruto exclusivo.
+- P: E das terras quilombolas?
+  R: Da própria comunidade: a propriedade é definitiva (ADCT, art. 68).
