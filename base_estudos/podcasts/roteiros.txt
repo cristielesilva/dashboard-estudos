@@ -1,0 +1,298 @@
+Roteiros do podcast. Cada episódio começa com "## CÓDIGO". Cada fala é uma linha que começa com "Ana:" ou "Léo:". Pode editar à vontade.
+
+## PORT-01
+Ana: Oi! Hoje o assunto é interpretação de textos. Léo, por que tanta gente erra se o texto está ali na frente?
+Léo: Porque a pessoa responde com o que ela acha, e não com o que o texto diz. Pensa num boletim de ocorrência. Está escrito: o homem saiu correndo da loja. Alguém conclui: ele roubou a loja.
+Ana: Mas o texto não disse isso. Ele podia estar atrasado para o ônibus.
+Léo: Exato. Isso se chama extrapolação, que é ir além do texto. É o erro campeão de prova.
+Ana: E qual é a diferença entre compreender e interpretar?
+Léo: Compreender é achar o que está escrito. Ele saiu correndo. Interpretar é tirar uma conclusão que o texto autoriza. Ele estava com pressa. Essa dá para aceitar.
+Ana: Então a pergunta que eu faço para cada alternativa é: onde está a prova disso no texto?
+Léo: Isso mesmo. Sem prova, risca. E existe o erro contrário, a redução: pegar um pedacinho do texto e tratar como se fosse a ideia toda.
+Ana: Tem palavra que acende o alerta?
+Léo: Tem. Sempre, nunca, todos, apenas. Se o texto diz que muitos policiais treinam cedo e a alternativa diz todos os policiais, já mudou o sentido.
+Ana: O curso também fala de texto literário e não literário. Me dá um exemplo fácil.
+Léo: Bula de remédio e poema. A bula é direta e tem função prática: é não literária. O poema mexe com emoção e aceita mais de um sentido: é literário.
+Ana: E os dois podem falar da mesma coisa?
+Léo: Podem. A seca pode aparecer numa reportagem, com dados, ou numa canção, com saudade. O tema é igual, o jeito muda.
+Ana: Resumo para levar: ache a ideia principal, procure a prova no texto e desconfie das palavras absolutas.
+Léo: E agora treina. Pega cinco questões e, em cada uma, sublinha a frase que prova a resposta.
+
+## RLM-01
+Ana: Hoje começa o raciocínio lógico. O que é uma proposição?
+Léo: É uma frase declarativa que dá para julgar como verdadeira ou falsa. Recife é a capital de Pernambuco. Dá para julgar, então é proposição.
+Ana: E se eu disser: feche a porta?
+Léo: Aí é uma ordem. Ordem não é verdadeira nem falsa. Pergunta e exclamação também ficam de fora.
+Ana: E xis mais dez é igual a vinte?
+Léo: Boa pegadinha. Eu não sei quanto vale o xis, então não consigo julgar. Isso é uma sentença aberta, e não é proposição.
+Ana: Existem três princípios básicos, certo?
+Léo: Certo. Identidade: o que é verdadeiro é verdadeiro. Não contradição: uma frase não pode ser verdadeira e falsa ao mesmo tempo. E terceiro excluído: ou é verdadeira ou é falsa, não existe um talvez.
+Ana: Agora os conectivos, com exemplo de quartel.
+Léo: Vamos lá. O e é exigente: Pedro é soldado e João é cabo só vale se as duas partes forem verdadeiras.
+Ana: E o ou?
+Léo: O ou comum é bonzinho: basta uma parte verdadeira. Já o ou, ou é exclusivo: só uma pode ser verdadeira. Ou eu viajo ou eu fico em casa.
+Ana: E o famoso se, então?
+Léo: Pensa numa promessa: se você passar, então eu pago o almoço. Quando eu quebro a promessa?
+Ana: Só quando eu passo e você não paga.
+Léo: Perfeito. O se então só é falso quando a primeira parte é verdadeira e a segunda é falsa. Muita gente chama de Vera Fischer: vê, efe, falso.
+Ana: E o se e somente se?
+Léo: Esse quer igualdade. É verdadeiro quando as duas partes têm o mesmo valor.
+Ana: Último ponto: negação de todo e de nenhum.
+Léo: Para negar todo soldado corre, basta achar um que não corre: algum soldado não corre. Para negar nenhum soldado corre, basta um que corre: algum soldado corre.
+Ana: Então nunca se nega todo com nenhum. Essa cai muito. Até o próximo!
+
+## RLM-02
+Ana: Tabela-verdade assusta, mas é só uma lista organizada de possibilidades, né?
+Léo: Isso. Pensa em dois interruptores. Cada um pode estar ligado ou desligado. Quantas combinações existem?
+Ana: Quatro.
+Léo: Então com duas proposições a tabela tem quatro linhas. A regra é dois elevado ao número de proposições. Com três, são oito linhas.
+Ana: E se a mesma letra aparecer repetida?
+Léo: Conta uma vez só. Pê e não pê são a mesma proposição, uma afirmada e outra negada.
+Ana: Qual é a ordem para montar?
+Léo: Primeiro as letras, depois as negações, depois o que está dentro dos parênteses e por último o conectivo principal.
+Ana: E o que é tautologia?
+Léo: É quando a última coluna sai toda verdadeira. Exemplo: chove ou não chove. Não tem como dar errado.
+Ana: Contradição é o oposto?
+Léo: É. Chove e não chove. Sai tudo falso.
+Ana: E contingência?
+Léo: É o caso comum: tem linha verdadeira e linha falsa. Depende do dia.
+Ana: Tem um atalho para a prova?
+Léo: Tem. Em vez de fazer a tabela toda, tente deixar a frase falsa. Se você achar um jeito, não é tautologia.
+Ana: Adorei. Desafio para casa: monte a tabela de pê e não quê, com quatro linhas.
+Léo: A resposta, na ordem padrão, é falso, verdadeiro, falso, falso. Confere aí!
+
+## RLM-04
+Ana: Hoje é negação e equivalência, o assunto que ocupa mais aulas do módulo. Qual é a diferença entre os dois?
+Léo: Negar é dizer o contrário lógico. Equivaler é dizer a mesma coisa com outras palavras.
+Ana: Começa pela negação do e.
+Léo: Ana estuda e trabalha. Para essa frase ser mentira, basta falhar uma das partes. Então a negação é: Ana não estuda ou não trabalha.
+Ana: Nega as duas partes e troca o e por ou.
+Léo: Isso, é a Lei de De Morgan. E com o ou acontece o inverso: nega tudo e troca por e. Não estuda e não trabalha.
+Ana: E a negação do se, então?
+Léo: Lembra da promessa. Se você passar, eu pago o almoço. A mentira é: você passou e eu não paguei.
+Ana: Então mantém a primeira e nega a segunda.
+Léo: O apelido é Mané: mantém e nega. E repara que o se some. Se a alternativa de negação começar com se, desconfie.
+Ana: Agora a equivalência do se, então.
+Léo: Tem duas. A primeira é inverter e negar tudo. Se chove, então a rua molha vira: se a rua não molhou, então não choveu.
+Ana: E a segunda?
+Léo: Nega a primeira, troca por ou e mantém a segunda. Não chove ou a rua molha. O apelido é Neymar: nega a primeira ou mantém a segunda.
+Ana: Cuidado para não confundir Mané com Neymar!
+Léo: O Mané usa e, e serve para negar. O Neymar usa ou, e serve para equivaler.
+Ana: E só inverter, sem negar, vale?
+Léo: Não vale. Se a rua molhou, então choveu? Pode ter sido o caminhão-pipa.
+Ana: Ótimo exemplo. Antes de responder, leia o comando: a questão pede negação ou equivalência?
+
+## INF-05
+Ana: Hoje é internet, intranet e redes. Léo, explica com uma casa.
+Léo: A internet é a rua, aberta para todo mundo. A intranet é a sua casa: usa o mesmo tipo de piso, mas só entra quem você autoriza.
+Ana: O mesmo piso são os protocolos, como o tê cê pê, i pê.
+Léo: Isso. E a extranet é quando você dá uma chave para o parceiro entrar em um cômodo.
+Ana: E quando o policial precisa acessar o sistema de casa?
+Léo: Usa uma vê pê ene. É um túnel fechado passando pela rua. Quem está fora não vê o que passa lá dentro.
+Ana: E os tamanhos de rede?
+Léo: Do menor para o maior. PAN é a pessoal, como o fone Bluetooth. LAN é a do batalhão. MAN é a da cidade. WAN atravessa países.
+Ana: Topologia é o desenho da rede, certo?
+Léo: Certo. Na estrela, tudo se liga a um aparelho central, o switch. Se um computador quebra, os outros continuam. É a mais usada.
+Ana: Agora simplex, half-duplex e full-duplex.
+Léo: Simplex é a televisão aberta: só manda. Half-duplex é o rádio da viatura: um fala, diz câmbio, e o outro responde. Full-duplex é o telefone: os dois falam ao mesmo tempo.
+Ana: Essa eu não esqueço mais! E as portas?
+Léo: Pensa em portas de um prédio. Oitenta é o agá tê tê pê. Quatro quatro três é o agá tê tê pê esse, o do cadeado. Vinte e cinco é o envio de e-mail.
+Ana: E o modelo OSI?
+Léo: São sete camadas, da física até a aplicação. No tê cê pê, i pê de quatro camadas, sessão, apresentação e aplicação viram uma só: aplicação. Essa já caiu.
+Ana: Resumo: rua, casa, túnel, estrela e rádio da viatura. Com isso você já resolve muita questão.
+
+## INF-07
+Ana: Segurança da informação. Vamos falar dos golpes digitais como se fossem crimes de rua?
+Léo: Vamos. O vírus é o parasita: precisa de um arquivo para se esconder e de alguém que abra. O worm anda sozinho pela rede, sem carona.
+Ana: E o cavalo de Troia?
+Léo: É o falso entregador. Você abre a porta achando que é presente. Parece um programa legítimo, mas traz o perigo dentro.
+Ana: Ransomware?
+Léo: É o sequestrador. Tranca seus arquivos com criptografia e pede resgate.
+Ana: Spyware é o espião. E a botnet?
+Léo: É um exército de computadores zumbis, comandado à distância. Quanto mais zumbis, mais forte o ataque.
+Ana: Aí entra o dê dós.
+Léo: Isso. Imagina mil pessoas ligando ao mesmo tempo para o mesmo número. Quem precisa de verdade não consegue falar. O serviço cai.
+Ana: Agora a diferença entre phishing e pharming, que confunde muito.
+Léo: No phishing, o golpista manda uma isca, como um e-mail falso do banco. No pharming, ele troca a placa da rua: você digita o endereço certo e vai parar no lugar errado, porque mexeram no dê ene esse.
+Ana: E se a isca for feita sob medida para um chefe?
+Léo: Se o alvo é uma pessoa específica, é spear phishing. Se é alguém do alto escalão, é whaling, de baleia, peixe grande.
+Ana: E como se proteger?
+Léo: Antivírus, firewall, que é o porteiro da rede, verificação em duas etapas e backup. Para testar arquivo suspeito, existe a sandbox, uma caixa de areia isolada.
+Ana: Dica final: quando a questão descrever um golpe, pergunte o que ele faz. Sequestra? Espiona? Anda sozinho? O verbo entrega a resposta.
+
+## DIR-CONST-01
+Ana: Hoje são só quatro artigos da Constituição, mas eles caem sempre. Princípios fundamentais.
+Léo: Pensa na construção de uma casa. O artigo primeiro é o alicerce: os fundamentos.
+Ana: Soberania, cidadania, dignidade da pessoa humana, valores sociais do trabalho e da livre iniciativa, e pluralismo político.
+Léo: O macete é so-ci-di-va-plu. O artigo segundo são os três cômodos principais: Legislativo, Executivo e Judiciário, independentes e harmônicos.
+Ana: E o artigo terceiro?
+Léo: São os planos da família para o futuro: os objetivos. Repara que todos começam com verbo. Construir, garantir, erradicar e promover.
+Ana: Então se aparecer dignidade da pessoa humana como objetivo, está errado.
+Léo: Errado. Não tem verbo, é fundamento. A banca adora trocar essas listas.
+Ana: E o artigo quarto?
+Léo: É como a casa trata os vizinhos: as relações internacionais. Independência nacional, defesa da paz, não intervenção, asilo político.
+Ana: Pegadinha: soberania e independência nacional são a mesma coisa?
+Léo: Para a prova, não. Soberania é fundamento, artigo primeiro. Independência nacional é relação internacional, artigo quarto.
+Ana: E a autodeterminação dos povos?
+Léo: Também é do artigo quarto. Já apareceu em prova da PMPE como se fosse objetivo.
+Ana: Falta o parágrafo único do artigo primeiro. Todo o poder emana do povo.
+Léo: Que exerce o poder por representantes eleitos ou diretamente. Votar em deputado é indireto. Plebiscito e referendo são diretos.
+Ana: Qual vem antes?
+Léo: Plebiscito vem antes: a família decide se vai fazer a reforma. Referendo vem depois: a reforma foi aprovada e a família confirma ou rejeita.
+Ana: Tarefa: feche os olhos e fale as quatro listas em voz alta. Se misturar, volte ao começo.
+
+## DIR-CONST-02
+Ana: Artigo quinto, o mais famoso da Constituição. Vamos com casos de polícia?
+Léo: Vamos. Caso um: a polícia pode entrar numa casa de madrugada?
+Ana: Com ordem do juiz?
+Léo: Aí não, ordem judicial só durante o dia. De madrugada, sem consentimento do morador, só em flagrante, desastre ou para prestar socorro.
+Ana: Então, se ouvem gritos de socorro às três da manhã?
+Léo: Pode entrar. E para o Supremo, na entrada sem mandado precisa haver fundadas razões, justificadas depois, de que havia flagrante lá dentro.
+Ana: Caso dois: um grupo quer fazer uma manifestação na praça. Precisa de autorização?
+Léo: Não precisa. A reunião deve ser pacífica, sem armas, em local aberto ao público, com aviso prévio, e sem atrapalhar outra já marcada. Aviso é diferente de autorização.
+Ana: Essa troca cai muito. Caso três: a polícia pode ouvir ligações telefônicas?
+Léo: Só com ordem judicial, na forma da lei, e para investigação criminal ou instrução processual penal. Para processo administrativo, a questão está errada.
+Ana: Caso quatro: numa perseguição, o policial usa o carro de um morador e bate.
+Léo: É a requisição administrativa. Em perigo público iminente, a autoridade pode usar a propriedade particular. A indenização vem depois, e só se houver dano.
+Ana: E a religião? Alguém pode se recusar ao serviço obrigatório?
+Léo: Pode alegar crença, é a escusa de consciência. Mas, se recusar também a prestação alternativa, sofre a privação de direitos.
+Ana: Última: os direitos do artigo quinto são só aqueles?
+Léo: Não. A lista não é fechada. Podem vir direitos de tratados e de outros princípios.
+Ana: Resumo: casa, praça, telefone, carro e fé. Cinco cenas para lembrar do artigo quinto.
+
+## LEG-PE-01
+Ana: Estatuto dos Policiais Militares de Pernambuco, a Lei seis mil setecentos e oitenta e três, de mil novecentos e setenta e quatro. É muita lei seca!
+Léo: Então vamos contar a história de um policial. O nome dele é Carlos. Ele entra como soldado. Soldado é posto ou graduação?
+Ana: Graduação, porque ele é praça.
+Léo: Certo. Graduação vem do Comandante-Geral. Posto é do oficial e vem do Governador.
+Ana: O Carlos chega ao quartel e aprende as duas bases: hierarquia e disciplina.
+Léo: Isso. E elas valem na ativa, na reserva e na reforma.
+Ana: Aí chega outro soldado, da mesma turma de graduação. Quem tem precedência?
+Léo: O mais antigo, contando da data da assinatura do ato. Se um está na ativa e o outro na reserva, com a mesma graduação, o da ativa vai na frente.
+Ana: Carlos se casou. Quantos dias de folga?
+Léo: Oito dias de núpcias. Luto também são oito. Instalação, até dez. Trânsito, até trinta.
+Ana: Carlos não gostou de uma punição e quer recorrer junto com os colegas.
+Léo: Não pode. Recurso coletivo é proibido, e manifestação coletiva também. Sozinho, ele tem cento e vinte dias. Se for quota compulsória ou quadro de acesso, são só quinze.
+Ana: E se um praça estável for acusado de algo grave?
+Léo: Vai para o Conselho de Disciplina e é afastado. Se fosse oficial, seria o Conselho de Justificação, e ele poderia ser afastado.
+Ana: Serão afastados para praça, poderá ser afastado para oficial. Olha o detalhe do verbo!
+Léo: A banca vive disso. E tem uma situação dramática: Carlos some durante uma operação.
+Ana: Depois de mais de oito dias sem paradeiro, ele é considerado desaparecido.
+Léo: E depois de mais de trinta dias, extraviado. Oito e trinta. Guarde esses números.
+Ana: Como ele pode ser promovido?
+Léo: Por antiguidade ou merecimento. E, em casos especiais, por bravura, por ressarcimento de preterição, quando foi passado para trás injustamente, ou depois da morte.
+Ana: Depois deste episódio, leia a lei seca e marque os números. Aqui a prova cobra a palavra exata.
+
+## HIST-PE-01
+Ana: Vamos voltar no tempo. O que existia em Pernambuco antes dos portugueses?
+Léo: Muitos povos indígenas. No litoral, grupos de língua tupi, como caetés e tabajaras. No interior, outros povos, que os colonizadores chamavam de tapuias.
+Ana: E em mil e quinhentos chegam os portugueses e já colonizam tudo?
+Léo: Que nada. Por trinta anos, eles quase só exploraram o pau-brasil. É o período pré-colonial.
+Ana: Como eles conseguiam a madeira?
+Léo: Por escambo, que é troca. Os indígenas cortavam a madeira e recebiam ferramentas e outros objetos.
+Ana: E por que Portugal resolveu ocupar de verdade?
+Léo: Porque os franceses estavam rondando e o comércio com o Oriente rendia menos. É como um terreno abandonado: se você não ocupa, alguém ocupa.
+Ana: Aí vêm as capitanias hereditárias, em mil quinhentos e trinta e quatro.
+Léo: O rei Dom João Terceiro dividiu a terra e entregou a donatários, que bancavam a ocupação. É parecido com uma franquia: o dono da marca é o rei, mas quem investe é o franqueado.
+Ana: Pernambuco ficou com Duarte Coelho.
+Léo: E deu certo. Ele fundou Igarassu e Olinda. As capitanias que prosperaram foram Pernambuco e São Vicente.
+Ana: Qual foi o segredo?
+Léo: Cana-de-açúcar, solo bom, porto mais perto da Europa e alianças locais. Mas houve guerra e escravização dos indígenas, não foi um começo pacífico.
+Ana: Pegadinha: até onde ia a capitania?
+Léo: Ao sul, até o rio São Francisco. Alagoas fazia parte de Pernambuco.
+Ana: Resumo: pau-brasil, capitanias, Duarte Coelho, Olinda e açúcar. Próxima parada: os holandeses!
+
+## HIST-PE-02
+Ana: Por que a Holanda veio parar em Pernambuco?
+Léo: Por causa do açúcar. Imagina uma padaria. Portugal fazia o pão e a Holanda vendia e emprestava dinheiro.
+Ana: E o que estragou o negócio?
+Léo: Em mil quinhentos e oitenta, a Espanha passou a mandar em Portugal. É a União Ibérica. E a Espanha era inimiga da Holanda. Então fechou a porta da padaria para ela.
+Ana: Aí a Holanda resolveu tomar a padaria.
+Léo: Isso. Tentou em Salvador, em mil seiscentos e vinte e quatro, e foi expulsa. Em mil seiscentos e trinta, conquistou Olinda e Recife.
+Ana: E chega o personagem mais famoso: Maurício de Nassau.
+Léo: Governou de mil seiscentos e trinta e sete a quarenta e quatro. Emprestou dinheiro aos senhores de engenho, urbanizou o Recife, trouxe artistas e foi tolerante com a religião.
+Ana: Como era um engenho por dentro?
+Léo: Casa-grande, onde vivia o senhor. Senzala, onde ficavam as pessoas escravizadas. Capela e a fábrica do açúcar.
+Ana: O professor escreveu plantation no quadro. O que é?
+Léo: Um modelo com quatro marcas: uma só cultura, trabalho escravo, grande propriedade e produção para exportar.
+Ana: E por que os holandeses acabaram expulsos?
+Léo: Nassau foi embora, e a Companhia das Índias Ocidentais cobrou as dívidas com dureza. Quem devia se revoltou.
+Ana: E depois da expulsão, final feliz?
+Léo: Nem tanto. Os holandeses levaram a técnica para as Antilhas e viraram concorrentes. O preço do açúcar caiu, e Pernambuco entrou em crise.
+Ana: Guarde a corrente: União Ibérica, invasão, Nassau, cobrança, expulsão e crise.
+
+## HIST-PE-03
+Ana: Hoje é dia de resistência. Começamos por Palmares.
+Léo: Quilombo era uma comunidade formada por pessoas que fugiam da escravidão. O maior foi o dos Palmares, na Serra da Barriga, hoje Alagoas, que na época era Pernambuco.
+Ana: E por que ele cresceu tanto?
+Léo: Porque a invasão holandesa bagunçou os engenhos. Com o senhor ocupado com a guerra, ficou menos difícil fugir.
+Ana: Líderes?
+Léo: Ganga Zumba e Zumbi. Zumbi morreu em vinte de novembro de mil seiscentos e noventa e cinco. Por isso a data é o Dia da Consciência Negra.
+Ana: Agora a Insurreição Pernambucana, que expulsou os holandeses.
+Léo: De mil seiscentos e quarenta e cinco a cinquenta e quatro. Os líderes parecem um time misto: João Fernandes Vieira, senhor de engenho; Vidal de Negreiros; Henrique Dias, negro; e Filipe Camarão, indígena.
+Ana: E as batalhas dos Guararapes?
+Léo: Mil seiscentos e quarenta e oito e quarenta e nove. O Exército Brasileiro vê ali a sua origem simbólica.
+Ana: Pulamos para mil setecentos e dez: Guerra dos Mascates.
+Léo: Pensa em dois vizinhos. Olinda tem nome e poder político, mas está endividada. Recife tem dinheiro, mas não manda. Recife vira vila, e Olinda não aceita.
+Ana: Quem emprestava para quem?
+Léo: Os comerciantes do Recife, os mascates, eram os credores. Os senhores de Olinda eram os devedores.
+Ana: Pegadinha final: eles queriam a independência?
+Léo: Não! É movimento nativista: briga local. Independência aparece depois, em mil oitocentos e dezessete.
+Ana: Então anote: Mascates é local, mil oitocentos e dezessete é separatista.
+
+## HIST-PE-04
+Ana: Pernambuco no século dezenove foi uma panela de pressão. Quantas revoltas?
+Léo: Quatro para guardar. Mil oitocentos e dezessete, mil oitocentos e vinte e quatro, a Cabanada, a partir de mil oitocentos e trinta e dois, e a Praieira, em quarenta e oito.
+Ana: Começa por mil oitocentos e dezessete.
+Léo: A corte portuguesa tinha vindo para o Rio e cobrava impostos altos. Somou com seca, crise do açúcar e ideias iluministas. Pernambuco proclamou uma república, que durou pouco mais de dois meses.
+Ana: É a Revolução dos Padres.
+Léo: Isso, porque muitos padres participaram, como o padre João Ribeiro. Outro líder foi Domingos José Martins.
+Ana: Em mil oitocentos e vinte e quatro o Brasil já era independente. Por que outra revolta?
+Léo: Porque Dom Pedro Primeiro fechou a Assembleia e impôs a Constituição, com o Poder Moderador nas mãos dele. Imagina um juiz que também joga e ainda muda a regra.
+Ana: A resposta foi a Confederação do Equador, com Frei Caneca.
+Léo: República e federalismo, com outras províncias do Nordeste. Frei Caneca foi executado em mil oitocentos e vinte e cinco.
+Ana: E a Guerra dos Cabanos?
+Léo: Essa é a diferente. Foi popular, na divisa com Alagoas, e queria a volta de Dom Pedro Primeiro. As outras queriam mudança. Essa queria restaurar.
+Ana: Não confundir com a Cabanagem, no Pará.
+Léo: Boa! E, por fim, a Praieira. O nome vem da Rua da Praia, no Recife, onde ficava o jornal dos liberais.
+Ana: O que eles pediam?
+Léo: Voto livre, liberdade de imprensa, trabalho e comércio nas mãos de brasileiros. Mas atenção: não pediam o fim da escravidão no manifesto.
+Ana: Macete: dezessete separa, vinte e quatro confedera, os cabanos restauram e a praieira reforma.
+
+## HIST-PE-05
+Ana: Episódio com música! Cultura pernambucana.
+Léo: Começa pelo frevo. A palavra vem de ferver. Nasceu nas ruas do Recife, e os passos têm influência da capoeira.
+Ana: E a sombrinha?
+Léo: Virou o símbolo. A Unesco reconheceu o frevo como patrimônio imaterial da humanidade em dois mil e doze.
+Ana: Agora o maracatu. Existem dois, né?
+Léo: Sim. O maracatu nação, ou baque virado, lembra um cortejo real e vem das coroações dos reis do Congo. É mais ligado ao Recife.
+Ana: E o rural?
+Léo: É o de baque solto, da Zona da Mata. Tem o caboclo de lança, com aquela gola brilhante e colorida.
+Ana: Então: nação tem rei e rainha, rural tem caboclo de lança.
+Léo: Perfeito para a prova. E tem mais: ciranda, coco, caboclinho e cavalo-marinho.
+Ana: De onde vem essa mistura?
+Léo: Do encontro de povos indígenas, africanos e europeus, muitas vezes em situação de violência. A herança africana aparece na música, na comida, na fé e na linguagem. O xangô, por exemplo, é o candomblé em Pernambuco.
+Ana: E nos anos noventa veio o Manguebeat.
+Léo: Chico Science e Nação Zumbi juntaram maracatu com rock e hip-hop. A imagem é uma antena parabólica enfiada na lama: raiz local, ouvido no mundo.
+Ana: Já o Movimento Armorial é de Ariano Suassuna, em mil novecentos e setenta.
+Léo: Ele queria criar arte erudita a partir da cultura popular do Nordeste.
+Ana: Tarefa gostosa: ouça um frevo e um maracatu e tente perceber a diferença.
+
+## HIST-PE-06
+Ana: Pernambuco na República. É muito nome! Vamos por personagens?
+Léo: Vamos. Primeiro ato, República Velha: os coronéis mandavam, e o voto era aberto. O chefe local sabia em quem você votou.
+Ana: É o voto de cabresto. Em mil novecentos e onze, quem briga pelo governo?
+Léo: Rosa e Silva, o velho grupo, contra Dantas Barreto, um general. Foi na época da Política das Salvações, e teve tiroteio no Recife.
+Ana: Segundo ato: Era Vargas.
+Léo: O personagem é Agamenon Magalhães, interventor no Estado Novo. Era o homem de Getúlio em Pernambuco. Combateu os mocambos, que eram moradias pobres.
+Ana: Terceiro ato: o povo do campo.
+Léo: Francisco Julião e as Ligas Camponesas, em Vitória de Santo Antão. Lutavam por terra e contra a exploração nos engenhos.
+Ana: E Miguel Arraes?
+Léo: Governador eleito em mil novecentos e sessenta e dois. No Acordo do Campo, o cortador de cana passou a ter salário mínimo e direitos. Pensa no impacto disso.
+Ana: Aí vem o golpe de sessenta e quatro.
+Léo: Arraes se recusou a renunciar e foi preso. Na ditadura, Dom Hélder Câmara virou voz dos direitos humanos, e o Padre Henrique, seu auxiliar, foi assassinado em sessenta e nove.
+Ana: Quarto ato: a volta da democracia e a segurança pública.
+Léo: Guarde este nome para a prova da PMPE: Pacto pela Vida. Foi criado em dois mil e sete, no governo de Eduardo Campos, com metas e integração das polícias, para reduzir mortes violentas.
+Ana: Como uma equipe que olha o placar toda semana para ajustar o jogo.
+Léo: Boa comparação. E, em dois mil e vinte e dois, Raquel Lyra foi a primeira mulher eleita governadora do estado.
+Ana: Tente contar essa história em quatro atos, sem olhar. Se conseguir, você aprendeu.

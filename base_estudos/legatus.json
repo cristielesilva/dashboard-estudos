@@ -10,7 +10,7 @@
      "id": "cfab30c3-8ea3-44f0-a68b-3e614b623b8d",
      "titulo": "1",
      "min": 116,
-     "assunto": "",
+     "assunto": "Estratégia de prova: marcar pelo grau de certeza",
      "cods": [],
      "anexos": [],
      "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/6b5433bf-ac8d-4c81-9c35-723a793d7675/cfab30c3-8ea3-44f0-a68b-3e614b623b8d?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
@@ -127,8 +127,10 @@
      "id": "86a746ea-fa42-4b3a-bc7a-47851766a3e0",
      "titulo": "1.1",
      "min": 71,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Proposições, princípios da lógica e negação simples",
+     "cods": [
+      "RLM-01"
+     ],
      "anexos": [],
      "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/ecfe5b38-9157-4720-9868-2bf34f762255/86a746ea-fa42-4b3a-bc7a-47851766a3e0?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
     },
@@ -136,8 +138,11 @@
      "id": "7feb8b69-3578-4b83-aa36-a0fbaea626f0",
      "titulo": "1.2",
      "min": 65,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Negação de todo, algum e nenhum + questões",
+     "cods": [
+      "RLM-01",
+      "RLM-04"
+     ],
      "anexos": [],
      "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/ecfe5b38-9157-4720-9868-2bf34f762255/7feb8b69-3578-4b83-aa36-a0fbaea626f0?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
     },
@@ -145,8 +150,10 @@
      "id": "9e44535b-857e-47c7-8c7a-e72c4f0bb649",
      "titulo": "2.1",
      "min": 77,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Conectivos: conjunção, disjunção e condicional",
+     "cods": [
+      "RLM-01"
+     ],
      "anexos": [],
      "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/ecfe5b38-9157-4720-9868-2bf34f762255/9e44535b-857e-47c7-8c7a-e72c4f0bb649?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
     },
@@ -154,8 +161,10 @@
      "id": "353574ff-3895-468d-a1c1-f9ef2ca736c8",
      "titulo": "2.2",
      "min": 50,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Conectivos: questões",
+     "cods": [
+      "RLM-01"
+     ],
      "anexos": [],
      "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/ecfe5b38-9157-4720-9868-2bf34f762255/353574ff-3895-468d-a1c1-f9ef2ca736c8?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
     },
@@ -163,8 +172,10 @@
      "id": "fdb53957-c7c3-4834-8e18-001f261a11da",
      "titulo": "3.1",
      "min": 68,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Negação de proposições compostas",
+     "cods": [
+      "RLM-04"
+     ],
      "anexos": [],
      "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/ecfe5b38-9157-4720-9868-2bf34f762255/fdb53957-c7c3-4834-8e18-001f261a11da?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
     },
@@ -172,8 +183,10 @@
      "id": "c9d9f387-d68a-4ea4-9f3c-c91e9175108d",
      "titulo": "3.2",
      "min": 48,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Negação de compostas: questões",
+     "cods": [
+      "RLM-04"
+     ],
      "anexos": [],
      "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/ecfe5b38-9157-4720-9868-2bf34f762255/c9d9f387-d68a-4ea4-9f3c-c91e9175108d?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
     },
@@ -181,8 +194,10 @@
      "id": "1fd56790-b7dc-49f7-bb0f-0956b53ed7fb",
      "titulo": "4.1",
      "min": 74,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Equivalências lógicas",
+     "cods": [
+      "RLM-04"
+     ],
      "anexos": [],
      "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/ecfe5b38-9157-4720-9868-2bf34f762255/1fd56790-b7dc-49f7-bb0f-0956b53ed7fb?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
     },
@@ -190,8 +205,10 @@
      "id": "02d3d520-6f2c-475a-83e6-93fa98c5e408",
      "titulo": "4.2",
      "min": 47,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Equivalências lógicas: questões",
+     "cods": [
+      "RLM-04"
+     ],
      "anexos": [],
      "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/ecfe5b38-9157-4720-9868-2bf34f762255/02d3d520-6f2c-475a-83e6-93fa98c5e408?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
     },
@@ -199,8 +216,11 @@
      "id": "6f44a26c-93ea-43f9-a135-37cbf461a733",
      "titulo": "5.1",
      "min": 90,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Equivalência do \"ou exclusivo\" e construção da tabela-verdade",
+     "cods": [
+      "RLM-02",
+      "RLM-04"
+     ],
      "anexos": [],
      "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/ecfe5b38-9157-4720-9868-2bf34f762255/6f44a26c-93ea-43f9-a135-37cbf461a733?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
     },
@@ -208,8 +228,10 @@
      "id": "5efd7362-00ce-41e6-a28d-fdb7a4bb158a",
      "titulo": "5.2",
      "min": 51,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Tabela-verdade e tautologia: questões",
+     "cods": [
+      "RLM-02"
+     ],
      "anexos": [],
      "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/ecfe5b38-9157-4720-9868-2bf34f762255/5efd7362-00ce-41e6-a28d-fdb7a4bb158a?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
     }
@@ -383,8 +405,10 @@
      "id": "98c075d3-0deb-42a1-afde-9aab2bbba359",
      "titulo": "3.1",
      "min": 67,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Direitos e garantias fundamentais: introdução",
+     "cods": [
+      "DIR-CONST-02"
+     ],
      "anexos": [],
      "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/761f3c02-30ec-48c8-af9c-a2662c1f59d0/98c075d3-0deb-42a1-afde-9aab2bbba359?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
     },
@@ -392,8 +416,10 @@
      "id": "fb99e57a-7051-4e70-84ca-743830fb1cc1",
      "titulo": "3.2",
      "min": 42,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Art. 5º: direito de resposta e liberdade religiosa",
+     "cods": [
+      "DIR-CONST-02"
+     ],
      "anexos": [],
      "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/761f3c02-30ec-48c8-af9c-a2662c1f59d0/fb99e57a-7051-4e70-84ca-743830fb1cc1?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
     },
@@ -401,8 +427,11 @@
      "id": "df470a2f-1dee-418b-90dc-921fe038c4fe",
      "titulo": "4.1",
      "min": 87,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Poder constituinte, cláusulas pétreas e direitos fundamentais x humanos",
+     "cods": [
+      "DIR-CONST-02",
+      "DIR-CONST-12"
+     ],
      "anexos": [],
      "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/761f3c02-30ec-48c8-af9c-a2662c1f59d0/df470a2f-1dee-418b-90dc-921fe038c4fe?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
     },
@@ -410,8 +439,10 @@
      "id": "0c45dd63-99e6-4762-b2ff-1283a790ab06",
      "titulo": "4.2",
      "min": 53,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Direitos fundamentais: questões",
+     "cods": [
+      "DIR-CONST-02"
+     ],
      "anexos": [],
      "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/761f3c02-30ec-48c8-af9c-a2662c1f59d0/0c45dd63-99e6-4762-b2ff-1283a790ab06?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
     },
@@ -419,8 +450,10 @@
      "id": "142424e2-b864-4f42-a511-5c3bffff7051",
      "titulo": "5.1",
      "min": 92,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Art. 5º: reunião e direito de propriedade",
+     "cods": [
+      "DIR-CONST-02"
+     ],
      "anexos": [],
      "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/761f3c02-30ec-48c8-af9c-a2662c1f59d0/142424e2-b864-4f42-a511-5c3bffff7051?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
     },
@@ -428,8 +461,10 @@
      "id": "364285a5-a9d8-4c39-a52b-91ee9b3834d0",
      "titulo": "5.2",
      "min": 33,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Art. 5º: questões de reunião e sigilo das comunicações",
+     "cods": [
+      "DIR-CONST-02"
+     ],
      "anexos": [],
      "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/761f3c02-30ec-48c8-af9c-a2662c1f59d0/364285a5-a9d8-4c39-a52b-91ee9b3834d0?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
     }
@@ -495,7 +530,7 @@
      "id": "835bc264-7cef-4235-901a-a25ecd2f409e",
      "titulo": "3.1",
      "min": 69,
-     "assunto": "Estatuto (continuação)",
+     "assunto": "Licenças, agregação, desaparecimento e extravio",
      "cods": [
       "LEG-PE-01"
      ],
@@ -506,7 +541,7 @@
      "id": "9c322a19-bfba-4c70-af44-d13823634a6a",
      "titulo": "3.2",
      "min": 48,
-     "assunto": "Estatuto (continuação)",
+     "assunto": "Extravio, desligamento e reserva remunerada + questões",
      "cods": [
       "LEG-PE-01"
      ],
@@ -525,8 +560,10 @@
      "id": "46785e10-b99a-44b7-8f2d-be05ee33819c",
      "titulo": "1.1",
      "min": 79,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Linha do tempo de PE e povos indígenas",
+     "cods": [
+      "HIST-PE-01"
+     ],
      "anexos": [],
      "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/4c707da6-2281-429a-83af-5a8db8b975b5/46785e10-b99a-44b7-8f2d-be05ee33819c?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
     },
@@ -534,8 +571,10 @@
      "id": "0b1c2c46-e22a-4f6e-ac37-ac81c6455862",
      "titulo": "1.2",
      "min": 58,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Período pré-colonial e capitanias hereditárias",
+     "cods": [
+      "HIST-PE-01"
+     ],
      "anexos": [],
      "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/4c707da6-2281-429a-83af-5a8db8b975b5/0b1c2c46-e22a-4f6e-ac37-ac81c6455862?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
     },
@@ -543,8 +582,11 @@
      "id": "2959f1c1-1a13-45d9-8865-ec6f65c2db40",
      "titulo": "2.1",
      "min": 83,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Governo-geral, economia açucareira e escravidão",
+     "cods": [
+      "HIST-PE-01",
+      "HIST-PE-02"
+     ],
      "anexos": [],
      "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/4c707da6-2281-429a-83af-5a8db8b975b5/2959f1c1-1a13-45d9-8865-ec6f65c2db40?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
     },
@@ -552,8 +594,10 @@
      "id": "185c63ab-5c21-4089-b581-bf9c8f6a435c",
      "titulo": "2.2",
      "min": 62,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Sociedade açucareira + questões",
+     "cods": [
+      "HIST-PE-02"
+     ],
      "anexos": [],
      "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/4c707da6-2281-429a-83af-5a8db8b975b5/185c63ab-5c21-4089-b581-bf9c8f6a435c?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
     },
@@ -561,8 +605,10 @@
      "id": "b51ccb4b-d27a-4897-a6e6-ae7a11aa2548",
      "titulo": "3.1",
      "min": 75,
-     "assunto": "",
-     "cods": [],
+     "assunto": "União Ibérica e invasões holandesas",
+     "cods": [
+      "HIST-PE-02"
+     ],
      "anexos": [
       "APOSTILA LEGATUS PMPE.pdf",
       "QUESTÕES - APOSTILA LEGATUS PMPE.pdf"
@@ -573,8 +619,10 @@
      "id": "1401c5dc-674b-4358-8de6-c12c1bbf19ff",
      "titulo": "3.2",
      "min": 48,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Insurreição Pernambucana e expulsão dos holandeses",
+     "cods": [
+      "HIST-PE-03"
+     ],
      "anexos": [],
      "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/4c707da6-2281-429a-83af-5a8db8b975b5/1401c5dc-674b-4358-8de6-c12c1bbf19ff?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
     },
@@ -582,8 +630,11 @@
      "id": "92643bfe-7e2b-4b29-808a-893ac7f5955f",
      "titulo": "4.1",
      "min": 94,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Guerra dos Mascates, crise colonial e Revolução de 1817",
+     "cods": [
+      "HIST-PE-03",
+      "HIST-PE-04"
+     ],
      "anexos": [
       "APOSTILA LEGATUS PMPE.pdf",
       "QUESTÕES - APOSTILA LEGATUS PMPE.pdf"
@@ -594,8 +645,10 @@
      "id": "d8de8c96-5fa3-4883-9a20-1749b06e6d5c",
      "titulo": "4.2",
      "min": 48,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Revolução de 1817: revisão",
+     "cods": [
+      "HIST-PE-04"
+     ],
      "anexos": [],
      "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/4c707da6-2281-429a-83af-5a8db8b975b5/d8de8c96-5fa3-4883-9a20-1749b06e6d5c?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
     },
@@ -603,8 +656,10 @@
      "id": "2661dbc9-517b-439b-b3f1-9d9e33cbbda4",
      "titulo": "5.1",
      "min": 77,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Primeiro Reinado e Confederação do Equador",
+     "cods": [
+      "HIST-PE-04"
+     ],
      "anexos": [
       "APOSTILA LEGATUS PMPE.pdf",
       "QUESTÕES - APOSTILA LEGATUS PMPE.pdf"
@@ -615,8 +670,10 @@
      "id": "5872317d-0039-4134-9727-3979f7a58db8",
      "titulo": "5.2",
      "min": 62,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Período Regencial e Guerra dos Cabanos + questões",
+     "cods": [
+      "HIST-PE-04"
+     ],
      "anexos": [],
      "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/4c707da6-2281-429a-83af-5a8db8b975b5/5872317d-0039-4134-9727-3979f7a58db8?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
     },
@@ -624,8 +681,10 @@
      "id": "bb699660-e6d1-4a89-b1bd-9797a7dd4f40",
      "titulo": "6.1",
      "min": 76,
-     "assunto": "",
-     "cods": [],
+     "assunto": "Segundo Reinado, Praieira e leis abolicionistas",
+     "cods": [
+      "HIST-PE-04"
+     ],
      "anexos": [
       "APOSTILA LEGATUS PMPE.pdf",
       "QUESTÕES - APOSTILA LEGATUS PMPE.pdf"
@@ -636,8 +695,10 @@
      "id": "50fa552f-0304-4047-ae2c-94244a345cb5",
      "titulo": "6.2",
      "min": 70,
-     "assunto": "",
-     "cods": [],
+     "assunto": "República Velha + questões",
+     "cods": [
+      "HIST-PE-06"
+     ],
      "anexos": [],
      "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/4c707da6-2281-429a-83af-5a8db8b975b5/50fa552f-0304-4047-ae2c-94244a345cb5?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
     }

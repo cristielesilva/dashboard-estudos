@@ -24,6 +24,8 @@ Formato: cada tópico começa com "## CÓDIGO". Edite à vontade; o app lê este
 - **Recursos (art. 50)**: 15 dias corridos para quota compulsória ou Quadro de Acesso e 120 dias nos demais casos. Reconsideração, queixa e representação **não** podem ser coletivas.
 - **Promoção (art. 59)**: antiguidade e merecimento. Excepcionais: ressarcimento de preterição, bravura e post mortem.
 - **Afastamentos (art. 62)**: núpcias 8 dias, luto 8 dias, instalação até 10 dias, trânsito até 30 dias.
+- **Agregação (art. 75)**: o policial da ativa fica **sem número** na escala hierárquica, e isso **não abre vaga**.
+- **Paradeiro ignorado (arts. 83 e 84)**: mais de **8 dias** é **desaparecido**; mais de **30 dias** é **extraviado**.
 - **Atenção, candidatura**: o slide do curso traz o corte de **5 anos** (texto do Estatuto). A Constituição usa **10 anos** (art. 14, § 8º). Veja se o enunciado pede o Estatuto ou a Constituição.
 ### Flashcards
 - P: Quais as bases institucionais da PMPE segundo o estatuto?

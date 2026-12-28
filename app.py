@@ -9,6 +9,7 @@ Fontes de dados (mesma pasta deste arquivo):
 """
 import base64
 import hashlib
+import html
 import datetime as dt
 import json
 import re
@@ -38,6 +39,7 @@ PASTA_CURSO = Path.home() / "Documents" / "PC-PE"  # pasta do curso, organizada 
 ARQ_MAPA = PASTA_ESTUDOS / "materiais_mapa.json"  # tópico -> PDFs da PASTA_CURSO
 ARQ_VIDEOS = PASTA_ESTUDOS / "videos.json"  # tópico -> videoaulas do YouTube
 ARQ_LEGATUS = PASTA_ESTUDOS / "legatus.json"  # curso Legatus: módulos, aulas (links da Kiwify) e PDFs
+ARQ_PODCAST = PASTA_ESTUDOS / "podcasts" / "roteiros.txt"  # roteiros do podcast (Ana e Léo), por tópico
 PERFIL_BANCA = ("Múltipla escolha com 5 alternativas e só uma correta. O erro não desconta ponto, então nunca deixe "
                 "em branco. Cobra muito a letra da lei, conceitos diretos e \"de acordo com o texto\". Leia todas as alternativas.")
 ABA_REGISTRO = "Registro_Estudos"
@@ -1191,6 +1193,161 @@ def materiais(cod, topico=""):
                 st.rerun()
 
 
+# ═════════════ Mapa mental ═════════════
+def mostrar_html(codigo, altura):
+    if hasattr(st, "iframe"):
+        st.iframe(codigo, height=altura)
+    else:
+        components.html(codigo, height=altura, scrolling=True)
+
+
+def _marcado(txt):
+    """Texto do resumo -> HTML seguro, mantendo negrito e itálico."""
+    t = html.escape(txt.strip(), quote=False)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+    return re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<i>\1</i>", t)
+
+
+def ramos_do_texto(texto):
+    """Cada linha vira um ramo: (ideia central, [detalhes])."""
+    ramos = []
+    for linha in texto.splitlines():
+        t = re.sub(r"^\s*(?:[-*•]\s+|\d+[.)]\s+|#+\s*)", "", linha).strip()
+        if not t or re.fullmatch(r"\*\*[^*]+\*\*", t):
+            continue
+        m = re.match(r"(.{3,90}?):\s+(.+)", t)
+        if m and m.group(1).count("**") % 2 == 0:
+            ideia, resto = m.group(1), m.group(2)
+        else:
+            m = re.match(r"(\*\*[^*]+\*\*(?:\s*\([^)]*\))?)[\s,]+(.{12,})", t)
+            ideia, resto = (m.group(1), m.group(2)) if m else (t, "")
+        partes = re.split(r"(?<=[a-zà-ú0-9)*\"])\.\s+(?=[A-ZÀ-Ú*\"])|;\s+", resto) if resto else []
+        ramos.append((ideia, [p.rstrip(".") for p in partes if p.strip()]))
+    return ramos
+
+
+def mapa_mental(titulo, texto):
+    ramos = ramos_do_texto(texto)
+    if not ramos:
+        st.info("Ainda não há texto para montar o mapa mental.")
+        return
+    paleta = ["#2563EB", "#0F766E", "#B45309", "#7C3AED", "#BE123C", "#15803D", "#0369A1", "#A21CAF"]
+    itens = "".join(
+        f"<li style='--c:{paleta[i % len(paleta)]}'><details open><summary>{_marcado(ideia)}</summary>"
+        + ("<ul>" + "".join(f"<li>{_marcado(d)}</li>" for d in dets) + "</ul>" if dets else "")
+        + "</details></li>" for i, (ideia, dets) in enumerate(ramos))
+    pagina_html = f"""<style>
+body{{margin:0;font:14px/1.4 Inter,Segoe UI,sans-serif;color:#1e293b;background:#fff}}
+.b{{padding:10px 12px;display:flex;gap:8px}} button{{border:1px solid #94a3b8;background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}}
+.m{{display:flex;align-items:flex-start;padding:4px 14px 18px}} .r{{position:sticky;top:8px;flex:0 0 165px;box-sizing:border-box;background:#1e3a5f;color:#fff;border-radius:16px;padding:14px;text-align:center;font-weight:600}}
+.g{{list-style:none;margin:0;padding:0 0 0 26px;flex:1;position:relative}} .g>li{{position:relative;padding:5px 0 5px 22px}}
+.g>li::before{{content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px solid #94a3b8}}
+.g>li:first-child::before{{top:25px}} .g>li:last-child::before{{bottom:50%}} .g>li:only-child::before{{display:none}}
+.g>li::after{{content:"";position:absolute;left:0;top:50%;width:22px;border-top:2px solid var(--c)}}
+.g::before{{content:"";position:absolute;left:0;top:25px;width:26px;border-top:2px solid #94a3b8}}
+details{{border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 7%,#fff);border-radius:10px;padding:7px 12px}}
+summary{{cursor:pointer;color:var(--c);font-weight:600}} details ul{{margin:5px 0 2px;padding-left:20px}} details li::marker{{color:var(--c)}}
+@media(max-width:600px){{.m{{display:block;padding:4px 8px 14px}}.r{{position:static;margin-bottom:8px}}.g{{padding-left:0}}.g::before{{display:none}}}}
+@media print{{.b{{display:none}} details,.r{{print-color-adjust:exact;-webkit-print-color-adjust:exact;break-inside:avoid}}}}
+</style><div class="b"><button onclick="abre(true)">Abrir tudo</button><button onclick="abre(false)">Só as ideias</button>
+<button onclick="print()">Imprimir ou salvar em PDF</button></div>
+<div class="m"><div class="r">{_marcado(titulo)}</div><ul class="g">{itens}</ul></div>
+<script>function abre(v){{document.querySelectorAll('details').forEach(d=>d.open=v)}}</script>"""
+    linhas = sum(1 + len(i) // 75 + sum(1 + len(d) // 75 for d in ds) for i, ds in ramos)
+    mostrar_html(pagina_html, min(1100, 110 + 30 * len(ramos) + 21 * linhas))
+    st.caption("Clique em uma ideia para esconder os detalhes e tente lembrar antes de abrir.")
+
+
+# ═════════════ Podcast (dois apresentadores) ═════════════
+@st.cache_data(show_spinner=False)
+def carregar_podcasts(_mtime):
+    """Lê podcasts/roteiros.txt: '## CÓD' e falas em linhas 'Ana: ...' ou 'Léo: ...'."""
+    eps = {}
+    for bloco in re.split(r"^## ", ARQ_PODCAST.read_text(encoding="utf-8"), flags=re.M)[1:]:
+        cod, _, corpo = bloco.partition("\n")
+        eps[cod.strip()] = re.findall(r"^(Ana|Léo):\s*(.+?)\s*$", corpo, flags=re.M)
+    return eps
+
+
+def texto_falado(t):
+    """Deixa o texto do resumo bom de ouvir."""
+    t = re.sub(r"[*_`]", "", t)
+    for de, para in ((r"\barts\.\s*", "artigos "), (r"\bart\.\s*", "artigo "), (r"§§\s*", "parágrafos "), (r"§\s*", "parágrafo "),
+                     (r"\bnº\s*", "número "), (r"\bCF\b", "Constituição"), (r"\s*→\s*", ", leva a, "), (r"\s*=\s*", " é igual a ")):
+        t = re.sub(de, para, t)
+    return t.strip()
+
+
+def roteiro_automatico(topico, conteudo):
+    """Conversa montada com o resumo e os flashcards, para tópicos sem roteiro escrito."""
+    pontos = [texto_falado(p) for p in pontos_do_resumo(conteudo["resumo"])]
+    if not pontos:
+        return []
+    pontes = ["E o que mais eu preciso saber?", "Certo. Qual é o próximo ponto?", "Entendi. Continua.",
+              "Anotado. E depois?", "Isso ajuda muito. O que vem agora?"]
+    falas = [("Ana", f"Oi! O tema de hoje é: {texto_falado(topico)}. Por onde a gente começa?")]
+    for i, p in enumerate(pontos):
+        falas.append(("Léo", p))
+        if i < len(pontos) - 1:
+            falas.append(("Ana", pontes[i % len(pontes)]))
+    if conteudo["flashcards"]:
+        falas.append(("Ana", "Agora me testa! Quem está ouvindo pode responder junto."))
+        for p, r in conteudo["flashcards"]:
+            falas += [("Léo", texto_falado(p)), ("Ana", texto_falado(r))]
+    falas.append(("Léo", "Muito bem. Agora resolva algumas questões deste assunto para fixar."))
+    return falas
+
+
+def podcast(cod, topico, conteudo):
+    eps = carregar_podcasts(ARQ_PODCAST.stat().st_mtime) if ARQ_PODCAST.exists() else {}
+    falas, escrito = eps.get(cod), True
+    if not falas:
+        falas, escrito = roteiro_automatico(topico, conteudo), False
+    if not falas:
+        st.info("Ainda não há resumo para montar o podcast deste tópico.")
+        return
+    minutos = max(1, round(sum(len(t.split()) for _, t in falas) / 145))
+    st.caption(f"🎙️ Ana e Léo conversam sobre o tema · cerca de {minutos} min"
+               + ("" if escrito else " · conversa montada automaticamente com o resumo e os flashcards, sem exemplos extras"))
+    dados = json.dumps([{"q": q, "t": t} for q, t in falas], ensure_ascii=False).replace("</", "<\\/")
+    mostrar_html(r"""<style>
+body{margin:0;font:15px/1.5 Inter,Segoe UI,sans-serif;color:#1e293b;background:#fff}
+.c{position:sticky;top:0;background:#fff;padding:12px;border-bottom:1px solid #cbd5e1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;z-index:2}
+button,select{border:1px solid #94a3b8;background:#fff;border-radius:8px;padding:7px 11px;font:inherit;font-size:14px;color:inherit}
+button{cursor:pointer} #go{background:#1e3a5f;color:#fff;border-color:#1e3a5f;min-width:104px} label{font-size:13px;color:#475569} select{max-width:210px}
+.f{margin:9px 12px;padding:9px 13px;border-radius:14px;max-width:78%;cursor:pointer;border:2px solid transparent}
+.Ana{background:#fce7f3}.Léo{background:#dbeafe;margin-left:auto}.f b{display:block;font-size:12.5px}.on{border-color:#1e3a5f}
+#av{padding:0 12px;font-size:13px;color:#9a3412}</style>
+<div class="c"><button id="go">▶ Ouvir</button><button id="an" aria-label="Fala anterior">◀</button><button id="px" aria-label="Próxima fala">▶▶</button>
+<label>Velocidade <select id="ve"><option value=".85">0,85x</option><option value="1" selected>1x</option><option value="1.2">1,2x</option><option value="1.5">1,5x</option></select></label>
+<label>Ana <select id="va"></select></label><label>Léo <select id="vl"></select></label></div><p id="av"></p><div id="l"></div>
+<script>
+const F=__FALAS__,S=window.speechSynthesis,$=i=>document.getElementById(i);let i=0,toca=false,vez=0,V=[];
+const L=$('l');F.forEach((f,n)=>{const d=document.createElement('div');d.className='f '+f.q;const b=document.createElement('b');b.textContent=f.q;
+ d.append(b,f.t);d.onclick=()=>{i=n;toca=true;fala()};L.append(d)});
+const guarda=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},le=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+function vozes(){V=S?S.getVoices().filter(v=>/^pt[-_]BR/i.test(v.lang)):[];if(S&&!V.length)V=S.getVoices().filter(v=>/^pt/i.test(v.lang));
+ const ele=/antonio|daniel|male|donato|fabio|humberto|julio|nicolau|valerio|felipe/i,ela=/francisca|maria|thalita|luciana|google|brenda|elza|giovanna|leila|leticia|manuela|yara/i;
+ const nat=x=>/natural|online/i.test(x.name)?0:1,ord=[...V].sort((a,b)=>nat(a)-nat(b));
+ const a=ord.find(v=>ela.test(v.name)&&!/antonio|daniel/i.test(v.name))||ord[0],l=ord.find(v=>ele.test(v.name)&&!/female/i.test(v.name))||ord.find(v=>v!==a)||a;
+ for(const [s,p,k] of [['va',a,'pod_ana'],['vl',l,'pod_leo']]){const e=$(s);e.innerHTML='';V.forEach(v=>{const o=document.createElement('option');o.value=v.voiceURI;
+  o.textContent=v.name.replace(/Microsoft |\(.*?\)| - .*/g,'').trim()||v.name;e.append(o)});const g=le(k);e.value=V.some(v=>v.voiceURI===g)?g:(p?p.voiceURI:'');e.onchange=()=>{guarda(k,e.value);if(toca)fala()}}
+ $('av').textContent=!S?'Este navegador não lê textos em voz alta. Use o Chrome ou o Edge.':!V.length?'Nenhuma voz em português encontrada. Abra no Microsoft Edge ou instale uma voz em português no Windows.':
+  V.length<2?'Só há uma voz em português aqui, então o tom muda entre os dois. No Microsoft Edge há vozes mais naturais.':'';}
+function marca(){[...L.children].forEach((d,n)=>d.classList.toggle('on',n===i));const d=L.children[i];if(d&&toca)scrollTo({top:d.offsetTop-130,behavior:'smooth'});$('go').textContent=toca?'❚❚ Pausar':'▶ Ouvir'}
+function fala(){if(!S)return;const eu=++vez;S.cancel();marca();if(!toca)return;const f=F[i],uri=$(f.q==='Ana'?'va':'vl').value,v=V.find(x=>x.voiceURI===uri);
+ const um=$('va').value===$('vl').value;const ps=f.t.match(/[^.!?;:]+[.!?;:]*/g)||[f.t];let k=0;
+ const prox=()=>{if(eu!==vez||!toca)return;if(k>=ps.length){if(i<F.length-1){i++;setTimeout(()=>{if(eu===vez)fala()},260)}else{toca=false;i=0;marca()}return}
+  const u=new SpeechSynthesisUtterance(ps[k++]);u.lang='pt-BR';if(v)u.voice=v;u.rate=+$('ve').value;u.pitch=um?(f.q==='Ana'?1.2:.75):1;
+  u.onend=prox;u.onerror=e=>{if(eu===vez&&!/cancel|interrupt/.test(e.error)){toca=false;marca();$('av').textContent='Não consegui tocar esta voz. Escolha outra na lista.'}};S.speak(u)};
+ setTimeout(prox,60)}
+$('go').onclick=()=>{toca=!toca;fala()};$('an').onclick=()=>{i=Math.max(0,i-1);fala()};$('px').onclick=()=>{i=Math.min(F.length-1,i+1);fala()};$('ve').onchange=()=>{if(toca)fala()};
+vozes();if(S)S.onvoiceschanged=vozes;addEventListener('pagehide',()=>S&&S.cancel());marca();
+</script>""".replace("__FALAS__", dados), 560)
+    st.download_button("⬇️ Baixar o roteiro (.txt)", "\n\n".join(f"{q}: {t}" for q, t in falas),
+                       file_name=f"podcast_{cod}.txt", key=f"pod_dl_{cod}")
+
+
 # ═════════════ Página: estudar ═════════════
 def pagina_estudar():
     st.markdown('<div class="titulo">📚 <span>Estudar</span></div>', unsafe_allow_html=True)
@@ -1221,8 +1378,8 @@ def pagina_estudar():
 
     conteudo = base_estudos.get(cod, {"resumo": "", "flashcards": []})
     analise = banca.get(cod, {"palavras": [], "AOCP": ""})
-    aba_res, aba_pts, aba_banca, aba_mat, aba_fc, aba_nota, aba_prog = st.tabs(
-        ["📖 Resumo", "📌 Pontos para anotar", "🎯 Como a banca cobra", "🎬 Materiais", "🃏 Flashcards",
+    aba_res, aba_pod, aba_pts, aba_banca, aba_mat, aba_fc, aba_nota, aba_prog = st.tabs(
+        ["📖 Resumo", "🎧 Podcast", "📌 Pontos para anotar", "🎯 Como a banca cobra", "🎬 Materiais", "🃏 Flashcards",
          "✍️ Minhas anotações", "✅ Progresso"])
     with aba_mat:
         materiais(cod, t["Tópico"])
@@ -1232,11 +1389,16 @@ def pagina_estudar():
                         unsafe_allow_html=True)
             st.write("")
         if conteudo["resumo"]:
-            st.markdown(conteudo["resumo"])
+            if st.toggle("🧠 Ver como mapa mental", key=f"mapa_res_{cod}"):
+                mapa_mental(t["Tópico"], conteudo["resumo"])
+            else:
+                st.markdown(conteudo["resumo"])
             st.caption("Resumo de apoio. Confira sempre na lei seca e no edital.")
         else:
             st.info(f"Ainda não há resumo para {cod}. Escreva o seu em **Minhas anotações** ou acrescente em "
                     f"base_estudos/{t['aba']}.md.")
+    with aba_pod:
+        podcast(cod, t["Tópico"], conteudo)
     with aba_pts:
         pontos = pontos_do_resumo(conteudo["resumo"])
         if pontos:
@@ -1284,6 +1446,9 @@ def pagina_estudar():
                       on_click=lambda: st.session_state.update({k: i + 1, f"{k}_ver": False}))
     with aba_nota:
         nota = ler_anotacoes().get(cod, {})
+        if st.toggle("🧠 Ver minhas anotações como mapa mental", key=f"mapa_nota_{cod}"):
+            st.caption("Cada linha vira um ramo. Escreva assim: Ideia: detalhe um; detalhe dois")
+            mapa_mental(t["Tópico"], nota.get("texto", ""))
         with st.form(f"nota_{cod}"):
             texto = st.text_area("Suas anotações (aceita **negrito**, listas com - etc.)", nota.get("texto", ""),
                                  height=260)
@@ -2155,6 +2320,10 @@ def pagina_legatus():
                 if viu != (a["id"] in vistas):
                     salvar_legatus(vistas ^ {a["id"]}, escolhidos)
                     st.rerun()
+                alvo = da_materia[da_materia["Cód"].isin([escolhidos.get(a["id"], "")] + a["cods"])]
+                for ident, linha in alvo.iterrows():
+                    c2.button(f"🧠 🎧 Resumo, mapa e podcast: {linha['Cód']}", key=f"leg_e_{a['id']}_{ident}", on_click=ir,
+                              args=("estudar",), kwargs={"estudo_id": ident}, type="tertiary")
                 if a["anexos"]:
                     st.caption("📎 PDFs na página da aula: " + "; ".join(a["anexos"]))
                 if nomes and not a["cods"]:
