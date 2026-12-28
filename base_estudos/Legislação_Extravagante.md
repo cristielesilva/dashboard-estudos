@@ -10,11 +10,38 @@ Formato: cada tópico começa com "## CÓDIGO". Edite à vontade; o app lê este
 - Conteúdo do estatuto: ingresso, deveres e obrigações, valor e ética policial militar, direitos e prerrogativas, situações especiais (agregação, reversão) e exclusão do serviço ativo.
 - Disciplinar: o regulamento disciplinar complementa o estatuto.
 - **Leia a lei seca**: o Instituto AOCP costuma cobrar a literalidade, como conceitos, rol de deveres e hipóteses de exclusão.
+
+**Do curso Legatus**
+
+- **Situações (art. 3º)**: na ativa (carreira, incluídos voluntários, reserva convocada e alunos) ou na inatividade (reserva remunerada, ainda sujeita a convocação, e reformados, dispensados em definitivo).
+- **Carreira (art. 5º)**: privativa do pessoal da ativa. A carreira de **oficial** é privativa de **brasileiro nato**.
+- **Convocação da reserva (art. 6º)**: transitória, com aceitação voluntária, por ato do **Governador**.
+- **Posto** é do oficial, conferido pelo **Governador**. **Graduação** é da praça, conferida pelo **Comandante-Geral**. Aspirantes e alunos-oficiais são **praças especiais**.
+- **Círculos de oficiais**: superiores (coronel, tenente-coronel e major), intermediários (capitão) e subalternos (1º e 2º tenentes). **De praças**: subtenentes e sargentos; cabos e soldados.
+- **Precedência (art. 15)**: pela antiguidade, contada da **assinatura** do ato. Em igualdade de posto ou graduação, a ativa precede a inatividade.
+- **Manifestações coletivas são proibidas (art. 43)**. No concurso de crime e transgressão, aplica-se só a pena do **crime**.
+- **Conselho de Justificação** julga oficial, que **poderá** ser afastado. **Conselho de Disciplina** julga aspirante e praça com estabilidade, que **serão** afastados; o Comandante-Geral decide em última instância.
+- **Recursos (art. 50)**: 15 dias corridos para quota compulsória ou Quadro de Acesso e 120 dias nos demais casos. Reconsideração, queixa e representação **não** podem ser coletivas.
+- **Promoção (art. 59)**: antiguidade e merecimento. Excepcionais: ressarcimento de preterição, bravura e post mortem.
+- **Afastamentos (art. 62)**: núpcias 8 dias, luto 8 dias, instalação até 10 dias, trânsito até 30 dias.
+- **Atenção, candidatura**: o slide do curso traz o corte de **5 anos** (texto do Estatuto). A Constituição usa **10 anos** (art. 14, § 8º). Veja se o enunciado pede o Estatuto ou a Constituição.
 ### Flashcards
 - P: Quais as bases institucionais da PMPE segundo o estatuto?
   R: Hierarquia e disciplina.
 - P: Oficiais possuem posto ou graduação?
   R: Oficiais têm postos. Praças têm graduações.
+- P: Quem confere o posto e quem confere a graduação?
+  R: Posto: Governador. Graduação: Comandante-Geral.
+- P: Quantos dias de afastamento por núpcias, luto, instalação e trânsito?
+  R: Núpcias 8, luto 8, instalação até 10 e trânsito até 30.
+- P: Quem vai ao Conselho de Justificação e quem vai ao Conselho de Disciplina?
+  R: Justificação: oficial. Disciplina: aspirante a oficial e praça com estabilidade.
+- P: Quais os prazos para recorrer na esfera administrativa (art. 50)?
+  R: 15 dias corridos (quota compulsória ou Quadro de Acesso) e 120 dias corridos nos demais casos.
+- P: Quais são as promoções excepcionais?
+  R: Ressarcimento de preterição, bravura e post mortem.
+- P: Praça especial é quem?
+  R: Aspirante a oficial e aluno-oficial.
 
 ## LEG-01
 ### Resumo

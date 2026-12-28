@@ -37,6 +37,7 @@ PASTA_MATERIAIS = BASE / "materiais"  # PDFs baixados do curso: ficam só no com
 PASTA_CURSO = Path.home() / "Documents" / "PC-PE"  # pasta do curso, organizada por matéria
 ARQ_MAPA = PASTA_ESTUDOS / "materiais_mapa.json"  # tópico -> PDFs da PASTA_CURSO
 ARQ_VIDEOS = PASTA_ESTUDOS / "videos.json"  # tópico -> videoaulas do YouTube
+ARQ_LEGATUS = PASTA_ESTUDOS / "legatus.json"  # curso Legatus: módulos, aulas (links da Kiwify) e PDFs
 PERFIL_BANCA = ("Múltipla escolha com 5 alternativas e só uma correta. O erro não desconta ponto, então nunca deixe "
                 "em branco. Cobra muito a letra da lei, conceitos diretos e \"de acordo com o texto\". Leia todas as alternativas.")
 ABA_REGISTRO = "Registro_Estudos"
@@ -937,6 +938,7 @@ MENU = [  # (rótulo, página, ícone, grupo)
     ("Provas e simulados", "simulados", None, "Estudos"),
     ("Caderno de erros", "erros", None, "Estudos"),
     ("Anki", "anki", None, "Estudos"),
+    ("Curso Legatus", "legatus", None, "Estudos"),
     ("Materiais", "materiais", None, "Estudos"),
     ("Comparativo", "comparativo", None, "Estudos"),
     ("Resumo do dia", "resumo_dia", "menu_book", None),
@@ -1074,10 +1076,55 @@ def ler_json(arq):
     return json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else {}
 
 
+def legatus_progresso():
+    """Aulas vistas e assuntos escolhidos por você (guardados em anotacoes.json, chave "_legatus")."""
+    p = ler_anotacoes().get("_legatus", {})
+    return set(p.get("vistas", [])), p.get("topicos", {})
+
+
+def salvar_legatus(vistas, escolhidos):
+    PASTA_ESTUDOS.mkdir(exist_ok=True)
+    todas = ler_anotacoes()
+    todas["_legatus"] = {"vistas": sorted(vistas), "topicos": escolhidos}
+    ARQ_ANOTACOES.write_text(json.dumps(todas, ensure_ascii=False, indent=2), encoding="utf-8")
+    enviar_ao_github(ARQ_ANOTACOES)
+
+
+def legatus_rotulo(aula):
+    nome = f"Aula {aula['titulo']}" if aula["titulo"][0].isdigit() else aula["titulo"]
+    return nome + (f" · {aula['assunto']}" if aula["assunto"] else "") + (f" · {aula['min']} min" if aula["min"] else "")
+
+
+def legatus_do_topico(cod):
+    """Aulas do Legatus deste tópico. As que ainda não têm assunto definido aparecem à parte."""
+    curso = ler_json(ARQ_LEGATUS)
+    aba = next((t["aba"] for _, t in topicos.iterrows() if t["Cód"] == cod), None)
+    vistas, escolhidos = legatus_progresso()
+    certas, soltas = [], []
+    for m in curso.get("modulos", []):
+        for a in m["aulas"]:
+            cods = [escolhidos[a["id"]]] if a["id"] in escolhidos else a["cods"]
+            if cod in cods:
+                certas.append(a)
+            elif not cods and aba in m["abas"]:
+                soltas.append(a)
+    if not certas and not soltas:
+        return
+    st.markdown("#### 🎓 Curso Legatus")
+    for a in certas:
+        st.link_button(("✅ " if a["id"] in vistas else "▶ ") + legatus_rotulo(a), a["url"], width="stretch")
+    if soltas:
+        with st.expander(f"Outras aulas desta matéria, sem assunto definido ({len(soltas)})", expanded=not certas):
+            st.caption("O curso não informa o assunto destas aulas. Ao assistir, escolha o tópico na página Curso Legatus.")
+            for a in soltas:
+                st.link_button(("✅ " if a["id"] in vistas else "▶ ") + legatus_rotulo(a), a["url"], width="stretch")
+
+
 def materiais(cod, topico=""):
     nota = ler_anotacoes().get(cod, {})
     links = nota.get("links", [])
 
+    legatus_do_topico(cod)
     st.markdown("#### 🎬 Videoaulas")
     videos = ler_json(ARQ_VIDEOS).get(cod, [])
     for v in videos:
@@ -1105,6 +1152,11 @@ def materiais(cod, topico=""):
         caminho = PASTA_CURSO / rel
         if caminho.exists():
             opcoes[caminho.stem] = caminho
+    # PDFs do curso Legatus (pasta materiais/LEGATUS)
+    for p in ler_json(ARQ_LEGATUS).get("pdfs", []):
+        if cod in p["cods"] and (PASTA_MATERIAIS / p["arquivo"]).exists():
+            pag = p["paginas"].get(cod)
+            opcoes["Legatus · " + Path(p["arquivo"]).stem + (f" (págs. {pag})" if pag else "")] = PASTA_MATERIAIS / p["arquivo"]
     # PDFs avulsos na pasta materiais: entram os que têm o código no nome ou que foram vinculados
     PASTA_MATERIAIS.mkdir(exist_ok=True)
     avulsos = sorted(p.relative_to(PASTA_MATERIAIS).as_posix() for p in PASTA_MATERIAIS.rglob("*.pdf"))
@@ -1129,7 +1181,8 @@ def materiais(cod, topico=""):
             st.caption("Para ver o PDF aqui dentro, rode uma vez: pip install streamlit-pdf")
         st.download_button(f"⬇️ Baixar {caminho.name}", dados, file_name=caminho.name, mime="application/pdf",
                            key=f"pdf_dl_{cod}")
-    outros = [p for p in avulsos if Path(p).stem not in opcoes]
+    usados = set(opcoes.values())
+    outros = [p for p in avulsos if PASTA_MATERIAIS / p not in usados]
     if outros:
         with st.expander("Vincular outro PDF da pasta materiais a este tópico"):
             extra = st.selectbox("Arquivo", outros, key=f"pdf_add_{cod}")
@@ -2078,6 +2131,52 @@ def pagina_materiais():
     materiais(t["Cód"], t["Tópico"])
 
 
+def pagina_legatus():
+    curso = ler_json(ARQ_LEGATUS)
+    cabecalho("Estudos", "Curso Legatus", "As aulas do curso por módulo. O vídeo abre na Kiwify, com o seu login.")
+    if not curso:
+        st.info("O arquivo base_estudos/legatus.json não foi encontrado.")
+        return
+    vistas, escolhidos = legatus_progresso()
+    todas = [a for m in curso["modulos"] for a in m["aulas"]]
+    feitas = [a for a in todas if a["id"] in vistas]
+    st.progress(len(feitas) / len(todas), text=f"{len(feitas)} de {len(todas)} aulas assistidas · "
+                f"faltam {fmt_h((sum(a['min'] for a in todas) - sum(a['min'] for a in feitas)) / 60)}")
+    st.link_button("Abrir o curso na Kiwify", curso["inicio"])
+    for m in curso["modulos"]:
+        n = sum(a["id"] in vistas for a in m["aulas"])
+        with st.expander(f"{m['nome']} · {n}/{len(m['aulas'])}"):
+            da_materia = topicos[topicos["aba"].isin(m["abas"])]
+            nomes = dict(zip(da_materia["Cód"], da_materia["Tópico"]))
+            for a in m["aulas"]:
+                c1, c2 = st.columns([1, 5], vertical_alignment="center")
+                viu = c1.checkbox("Vista", value=a["id"] in vistas, key=f"leg_v_{a['id']}")
+                c2.link_button(f"▶ {legatus_rotulo(a)}", a["url"], width="stretch")
+                if viu != (a["id"] in vistas):
+                    salvar_legatus(vistas ^ {a["id"]}, escolhidos)
+                    st.rerun()
+                if a["anexos"]:
+                    st.caption("📎 PDFs na página da aula: " + "; ".join(a["anexos"]))
+                if nomes and not a["cods"]:
+                    opcoes = [""] + list(nomes)
+                    atual = escolhidos.get(a["id"], "")
+                    novo = st.selectbox("Assunto da aula", opcoes, index=opcoes.index(atual) if atual in opcoes else 0,
+                                        format_func=lambda c: f"{c} · {nomes[c]}" if c else "Escolher depois de assistir",
+                                        key=f"leg_t_{a['id']}")
+                    if novo != atual:
+                        resto = {k: v for k, v in escolhidos.items() if k != a["id"]}
+                        salvar_legatus(vistas, {**resto, a["id"]: novo} if novo else resto)
+                        st.rerun()
+    st.markdown("#### 📄 PDFs do curso neste computador")
+    for p in curso["pdfs"]:
+        arq = PASTA_MATERIAIS / p["arquivo"]
+        if arq.exists():
+            st.download_button(f"⬇️ {arq.stem}", arq.read_bytes(), file_name=arq.name, mime="application/pdf",
+                               key=f"leg_pdf_{arq.name}")
+        else:
+            st.caption(f"{arq.stem}: coloque o arquivo em materiais/LEGATUS para abrir aqui.")
+
+
 def pagina_comparativo():
     cabecalho("Estudos", "Comparativo", "Soldado e Oficial lado a lado: o que é comum e o que é só de um cargo.")
     c1, c2 = st.columns(2, gap="medium")
@@ -2231,7 +2330,7 @@ PAGINAS = {
     "estudar": lambda: pagina_estudar(), "resumo_dia": lambda: pagina_resumo_dia(), "revisoes": lambda: pagina_revisoes(),
     "questoes": lambda: pagina_questoes(), "raiox": pagina_raiox, "semana": pagina_semana, "calendario": pagina_calendario,
     "ano": pagina_ano, "rotina": pagina_rotina, "editais": pagina_editais, "simulados": pagina_simulados,
-    "erros": pagina_erros, "anki": pagina_anki, "materiais": pagina_materiais, "comparativo": pagina_comparativo,
+    "erros": pagina_erros, "anki": pagina_anki, "materiais": pagina_materiais, "legatus": pagina_legatus, "comparativo": pagina_comparativo,
     "carreira": pagina_carreira, "metas": pagina_metas, "concursos": pagina_concursos, "relatorios": pagina_relatorios,
     "busca": pagina_busca,
 }

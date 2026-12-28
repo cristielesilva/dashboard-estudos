@@ -8,11 +8,21 @@ Formato: cada tópico começa com "## CÓDIGO". Edite à vontade; o app lê este
 - **Art. 2º**: Poderes independentes e harmônicos (Legislativo, Executivo e Judiciário).
 - **Art. 3º, objetivos (CONGAERRPRO)**: CONstruir sociedade livre, justa e solidária; GArantir o desenvolvimento nacional; ERRadicar a pobreza e reduzir desigualdades; PROmover o bem de todos. Os objetivos começam com **verbos**.
 - **Art. 4º, relações internacionais**: independência nacional, prevalência dos direitos humanos, autodeterminação dos povos, não intervenção, repúdio ao terrorismo e ao racismo, concessão de asilo político e outros. Inclui a integração latino-americana.
+
+**Do curso Legatus**
+
+- **Pegadinha preferida da banca**: trocar as listas. Autodeterminação dos povos e cooperação entre os povos são do **art. 4º**, e não objetivos. Pluralismo político é **fundamento**, e não objetivo.
+- **Soberania** (fundamento, art. 1º) não é o mesmo que **independência nacional** (relações internacionais, art. 4º).
+- **Parágrafo único do art. 1º**: o povo exerce o poder por representantes eleitos **ou diretamente**. Plebiscito vem antes do ato; referendo vem depois.
 ### Flashcards
 - P: "Erradicar a pobreza" é fundamento ou objetivo da República?
   R: Objetivo fundamental (art. 3º). Os objetivos começam com verbo.
 - P: "Pluralismo político" está em qual artigo?
   R: Art. 1º (fundamentos).
+- P: Autodeterminação dos povos é objetivo fundamental?
+  R: Não. É princípio das relações internacionais (art. 4º).
+- P: Diferença entre plebiscito e referendo?
+  R: Plebiscito consulta o povo antes do ato; referendo consulta depois, para confirmar ou rejeitar.
 
 ## DIR-CONST-02
 ### Resumo

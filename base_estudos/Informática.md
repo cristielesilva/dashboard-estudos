@@ -60,11 +60,29 @@ Formato: cada tópico começa com "## CÓDIGO". Edite à vontade; o app lê este
 - Protocolos: HTTP/HTTPS (web, o S indica criptografia TLS), FTP (arquivos), SMTP (envio de e-mail), POP3/IMAP (recebimento) e DNS (nomes para IP).
 - Navegadores: guia anônima/InPrivate não salva histórico local, mas não esconde de provedor ou empresa. Ctrl + Shift + N abre janela anônima no Chrome.
 - **Busca avançada (Google)**: "frase exata", -excluir, site:gov.br, filetype:pdf, OR.
+
+**Do curso Legatus**
+
+- **Tipos de rede por tamanho**: PAN (pessoal), LAN (local), MAN (metropolitana) e WAN (longa distância). Com W na frente, é sem fio (WLAN).
+- **Topologias**: estrela (tudo ligado a um switch, a mais usada), barramento (um cabo único), anel (círculo), malha (todos interligados) e ponto a ponto.
+- **Padrões IEEE**: 802.3 Ethernet (cabo), 802.11 Wi-Fi, 802.15 Bluetooth, 802.16 WiMAX.
+- **Transmissão**: simplex (um sentido), half-duplex (dois sentidos, um por vez) e full-duplex (dois ao mesmo tempo). **Unicast** (um destino), **multicast** (um grupo), **broadcast** (todos).
+- **VPN**: túnel criptografado sobre rede pública, usado para acessar a intranet de fora.
+- **OSI tem 7 camadas**: física, enlace, rede, transporte, sessão, apresentação e aplicação. No **TCP/IP** de 4 camadas, as três últimas viram uma só: aplicação.
+- **Portas**: HTTP 80, HTTPS 443, FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, POP3 110, IMAP 143.
 ### Flashcards
 - P: Intranet usa os mesmos protocolos da Internet?
   R: Sim (TCP/IP, HTTP), mas com acesso restrito à organização.
 - P: Como buscar só PDFs no site da PMPE?
   R: site:pm.pe.gov.br filetype:pdf (mais os termos).
+- P: Quais camadas do OSI viram a camada de aplicação no TCP/IP?
+  R: Sessão (5), apresentação (6) e aplicação (7).
+- P: Qual a porta padrão do HTTPS? E a do HTTP?
+  R: HTTPS usa 443; HTTP usa 80.
+- P: Qual topologia liga todos os dispositivos a um switch central?
+  R: Estrela.
+- P: Diferença entre half-duplex e full-duplex?
+  R: Os dois transmitem nos dois sentidos, mas o half-duplex faz um sentido por vez e o full-duplex faz os dois ao mesmo tempo.
 
 ## INF-06
 ### Resumo
@@ -86,11 +104,24 @@ Formato: cada tópico começa com "## CÓDIGO". Edite à vontade; o app lê este
 - **Phishing**: e-mail ou site falso para roubar dados. **Engenharia social** explora a confiança humana.
 - **Criptografia simétrica** usa uma chave. A **assimétrica** usa chave pública e privada. A assinatura digital garante autenticidade e integridade.
 - **Firewall** filtra o tráfego de rede. O **antivírus** detecta malware. O **2FA** reforça a autenticação.
+
+**Do curso Legatus**
+
+- **Outros malwares**: adware (propaganda), scareware (assusta com alerta falso para vender ou instalar algo), stalkware (espiona o dono do aparelho) e rootkit (esconde o invasor e mantém privilégio de administrador).
+- **Variações de phishing**: spear phishing (alvo específico, pesquisado antes) e whaling (alvo do alto escalão). **Pharming** adultera o DNS e leva ao site falso mesmo com o endereço digitado certo.
+- **DoS** derruba um serviço por sobrecarga. **DDoS** faz o mesmo a partir de muitas máquinas, em geral uma **botnet**.
+- **Sandbox**: ambiente isolado para testar arquivo suspeito sem risco ao sistema.
 ### Flashcards
 - P: Diferença entre vírus e worm?
   R: Vírus precisa de um arquivo hospedeiro e de execução; worm se replica sozinho pela rede.
 - P: Na criptografia assimétrica, com qual chave se cifra para que só o destinatário leia?
   R: Com a chave pública do destinatário (ele decifra com a privada).
+- P: Diferença entre phishing e pharming?
+  R: Phishing engana a pessoa com mensagem ou site falso; pharming adultera o DNS e redireciona o acesso para a página falsa.
+- P: O que é whaling?
+  R: Phishing voltado a pessoas de alto escalão, como diretores e executivos.
+- P: Como se chama o ambiente isolado para executar arquivos suspeitos?
+  R: Sandbox.
 
 ## INF-08
 ### Resumo

@@ -1,0 +1,742 @@
+{
+ "curso": "Legatus PMPE (Elite Caveira)",
+ "inicio": "https://members.kiwify.com/?club=08e4b60e-a370-4483-8797-9e489c10d9cc",
+ "modulos": [
+  {
+   "nome": "Alavancagem de nota",
+   "abas": [],
+   "aulas": [
+    {
+     "id": "cfab30c3-8ea3-44f0-a68b-3e614b623b8d",
+     "titulo": "1",
+     "min": 116,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/6b5433bf-ac8d-4c81-9c35-723a793d7675/cfab30c3-8ea3-44f0-a68b-3e614b623b8d?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    }
+   ]
+  },
+  {
+   "nome": "Aula inaugural",
+   "abas": [],
+   "aulas": [
+    {
+     "id": "ca348a4b-4cf4-4507-9135-0e91b6697601",
+     "titulo": "Inaugural",
+     "min": 86,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/715326df-4d7b-41d6-8612-d1c74a3c3d30/ca348a4b-4cf4-4507-9135-0e91b6697601?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    }
+   ]
+  },
+  {
+   "nome": "Português",
+   "abas": [
+    "Língua_Portuguesa"
+   ],
+   "aulas": [
+    {
+     "id": "1f6ee321-3ee9-461c-b0e5-2fffa41fdcf7",
+     "titulo": "1.1",
+     "min": 97,
+     "assunto": "Interpretação de textos",
+     "cods": [
+      "PORT-01",
+      "PORT-02"
+     ],
+     "anexos": [
+      "interpretação de textos 1 PMPE 2026.pdf",
+      "QUESTÕES - AULA 1.pdf"
+     ],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/63c4e028-4355-4589-8d22-03557daffc74/1f6ee321-3ee9-461c-b0e5-2fffa41fdcf7?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "c6982874-cd79-442a-ab7f-772aafc3ce78",
+     "titulo": "1.2",
+     "min": 46,
+     "assunto": "Interpretação de textos",
+     "cods": [
+      "PORT-01",
+      "PORT-02"
+     ],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/63c4e028-4355-4589-8d22-03557daffc74/c6982874-cd79-442a-ab7f-772aafc3ce78?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "bc7a9e3e-547a-4835-86ed-9906f50d80e2",
+     "titulo": "2.1",
+     "min": 86,
+     "assunto": "Estrutura e formação das palavras",
+     "cods": [
+      "PORT-17"
+     ],
+     "anexos": [
+      "AULA 2 - ESTRUTURA E FORMAÇÃO.pdf",
+      "AULA 2 - QUESTÕES.pdf"
+     ],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/63c4e028-4355-4589-8d22-03557daffc74/bc7a9e3e-547a-4835-86ed-9906f50d80e2?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "62f4a4ff-9951-40da-a53d-031fd92f40fe",
+     "titulo": "2.2",
+     "min": 55,
+     "assunto": "Estrutura e formação das palavras",
+     "cods": [
+      "PORT-17"
+     ],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/63c4e028-4355-4589-8d22-03557daffc74/62f4a4ff-9951-40da-a53d-031fd92f40fe?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "46d0f459-8fd8-451a-83d0-4e03f583343a",
+     "titulo": "3.1",
+     "min": 87,
+     "assunto": "Figuras de linguagem",
+     "cods": [
+      "PORT-03"
+     ],
+     "anexos": [
+      "AULA_FIGURAS_DE_LINGUAGEM_AOCP (1).pdf",
+      "QUESTÕES - AULA 3.pdf"
+     ],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/63c4e028-4355-4589-8d22-03557daffc74/46d0f459-8fd8-451a-83d0-4e03f583343a?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "ea8a6e11-d23a-488e-8f36-20ddc9fc942b",
+     "titulo": "3.2",
+     "min": 45,
+     "assunto": "Figuras de linguagem",
+     "cods": [
+      "PORT-03"
+     ],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/63c4e028-4355-4589-8d22-03557daffc74/ea8a6e11-d23a-488e-8f36-20ddc9fc942b?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    }
+   ]
+  },
+  {
+   "nome": "Raciocínio Lógico",
+   "abas": [
+    "Raciocínio_e_Estatística"
+   ],
+   "aulas": [
+    {
+     "id": "86a746ea-fa42-4b3a-bc7a-47851766a3e0",
+     "titulo": "1.1",
+     "min": 71,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/ecfe5b38-9157-4720-9868-2bf34f762255/86a746ea-fa42-4b3a-bc7a-47851766a3e0?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "7feb8b69-3578-4b83-aa36-a0fbaea626f0",
+     "titulo": "1.2",
+     "min": 65,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/ecfe5b38-9157-4720-9868-2bf34f762255/7feb8b69-3578-4b83-aa36-a0fbaea626f0?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "9e44535b-857e-47c7-8c7a-e72c4f0bb649",
+     "titulo": "2.1",
+     "min": 77,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/ecfe5b38-9157-4720-9868-2bf34f762255/9e44535b-857e-47c7-8c7a-e72c4f0bb649?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "353574ff-3895-468d-a1c1-f9ef2ca736c8",
+     "titulo": "2.2",
+     "min": 50,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/ecfe5b38-9157-4720-9868-2bf34f762255/353574ff-3895-468d-a1c1-f9ef2ca736c8?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "fdb53957-c7c3-4834-8e18-001f261a11da",
+     "titulo": "3.1",
+     "min": 68,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/ecfe5b38-9157-4720-9868-2bf34f762255/fdb53957-c7c3-4834-8e18-001f261a11da?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "c9d9f387-d68a-4ea4-9f3c-c91e9175108d",
+     "titulo": "3.2",
+     "min": 48,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/ecfe5b38-9157-4720-9868-2bf34f762255/c9d9f387-d68a-4ea4-9f3c-c91e9175108d?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "1fd56790-b7dc-49f7-bb0f-0956b53ed7fb",
+     "titulo": "4.1",
+     "min": 74,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/ecfe5b38-9157-4720-9868-2bf34f762255/1fd56790-b7dc-49f7-bb0f-0956b53ed7fb?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "02d3d520-6f2c-475a-83e6-93fa98c5e408",
+     "titulo": "4.2",
+     "min": 47,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/ecfe5b38-9157-4720-9868-2bf34f762255/02d3d520-6f2c-475a-83e6-93fa98c5e408?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "6f44a26c-93ea-43f9-a135-37cbf461a733",
+     "titulo": "5.1",
+     "min": 90,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/ecfe5b38-9157-4720-9868-2bf34f762255/6f44a26c-93ea-43f9-a135-37cbf461a733?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "5efd7362-00ce-41e6-a28d-fdb7a4bb158a",
+     "titulo": "5.2",
+     "min": 51,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/ecfe5b38-9157-4720-9868-2bf34f762255/5efd7362-00ce-41e6-a28d-fdb7a4bb158a?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    }
+   ]
+  },
+  {
+   "nome": "Informática",
+   "abas": [
+    "Informática"
+   ],
+   "aulas": [
+    {
+     "id": "977427a8-6f5b-4b19-8ce9-078c5c98f90e",
+     "titulo": "1.1",
+     "min": 89,
+     "assunto": "Segurança da informação",
+     "cods": [
+      "INF-07"
+     ],
+     "anexos": [
+      "AULA 01 SEG INFORMAÇÃO.pdf",
+      "AULA 01 QUESTÕES SEG INFORMAÇÃO.pdf"
+     ],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/6b323b33-5931-4ff7-b1f4-e7bec0f5f896/977427a8-6f5b-4b19-8ce9-078c5c98f90e?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "fb66d678-1f8f-4355-866b-c23ea7c5e628",
+     "titulo": "1.2",
+     "min": 57,
+     "assunto": "Segurança da informação",
+     "cods": [
+      "INF-07"
+     ],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/6b323b33-5931-4ff7-b1f4-e7bec0f5f896/fb66d678-1f8f-4355-866b-c23ea7c5e628?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "d7e3f2f8-9686-43af-b7b1-e8ee3ec036ad",
+     "titulo": "2.1",
+     "min": 56,
+     "assunto": "Redes, parte 1",
+     "cods": [
+      "INF-05"
+     ],
+     "anexos": [
+      "aula 02 REDES parte 1.pdf",
+      "AULA 02 REDES parte 01 QUESTÕES.pdf"
+     ],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/6b323b33-5931-4ff7-b1f4-e7bec0f5f896/d7e3f2f8-9686-43af-b7b1-e8ee3ec036ad?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "80828f10-1264-4f6d-9c09-944ccaac72ef",
+     "titulo": "2.2",
+     "min": 41,
+     "assunto": "Redes, parte 1",
+     "cods": [
+      "INF-05"
+     ],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/6b323b33-5931-4ff7-b1f4-e7bec0f5f896/80828f10-1264-4f6d-9c09-944ccaac72ef?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "f1c2ffd1-38fd-463d-8d48-6c40a60940d6",
+     "titulo": "3.1",
+     "min": 65,
+     "assunto": "Redes, parte 2",
+     "cods": [
+      "INF-05"
+     ],
+     "anexos": [
+      "AULA 03 REDES parte 2-3.pdf",
+      "QUESTÕES - AULA 03 REDES PARTE 02 .pdf"
+     ],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/6b323b33-5931-4ff7-b1f4-e7bec0f5f896/f1c2ffd1-38fd-463d-8d48-6c40a60940d6?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "7d2b5ed9-ab1a-4bb9-81e8-51c8eba03866",
+     "titulo": "3.2",
+     "min": 48,
+     "assunto": "Redes, parte 2",
+     "cods": [
+      "INF-05"
+     ],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/6b323b33-5931-4ff7-b1f4-e7bec0f5f896/7d2b5ed9-ab1a-4bb9-81e8-51c8eba03866?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "c73f6277-ba40-4246-82f9-262b9d8e75a6",
+     "titulo": "4.1",
+     "min": 40,
+     "assunto": "Hardware",
+     "cods": [
+      "INF-10"
+     ],
+     "anexos": [
+      "AULA 04 - HARDWARE-3.pdf",
+      "QUESTÕES AULA 04 HARDWARE.pdf"
+     ],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/6b323b33-5931-4ff7-b1f4-e7bec0f5f896/c73f6277-ba40-4246-82f9-262b9d8e75a6?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "b54ad676-a992-4c50-9988-9f8f777a2f12",
+     "titulo": "4.2",
+     "min": 32,
+     "assunto": "Hardware",
+     "cods": [
+      "INF-10"
+     ],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/6b323b33-5931-4ff7-b1f4-e7bec0f5f896/b54ad676-a992-4c50-9988-9f8f777a2f12?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    }
+   ]
+  },
+  {
+   "nome": "Direito Constitucional",
+   "abas": [
+    "Direito_Constitucional"
+   ],
+   "aulas": [
+    {
+     "id": "c2356e6f-c007-4fc7-b5e3-05968fccfd7f",
+     "titulo": "1.1",
+     "min": 86,
+     "assunto": "Princípios fundamentais",
+     "cods": [
+      "DIR-CONST-01"
+     ],
+     "anexos": [
+      "AULA 1 - PRINCÍPIOS FUNDAMENTAIS - LEGATUS.pdf",
+      "AULA 1 QUESTÕES.pdf"
+     ],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/761f3c02-30ec-48c8-af9c-a2662c1f59d0/c2356e6f-c007-4fc7-b5e3-05968fccfd7f?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "2a53a8ab-1d9f-4696-8605-cb1f9a63898b",
+     "titulo": "1.2",
+     "min": 36,
+     "assunto": "Princípios fundamentais",
+     "cods": [
+      "DIR-CONST-01"
+     ],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/761f3c02-30ec-48c8-af9c-a2662c1f59d0/2a53a8ab-1d9f-4696-8605-cb1f9a63898b?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "d4733850-5140-4990-b16e-6be54f273426",
+     "titulo": "2.1",
+     "min": 80,
+     "assunto": "Princípios fundamentais (continuação)",
+     "cods": [
+      "DIR-CONST-01"
+     ],
+     "anexos": [
+      "AULA 2 - PRINCÍPIOS FUNDAMENTAIS - LEGATUS.pdf",
+      "AULA 1 QUESTÕES.pdf"
+     ],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/761f3c02-30ec-48c8-af9c-a2662c1f59d0/d4733850-5140-4990-b16e-6be54f273426?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "77342d51-4ef2-42e3-a0de-483d29e21bbb",
+     "titulo": "2.2",
+     "min": 55,
+     "assunto": "Princípios fundamentais (continuação)",
+     "cods": [
+      "DIR-CONST-01"
+     ],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/761f3c02-30ec-48c8-af9c-a2662c1f59d0/77342d51-4ef2-42e3-a0de-483d29e21bbb?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "98c075d3-0deb-42a1-afde-9aab2bbba359",
+     "titulo": "3.1",
+     "min": 67,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/761f3c02-30ec-48c8-af9c-a2662c1f59d0/98c075d3-0deb-42a1-afde-9aab2bbba359?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "fb99e57a-7051-4e70-84ca-743830fb1cc1",
+     "titulo": "3.2",
+     "min": 42,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/761f3c02-30ec-48c8-af9c-a2662c1f59d0/fb99e57a-7051-4e70-84ca-743830fb1cc1?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "df470a2f-1dee-418b-90dc-921fe038c4fe",
+     "titulo": "4.1",
+     "min": 87,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/761f3c02-30ec-48c8-af9c-a2662c1f59d0/df470a2f-1dee-418b-90dc-921fe038c4fe?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "0c45dd63-99e6-4762-b2ff-1283a790ab06",
+     "titulo": "4.2",
+     "min": 53,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/761f3c02-30ec-48c8-af9c-a2662c1f59d0/0c45dd63-99e6-4762-b2ff-1283a790ab06?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "142424e2-b864-4f42-a511-5c3bffff7051",
+     "titulo": "5.1",
+     "min": 92,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/761f3c02-30ec-48c8-af9c-a2662c1f59d0/142424e2-b864-4f42-a511-5c3bffff7051?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "364285a5-a9d8-4c39-a52b-91ee9b3834d0",
+     "titulo": "5.2",
+     "min": 33,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/761f3c02-30ec-48c8-af9c-a2662c1f59d0/364285a5-a9d8-4c39-a52b-91ee9b3834d0?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    }
+   ]
+  },
+  {
+   "nome": "Estatuto da PM",
+   "abas": [
+    "Legislação_Extravagante"
+   ],
+   "aulas": [
+    {
+     "id": "2062462b-b21c-417a-93ac-e9840ecc6cff",
+     "titulo": "1.1",
+     "min": 72,
+     "assunto": "Generalidades, hierarquia, cargo e deveres",
+     "cods": [
+      "LEG-PE-01"
+     ],
+     "anexos": [
+      "ESTATUTO PMPE - AULA 1.pdf",
+      "QUESTÕES AULA 1 - ESTATUTO.pdf"
+     ],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/30076762-7dc0-4642-ad84-d9686c5e432a/2062462b-b21c-417a-93ac-e9840ecc6cff?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "f591bb4f-63b4-4e4b-840e-8fc71db71844",
+     "titulo": "1.2",
+     "min": 44,
+     "assunto": "Generalidades, hierarquia, cargo e deveres",
+     "cods": [
+      "LEG-PE-01"
+     ],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/30076762-7dc0-4642-ad84-d9686c5e432a/f591bb4f-63b4-4e4b-840e-8fc71db71844?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "9dd51d09-53f0-4602-bf97-819a3f5fee69",
+     "titulo": "2.1",
+     "min": 78,
+     "assunto": "Compromisso, violações, direitos, promoção e férias",
+     "cods": [
+      "LEG-PE-01"
+     ],
+     "anexos": [
+      "ESTATUTO PMPE AULA 02 (1).pdf",
+      "QUESTÕES - AULA 2.pdf"
+     ],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/30076762-7dc0-4642-ad84-d9686c5e432a/9dd51d09-53f0-4602-bf97-819a3f5fee69?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "20a30784-d46b-4c1d-8a3d-e2b0c3e5f885",
+     "titulo": "2.2",
+     "min": 37,
+     "assunto": "Compromisso, violações, direitos, promoção e férias",
+     "cods": [
+      "LEG-PE-01"
+     ],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/30076762-7dc0-4642-ad84-d9686c5e432a/20a30784-d46b-4c1d-8a3d-e2b0c3e5f885?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "835bc264-7cef-4235-901a-a25ecd2f409e",
+     "titulo": "3.1",
+     "min": 69,
+     "assunto": "Estatuto (continuação)",
+     "cods": [
+      "LEG-PE-01"
+     ],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/30076762-7dc0-4642-ad84-d9686c5e432a/835bc264-7cef-4235-901a-a25ecd2f409e?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "9c322a19-bfba-4c70-af44-d13823634a6a",
+     "titulo": "3.2",
+     "min": 48,
+     "assunto": "Estatuto (continuação)",
+     "cods": [
+      "LEG-PE-01"
+     ],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/30076762-7dc0-4642-ad84-d9686c5e432a/9c322a19-bfba-4c70-af44-d13823634a6a?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    }
+   ]
+  },
+  {
+   "nome": "História",
+   "abas": [
+    "História_de_Pernambuco"
+   ],
+   "aulas": [
+    {
+     "id": "46785e10-b99a-44b7-8f2d-be05ee33819c",
+     "titulo": "1.1",
+     "min": 79,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/4c707da6-2281-429a-83af-5a8db8b975b5/46785e10-b99a-44b7-8f2d-be05ee33819c?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "0b1c2c46-e22a-4f6e-ac37-ac81c6455862",
+     "titulo": "1.2",
+     "min": 58,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/4c707da6-2281-429a-83af-5a8db8b975b5/0b1c2c46-e22a-4f6e-ac37-ac81c6455862?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "2959f1c1-1a13-45d9-8865-ec6f65c2db40",
+     "titulo": "2.1",
+     "min": 83,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/4c707da6-2281-429a-83af-5a8db8b975b5/2959f1c1-1a13-45d9-8865-ec6f65c2db40?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "185c63ab-5c21-4089-b581-bf9c8f6a435c",
+     "titulo": "2.2",
+     "min": 62,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/4c707da6-2281-429a-83af-5a8db8b975b5/185c63ab-5c21-4089-b581-bf9c8f6a435c?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "b51ccb4b-d27a-4897-a6e6-ae7a11aa2548",
+     "titulo": "3.1",
+     "min": 75,
+     "assunto": "",
+     "cods": [],
+     "anexos": [
+      "APOSTILA LEGATUS PMPE.pdf",
+      "QUESTÕES - APOSTILA LEGATUS PMPE.pdf"
+     ],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/4c707da6-2281-429a-83af-5a8db8b975b5/b51ccb4b-d27a-4897-a6e6-ae7a11aa2548?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "1401c5dc-674b-4358-8de6-c12c1bbf19ff",
+     "titulo": "3.2",
+     "min": 48,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/4c707da6-2281-429a-83af-5a8db8b975b5/1401c5dc-674b-4358-8de6-c12c1bbf19ff?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "92643bfe-7e2b-4b29-808a-893ac7f5955f",
+     "titulo": "4.1",
+     "min": 94,
+     "assunto": "",
+     "cods": [],
+     "anexos": [
+      "APOSTILA LEGATUS PMPE.pdf",
+      "QUESTÕES - APOSTILA LEGATUS PMPE.pdf"
+     ],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/4c707da6-2281-429a-83af-5a8db8b975b5/92643bfe-7e2b-4b29-808a-893ac7f5955f?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "d8de8c96-5fa3-4883-9a20-1749b06e6d5c",
+     "titulo": "4.2",
+     "min": 48,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/4c707da6-2281-429a-83af-5a8db8b975b5/d8de8c96-5fa3-4883-9a20-1749b06e6d5c?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "2661dbc9-517b-439b-b3f1-9d9e33cbbda4",
+     "titulo": "5.1",
+     "min": 77,
+     "assunto": "",
+     "cods": [],
+     "anexos": [
+      "APOSTILA LEGATUS PMPE.pdf",
+      "QUESTÕES - APOSTILA LEGATUS PMPE.pdf"
+     ],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/4c707da6-2281-429a-83af-5a8db8b975b5/2661dbc9-517b-439b-b3f1-9d9e33cbbda4?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "5872317d-0039-4134-9727-3979f7a58db8",
+     "titulo": "5.2",
+     "min": 62,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/4c707da6-2281-429a-83af-5a8db8b975b5/5872317d-0039-4134-9727-3979f7a58db8?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "bb699660-e6d1-4a89-b1bd-9797a7dd4f40",
+     "titulo": "6.1",
+     "min": 76,
+     "assunto": "",
+     "cods": [],
+     "anexos": [
+      "APOSTILA LEGATUS PMPE.pdf",
+      "QUESTÕES - APOSTILA LEGATUS PMPE.pdf"
+     ],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/4c707da6-2281-429a-83af-5a8db8b975b5/bb699660-e6d1-4a89-b1bd-9797a7dd4f40?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    },
+    {
+     "id": "50fa552f-0304-4047-ae2c-94244a345cb5",
+     "titulo": "6.2",
+     "min": 70,
+     "assunto": "",
+     "cods": [],
+     "anexos": [],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/4c707da6-2281-429a-83af-5a8db8b975b5/50fa552f-0304-4047-ae2c-94244a345cb5?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    }
+   ]
+  },
+  {
+   "nome": "Simulado 1",
+   "abas": [],
+   "aulas": [
+    {
+     "id": "9b3b3223-6bb2-4811-bbe4-b8e326c23088",
+     "titulo": "Simulado + gabarito",
+     "min": 0,
+     "assunto": "Simulado completo em PDF",
+     "cods": [],
+     "anexos": [
+      "SIMULADO 1 - LEGATUS.pdf",
+      "Gabarito_Previo_LEGATUS.pdf"
+     ],
+     "url": "https://members.kiwify.com/df8be1fb-457d-4b37-bf65-fb259dcc3181/a470e5cb-24c9-4e80-909e-59b5022d00a4/9b3b3223-6bb2-4811-bbe4-b8e326c23088?club=08e4b60e-a370-4483-8797-9e489c10d9cc"
+    }
+   ]
+  }
+ ],
+ "pdfs": [
+  {
+   "arquivo": "LEGATUS/Português - Aula 1 - Interpretação de textos.pdf",
+   "cods": [
+    "PORT-01",
+    "PORT-02",
+    "PORT-03"
+   ],
+   "paginas": {}
+  },
+  {
+   "arquivo": "LEGATUS/Informática - Aula 1 - Segurança da informação.pdf",
+   "cods": [
+    "INF-07"
+   ],
+   "paginas": {}
+  },
+  {
+   "arquivo": "LEGATUS/Informática - Aula 2 - Redes parte 1.pdf",
+   "cods": [
+    "INF-05"
+   ],
+   "paginas": {}
+  },
+  {
+   "arquivo": "LEGATUS/Constitucional - Aula 2 - Princípios fundamentais.pdf",
+   "cods": [
+    "DIR-CONST-01"
+   ],
+   "paginas": {}
+  },
+  {
+   "arquivo": "LEGATUS/Estatuto PMPE - Aula 1.pdf",
+   "cods": [
+    "LEG-PE-01"
+   ],
+   "paginas": {}
+  },
+  {
+   "arquivo": "LEGATUS/Estatuto PMPE - Aula 2.pdf",
+   "cods": [
+    "LEG-PE-01"
+   ],
+   "paginas": {}
+  },
+  {
+   "arquivo": "LEGATUS/História - Apostila Legatus PMPE.pdf",
+   "cods": [
+    "HIST-PE-01",
+    "HIST-PE-02",
+    "HIST-PE-03",
+    "HIST-PE-04",
+    "HIST-PE-05",
+    "HIST-PE-06"
+   ],
+   "paginas": {
+    "HIST-PE-01": "2 a 4",
+    "HIST-PE-02": "4 a 9",
+    "HIST-PE-03": "7 a 12",
+    "HIST-PE-04": "14 a 23",
+    "HIST-PE-05": "53",
+    "HIST-PE-06": "33 e 45 a 53"
+   }
+  },
+  {
+   "arquivo": "LEGATUS/História - Questões da apostila.pdf",
+   "cods": [
+    "HIST-PE-01",
+    "HIST-PE-02",
+    "HIST-PE-03",
+    "HIST-PE-04",
+    "HIST-PE-05",
+    "HIST-PE-06"
+   ],
+   "paginas": {}
+  }
+ ]
+}

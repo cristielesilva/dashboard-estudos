@@ -17,6 +17,7 @@ O primeiro comando só precisa rodar uma vez, ou de novo quando o `requirements.
 - `CRONOGRAMA PMPE.xlsx`: o **recorte** de 96 tópicos dos editais (Soldado e Oficial), com data planejada, progresso, revisões e questões. Os tópicos que ficaram de fora estão na aba `Fora_do_Recorte`. O app grava nesta planilha, inclusive as abas Simulados, Caderno_Erros e Anki.
 - `cronograma - MATÉRIAS.xlsx`: o ciclo semanal a partir de 03/12/2026 (aba `Ciclo`) e as regras (aba `Regras_do_Ciclo`): 3 matérias por dia em seg, ter, qui, sáb e dom; 2 em qua e sex; o dia sempre começa por Raciocínio Lógico, Português ou Informática; antes de cada matéria, revisar os tópicos já vistos dela; 10 questões por matéria. Folgas em 25/12 e 01/01.
 - `base_estudos/`: resumos e flashcards (`<matéria>.md`), palavras-chave e como a AOCP cobra (`analise_banca.md`), videoaulas (`videos.json`) e suas anotações (`anotacoes.json`).
+- `base_estudos/legatus.json`: as 55 aulas do curso Legatus (links da Kiwify), ligadas aos tópicos. A página **Curso Legatus** marca as aulas vistas. Os PDFs ficam em `materiais/LEGATUS/`.
 - `materiais/`: PDFs baixados do curso. Ficam só no computador e não vão para o GitHub (veja `.gitignore`).
 
 Os resumos são material de apoio. Confira sempre na lei seca e no edital (site do Instituto AOCP).

@@ -9,11 +9,18 @@ Formato: cada tópico começa com "## CÓDIGO". Edite à vontade; o app lê este
 - Identifique primeiro a **ideia central** (tese) e depois os argumentos que a sustentam.
 - Atenção a palavras restritivas e generalizantes (*sempre, nunca, apenas, todos*): costumam tornar a alternativa errada.
 - Separe o que é **fato** do que é **opinião** do autor.
+
+**Do curso Legatus**
+
+- **Texto literário**: conotativo, subjetivo, ficcional e aberto a mais de um sentido. **Texto não literário**: denotativo, objetivo, com função prática (notícia, bula, manual).
+- O mesmo assunto pode aparecer nas duas formas. Pergunte: o texto quer **informar** ou **provocar efeito estético**?
 ### Flashcards
 - P: Qual a diferença entre compreensão e interpretação?
   R: Compreensão é o que o texto diz explicitamente; interpretação é a conclusão que se tira dele, sem ir além do que permite.
 - P: O que é extrapolação em questão de interpretação?
   R: Atribuir ao texto uma ideia que ele não autoriza, indo além do que foi dito.
+- P: Uma bula de remédio é texto literário ou não literário? Por quê?
+  R: Não literário: é objetiva, denotativa e tem função prática.
 
 ## PORT-02
 ### Resumo
@@ -36,11 +43,18 @@ Formato: cada tópico começa com "## CÓDIGO". Edite à vontade; o app lê este
 - **Prosopopeia/personificação**: atribuir características humanas a seres inanimados.
 - **Antítese**: ideias opostas. **Paradoxo**: ideias opostas no mesmo ser ("dor que desatina sem doer").
 - **Pleonasmo**, **anáfora** (repetição no início), **elipse** (omissão de termo identificável) e **zeugma** (omissão de termo já dito).
+
+**Do curso Legatus**
+
+- **Quatro grupos**: de palavras (metáfora, metonímia, catacrese), de pensamento (ironia, antítese, eufemismo), de sintaxe (elipse, zeugma, anáfora) e de som (aliteração, assonância).
+- **Catacrese**: termo emprestado por falta de outro específico ("embarcar no avião"). **Sinestesia**: mistura de sentidos ("olhar frio"). **Perífrase**: expressão no lugar do nome ("Terra da Garoa").
 ### Flashcards
 - P: "Li Machado de Assis" é exemplo de qual figura?
   R: Metonímia (autor pela obra).
 - P: Diferença entre antítese e paradoxo?
   R: Antítese aproxima ideias opostas; paradoxo as atribui ao mesmo ser, criando aparente contradição lógica.
+- P: "Embarcar no avião" é exemplo de qual figura?
+  R: Catacrese: usa um termo emprestado porque falta outro específico.
 
 ## PORT-04
 ### Resumo
